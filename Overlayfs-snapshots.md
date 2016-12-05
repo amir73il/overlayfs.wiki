@@ -2,7 +2,7 @@ Overlayfs snapshots project is developed by [http://www.ctera.com/ CTERA Network
 
 The project's current status is POC.
 
-== Requirements ==
+== # Requirements ==
 * Incremental read-only snapshots of directory sub-tree
 * Independent of underlying local file systems
 * Snapshots use available file system disk space
