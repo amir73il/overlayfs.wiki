@@ -1,0 +1,25 @@
+Overlayfs exhibits some known issues of non-standard file system behavior.
+Solutions to some of these issues are in different stages of development.
+
+== Directory rename ==
+Non empty lower directory rename returns -EXDEV.
+* redirect_dir feature that issue is queued for v4.10
+* test option run --ov=N was added to unionmount-testsuite to verify correctness of dir rename with and without overlay layers recycling
+* redirect_fh (by file handle) optimized implementation for all layers on same fs is available on [https://github.com/amir73il/linux/commits/redirect_fh redirect_fh branch] on github 
+
+== RO/RW fd data inconsistency ==
+The copy_up operation essentially creates a new, identical file and moves it over to the old name.
+Any files that were open for read before the copy up will continue to access the old data.
+* fix is available on Miklos' overlayfs-rorw branch
+* xfstest overlay/016 was added to track this issue
+
+== Stable inode numbers ==
+The copy up file may be on a different filesystem, so both st_dev and st_ino of the file may change.
+This unexpected behavior breaks a few user program, such as yum and tar.
+* Miklos posted a raw POC available on his overlayfs-constino branch
+* 
+
+== 
+If a file with multiple hard links is copied up, then this will
+"break" the link.  Changes will not be propagated to other names
+referring to the same inode.
