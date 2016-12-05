@@ -31,4 +31,11 @@ Overlayfs snapshots project is developed by [http://www.ctera.com/ CTERA Network
 The latest overlayfs snapshot patches are available on [https://github.com/amir73il/linux/commits/ovl_snapshot github].
 
 == Testing ==
-The [https://github.com/amir73il/unionmount-testsuite/commits/ovl_snapshot unionmount-testsuite] was instrumented with overlayfs snapshot tests.
+Overlayfs snapshots are tested over underlying file system xfs formatted with reflink support, which provides adequate file copy up performance.
+
+The [https://github.com/amir73il/unionmount-testsuite/commits/ovl_snapshot unionmount-testsuite] tests union file system correctness. It was enhanced to be able to run over xfs and instrumented with overlayfs snapshot consistency validation tests.
+
+POSIX compliance tests and general VFS system calls coverage are run on regular basis both on overlayfs mount and snapshot mount using the [https://github.com/amir73il/pjdfstest pjdfstest test suite].
+
+Tests to track known overlayfs issues are being developed for [https://github.com/amir73il/xfstests xfstests].
+The [https://github.com/amir73il/xfstests-bld xfstests-bld] KVM image is used to run xfstest and it was enhanced to be able to run the overlayfs over xfs+reflink configuration.
