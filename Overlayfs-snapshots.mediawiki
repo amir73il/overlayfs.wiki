@@ -8,7 +8,9 @@ Overlayfs snapshots project is developed by [http://www.ctera.com/ CTERA Network
 * Snapshots use available file system disk space
 * Snapshot deletion automatically frees up disk space
 * Minimal performance overhead to file system operation in the writable mount
-* File access to read-only snapshots may be slower then direct file system access
+* Full POSIX compliance for file system operation in the writable mount
+* File access to read-only snapshots may be slower then local file system access
+* Reading from snapshots may exhibit some [[overlayfs non-standard behavior]]
 * Take new snapshot in O(1) time and disk space
 * No upper limit on number or size of snapshots
 
