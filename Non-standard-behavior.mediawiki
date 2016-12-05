@@ -1,4 +1,5 @@
 Overlayfs exhibits some known issues of non-standard file system behavior.
+These following issues are taken from the overlayfs [https://github.com/amir73il/linux/blob/ovl_snapshot/Documentation/filesystems/overlayfs.txt kernel Documentation].
 Solutions to some of these issues are in different stages of development.
 
 == Directory rename ==
@@ -18,10 +19,10 @@ The copy up file may be on a different filesystem, so both st_dev and st_ino of 
 This unexpected behavior breaks a few user program, such as yum and tar.
 * Miklos posted a raw POC available on his overlayfs-constino branch
 * The readdir implementation (stable d_ino specifically) is very slow and needs to be optimized
-
 * ''A related, but more far away goal after stable inode numbers could be stable file handles, which would allow exporting an overlayfs over NFS.'' 
 
 == Broken hardlink ==
 If a file with multiple hard links is copied up, then this will
 "break" the link.  Changes will not be propagated to other names
 referring to the same inode.
+* ''It is possible to imagine how solving the stable file handle goal could also solve the broken hardlink issue - if there is a method to locate a lower file handle that has been copied up by inode number/generation, the same method can be used to check, when opening a lower file, if the same inode has been already copied up for another alias''
