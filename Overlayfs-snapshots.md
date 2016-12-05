@@ -1,13 +1,14 @@
-NEXT3(R) is a flavor of the widely used Ext3 file system with built-in support for snapshots. 
-Developed by [http://www.ctera.com/ CTERA Networks], NEXT3 is licensed under the GPL.
+Overlayfs snapshots project is developed by [http://www.ctera.com/ CTERA Networks].
+The project's current status is POC.
 
-== Features ==
-* Backward and forward compatible with Ext3
-* Incremental, volume level, read-only snapshots
+== Requirements ==
+* Incremental read-only snapshots of directory sub-tree
+* Independent of underlying local file systems
 * Snapshots use available file system disk space
 * Snapshot deletion automatically frees up disk space
-* Retains Ext3 stability including journaling and fsck
-* Minimal performance overhead (in average usage scenarios)
+* Minimal performance overhead to file system operation in the writable mount
+* File access to read-only snapshots may be slower then direct file system access
+* Take new snapshot in O(1) time and disk space
 * No upper limit on number or size of snapshots
 
 == Documentation ==
