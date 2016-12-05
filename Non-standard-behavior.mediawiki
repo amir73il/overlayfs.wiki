@@ -25,4 +25,4 @@ This unexpected behavior breaks a few user program, such as yum and tar.
 If a file with multiple hard links is copied up, then this will
 "break" the link.  Changes will not be propagated to other names
 referring to the same inode.
-* ''It is possible to imagine how solving the stable file handle goal could also solve the broken hardlink issue - if there is a method to locate a lower file handle that has been copied up by inode number/generation, the same method can be used to check, when opening a lower file, if the same inode has been already copied up for another alias''
+* ''It is possible to imagine how solving the stable file handle goal could be used to solve the broken hardlink issue - if there is a method to locate a lower file handle that has been copied up by inode number/generation, the same method can be used to check, when opening a lower file, if the same inode has been already copied up for another alias''
