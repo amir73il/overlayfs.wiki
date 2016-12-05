@@ -26,7 +26,6 @@ Overlayfs snapshots project is developed by [http://www.ctera.com/ CTERA Network
 
 * [[Technical overview]]
 * [[Diagrams]]
-* [[User-kernel API]]
 * [[TODO]]
 
 == Source Code ==
