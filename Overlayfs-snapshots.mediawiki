@@ -33,7 +33,7 @@ The latest overlayfs snapshot patches are available on [https://github.com/amir7
 == Testing ==
 Overlayfs snapshots are tested over underlying file system xfs formatted with reflink support, which provides adequate file copy up performance.
 
-The [https://github.com/amir73il/unionmount-testsuite/commits/ovl_snapshot unionmount-testsuite] tests union file system correctness. It was enhanced to be able to run over xfs and instrumented with overlayfs snapshot consistency validation tests.
+The [https://github.com/amir73il/unionmount-testsuite/commits/ovl_snapshot unionmount test suite] tests for union file system correctness. It was enhanced to be able to configure overlayfs over xfs and instrumented with overlayfs snapshot consistency validation tests.
 
 POSIX compliance tests and general VFS system calls coverage are run on regular basis both on overlayfs mount and snapshot mount using the [https://github.com/amir73il/pjdfstest pjdfstest test suite].
 
