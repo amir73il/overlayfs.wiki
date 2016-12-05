@@ -4,7 +4,7 @@ Solutions to some of these issues are in different stages of development.
 == Directory rename ==
 Non empty lower directory rename returns -EXDEV.
 * redirect_dir feature that issue is queued for v4.10
-* test option run --ov=N was added to unionmount-testsuite to verify correctness of dir rename with and without overlay layers recycling
+* test option run --ov=N was [https://github.com/amir73il/unionmount-testsuite/commits/overlayfs-devel added to unionmount-testsuite] to verify correctness of dir rename with and without overlay layers recycling
 * redirect_fh (by file handle) optimized implementation for all layers on same fs is available on [https://github.com/amir73il/linux/commits/redirect_fh redirect_fh branch] on github 
 
 == RO/RW fd data inconsistency ==
