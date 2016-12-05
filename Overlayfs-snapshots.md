@@ -1,4 +1,4 @@
-Overlayfs snapshots project is developed by [http://www.ctera.com/ CTERA Networks].  
+Overlayfs snapshots project is developed by [http://www.ctera.com/ [CTERA Networks](http://www.ctera.com/)].  
 The project's current status is POC.
 
 == Requirements ==
