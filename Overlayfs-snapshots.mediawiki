@@ -24,8 +24,8 @@ Overlayfs snapshots project is developed by [http://www.ctera.com/ CTERA Network
 
 === Developers ===
 
-* [[Patches overview]]
-* [[Roadmap]]
+* [[Snapshots overview]]
+* [[Snapshots TODO]]
 
 == Source Code ==
 The latest overlayfs snapshot patches are based on the [http://git.kernel.org/cgit/linux/kernel/git/mszeredi/vfs.git/log/?h=overlayfs-rorw overlayfs-rorw branch] of Miklos Szeredi's git tree and are available on [https://github.com/amir73il/linux/commits/ovl_snapshot ovl_snapshot branch] on github.
