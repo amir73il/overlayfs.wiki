@@ -79,7 +79,7 @@ TEST mkdir.py:10: Create directory
 
 ''dmesg'' output will give you a sense of what was going on while the test was running.
 Every time that a new directory is created the testsuite takes a new snapshot and 
-mounts the "current" (/snapshot) and "first" (/backup/snapshot) mounts with an extra
+mounts the "current" (/snapshot) and "first" (/backup/snapshot) overlay mounts with an extra
 /upper layer. For example:
 
 <pre>
