@@ -6,6 +6,9 @@ Overlayfs Snapshots
 ===================
 
 This document describes a prototype for a new approach to providing
+...
+
+
 overlay-filesystem functionality in Linux (sometimes referred to as
 union-filesystems).  An overlay-filesystem tries to present a
 filesystem which is the result over overlaying one filesystem on top
@@ -224,7 +227,7 @@ a crash or deadlock.
 Testsuite
 ---------
 
-There is a fork of the testsuite developed by David Howells at:
+There is a fork of the testsuite developed by David Howells, with overlayfs snaphsots support at:
 
   https://github.com/amir73il/unionmount-testsuite.git
 
