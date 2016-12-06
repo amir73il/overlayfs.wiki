@@ -18,8 +18,8 @@ Clone the enhanced unionmount-testsuite sources from [https://github.com/amir73i
 
 To setup overlayfs snapshots over tmpfs, run:
 <pre>
-# sudo mkdir -p /base /lower /upper /backup /snapshot /mnt
-# sudo ./run --sn --set-up
+# mkdir -p /base /lower /upper /backup /snapshot /mnt
+# ./run --sn --set-up
 # mount |tail -7
 lower_layer on /base type tmpfs (rw,relatime)
 lower_layer on /lower type tmpfs (rw,relatime)
@@ -43,7 +43,7 @@ snapshot on /mnt type snapshot (rw,relatime,snapshot=/snapshot,upperdir=/lower,r
 ===Run overlayfs single snapshot tests===
 To execute all unionmount tests with a single overlayfs snapshot, run:
 <pre>
-# sudo time ./run --sn
+# time ./run --sn
 ***
 *** ./run --sn --ts=0 open-plain
 ***
@@ -68,7 +68,7 @@ TEST impermissible.py:75: Impermissible utimes
 ===Run overlayfs multiple snapshots tests===
 To execute a specific test (e.g. mkdir) with a up to 10 overlayfs snapshots, run:
 <pre>
-# sudo ./run --sn=10 mkdir
+# ./run --sn=10 mkdir
 ***
 *** ./run --sn=10 --ts=0 mkdir
 ***
@@ -89,3 +89,36 @@ mount -t overlay overlay /backup/snapshot/ -oro,lowerdir=/backup/base:/upper/0:/
 </pre>
 
 '''NOTE''' that is you try to execute all the tests with multiple snapshots (i.e. run --sn=10), the test will run until it hits the known issue of [https://github.com/amir73il/overlayfs/issues/1 directory rename and multiple snapshots].
+
+==Advanced overlayfs snapshots testing==
+
+===Setup overlayfs snapshot over XFS with reflink support ===
+
+Following example creates a test volume named 'lower_layer' formatted with XFS with reflink support:
+<pre>
+# lvcreate -n lower_layer -L 5g ssd
+# mkfs.xfs -m rmapbt=1,reflink=1 /dev/mapper/ssd-lower_layer 
+meta-data=/dev/mapper/ssd-lower_layer isize=512    agcount=4, agsize=327680 blks
+         =                       sectsz=512   attr=2, projid32bit=1
+         =                       crc=1        finobt=1, sparse=0, rmapbt=1, reflink=1
+...
+# echo /dev/mapper/ssd-lower_layer /base xfs noauto >> /etc/fstab
+</pre>
+
+'''NOTE''' that the name of the volume must end with 'lower-layer' as this is how the testsuite setup recognizes this mount.
+
+To cleanup old tmpfs mounts and setup overlayfs snapshots over the newly created test volume, run:
+<pre>
+# umount /mnt /snapshot /backup/snapshot /backup /lower /upper /base
+# ./run --sn --set-up
+# mount |tail -7
+/dev/mapper/ssd-lower_layer on /base type xfs (rw,relatime,attr2,inode64,noquota)
+/dev/mapper/ssd-lower_layer on /lower type xfs (rw,relatime,attr2,inode64,noquota)
+/dev/mapper/ssd-lower_layer on /upper type xfs (rw,relatime,attr2,inode64,noquota)
+backup on /backup type tmpfs (rw,relatime)
+overlay on /snapshot type overlay (rw,relatime,lowerdir=/lower,upperdir=/upper/0,workdir=/upper/work)
+overlay on /backup/snapshot type overlay (ro,relatime,lowerdir=/backup/base:/snapshot,redirect_dir=on)
+snapshot on /mnt type snapshot (rw,relatime,snapshot=/snapshot,upperdir=/lower,redirect_dir=on)
+</pre>
+
+The testsuite setup recognizes the fstab entry for /base and mounts it as the common file system for /upper and /lower instead of mounting a tmpfs.
