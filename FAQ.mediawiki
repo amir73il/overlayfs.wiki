@@ -1,4 +1,4 @@
-== Which local file systems can be used with overlayfs snapshots? ==
+=== Which local file systems can be used with overlayfs snapshots? ===
 * Any local file system that can be used as overlayfs upper layer:
 ** Not network file systems
 ** Not FUSE file systems
@@ -6,17 +6,17 @@
 * The local file system must support NFS export operations.
 * Without reflink/clone support of local file system the performance overhead of overlayfs snapshots for opening a large file for write can be significant.
 
-== Which local file is recommended for overlayfs snapshots? ==
+=== Which local file is recommended for overlayfs snapshots? ===
 * The reflink support requirement makes XFS with reflink support the best candidate for local file system for overlayfs snapshot.
 * Btrfs could also be used as local file system for overlayfs snapshots, but it already has built in snapshots support.
 * Ext4 and XFS without reflink support can be used with overlayfs snapshots as long as long delays on opening large files for write can be tolerated.
 
-== Differences between overlayfs and Btrfs snapshots? ==
+=== Differences between overlayfs and Btrfs snapshots? ===
 * Overlayfs snapshots work on top of another local file system, btrfs included. Btrfs snapshots are built in.
 * Overlayfs snapshots are on sub-directory level. Btrfs snapshot are on [sub]volume level.
 * Btrfs snapshots are writable and may be nested. Overlayfs snapshots are read-only.
 
-== Differences between overlayfs snapshots and LVM thin snapshots? ==
+=== Differences between overlayfs snapshots and LVM thin snapshots? ===
 * Overlayfs snapshots are on sub-directory level. LVM thin snapshot are on volume level.
 * Overlayfs snapshots use available local file system free space. LVM uses thinp pool blocks.
 * Overlayfs snapshots use local file system block allocators, which are aware of underlying disk geometry. LVM thin volumes mangle the underlying disk layout, which may lead to fragmentation and performance degradation over time.
