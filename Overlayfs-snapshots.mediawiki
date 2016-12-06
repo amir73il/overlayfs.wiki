@@ -42,7 +42,7 @@ POSIX compliance tests and general VFS system calls coverage are run on regular 
 Tests to track specific overlayfs issues are being developed for [https://github.com/amir73il/xfstests xfstests].
 The [https://github.com/amir73il/xfstests-bld xfstests-bld] KVM image is used to run xfstests and it was enhanced to be able to run the overlayfs over xfs+reflink configuration.
 
-Known overlayfs snapshot POC issues are tracked on [https://github.com/amir73il/overlayfs/issues github].
+Known overlayfs snapshots POC issues are tracked on [https://github.com/amir73il/overlayfs/issues github].
 
 == Contributions ==
 Contributions to overlayfs snapshots project are most welcome
