@@ -11,6 +11,6 @@
 * Run stress tests with concurrent file system operations on writable mount to prove race free and low locks contention overhead
 * Run stress tests with concurrent access to the same file/dir in writable mount and in read-only snapshot to prove race free and low locks contention overhead
 
-== Performance ==
+== Benchmarks ==
 * Run performance benchmarks on writable mount to prove low overhead
 * Run performance benchmarks on read-only snapshots to measure the performance overhead compared to local file system access
