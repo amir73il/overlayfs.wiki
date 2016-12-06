@@ -96,7 +96,7 @@ Clone the latest xfsprogs sources from [https://github.com/amir73il/xfsprogs.git
 
 Build and install the latest xfsprogs with XFS reflink support.
 
-===Setup overlayfs snapshot over XFS with reflink support ===
+===Setup overlayfs snapshot mount over XFS with reflink support ===
 
 Following example creates a test volume named 'lower_layer' formatted with XFS with reflink support:
 <pre>
