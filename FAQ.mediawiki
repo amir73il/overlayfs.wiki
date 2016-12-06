@@ -36,4 +36,4 @@
 * More convenient install and usage script will be provided further down the road.
 
 === How can I contribute to overlayfs snapshots project? ===
-* See [[Overlayfs snapshots#Contributing]]
+* See [[Overlayfs snapshots#Contributions]]
