@@ -1,5 +1,5 @@
 Overlayfs exhibits some known issues of non-standard file system behavior.
-These following issues are taken from the overlayfs [https://github.com/amir73il/linux/blob/ovl_snapshot/Documentation/filesystems/overlayfs.txt kernel Documentation].
+The following issues are taken from the [[Overlayfs-overview#non-standard-behavior]] section.
 Solutions to some of these issues are in different stages of development.
 
 == Directory rename ==
