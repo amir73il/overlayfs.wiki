@@ -108,7 +108,7 @@ it changes to something".
 Readdir
 -------
 
-Readdir on current snapshot is very similar to readdir from a regular
+Readdir from latest snapshot is very similar to readdir from a regular
 overlayfs mount of single upper and single lower with one exception -
 lower directory may have been deleted, so whiteouts in an upper dir
 need to be hidden, also when there is no lower directory.
@@ -165,10 +165,10 @@ rename or unlink will of course be noticed and handled).
 Multiple snapshots
 ------------------
 
-Multiple snapshot layers are stacked on top of the current snapshot to
+Multiple snapshot layers are stacked on top of the latest snapshot to
 get a view of the file system at time M.  The historic upper layers are
 stacked in reverse order, oldest upper layer on top.
-For example, to get a view at time 2 from current snapshot at time 4:
+For example, to get a view at time 2 from snapshot at time 4:
 
   mount -t overlay overlay -olowerdir=/upper/2:/upper/3:/snap/4 /snap/2
 
