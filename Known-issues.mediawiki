@@ -12,6 +12,7 @@ Following is a list of '''unimplemented features''' in current overlayfs snapsho
 * Taking new snapshot requires un-mounting the writable mount and the read-only snapshot mounts
 * Snapshot consolidation (delete/merge) is not yet implemented
 
+
 Following is a list of '''untested features''' in current overlayfs snapshots POC:
 
 * Performance benchmarks on writable mount have not been run yet
