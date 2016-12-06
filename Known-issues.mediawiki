@@ -1,7 +1,8 @@
-Following is a list of known issues with the current overlayfs snapshots POC.
+Following is a list of known issues in current overlayfs snapshots POC:
 
-* Snapshot consolidation (delete/merge) is not yet implemented
 * Directory rename breaks snapshot consistency with more then a single snapshot
-* Performance benchmarks have not been run yet
-* Reading from snapshots may exhibit some overlayfs [[non-standard behavior]]
-* Take new snapshot in O(1) time and disk space
+* Take new snapshot requires umount of the writable mount and the read-only snapshot mounts
+
+Following is a list of unimplemented/untested features in current overlayfs snapshots POC:
+* Performance benchmarks on writable mount have not been run yet
+* Snapshot consolidation (delete/merge) is not yet implemented
