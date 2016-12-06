@@ -8,6 +8,9 @@ Overlayfs Snapshots
 This document describes a prototype for a new approach to providing
 ...
 
+Upper Lower and Snapshot
+------------------------
+...
 
 overlay-filesystem functionality in Linux (sometimes referred to as
 union-filesystems).  An overlay-filesystem tries to present a
