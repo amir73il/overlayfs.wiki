@@ -2,10 +2,13 @@
 * Fix [https://github.com/amir73il/overlayfs/issues/1 directory rename across multiple snapshots]
 
 == Features ==
-* Script for simple overlayfs snapshot management (create, delete)
-* Taking a new snapshot requires un-mounting the writable mount
-* Taking a new snapshot requires un-mounting the read-only snapshot mounts
-* Snapshot consolidation (delete/merge) is not yet implemented
+* Script for simple overlayfs snapshot management (mount, create, delete)
+* Overlayfs snapshots support for snapper
+* Take a new snapshot without un-mounting the writable mount
+* Take a new snapshot without un-mounting the read-only snapshot mounts
+* Snapshot offline delete - merge of un-mounted overlayfs layers
+* Snapshot online delete - merge of mounted overlayfs layers
+** "Move up" from lower to upper and delete remaining lower files
 
 == Testing ==
 * Write xfstests to cover all overlayfs [[non standard behavior]] issues
