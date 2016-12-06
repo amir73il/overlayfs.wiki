@@ -1,15 +1,3 @@
-This page lists the '''known issues''' with current overlayfs snapshots POC.
+'''Known issues''' with current overlayfs snapshots POC are tracked on [https://github.com/amir73il/overlayfs/issues github].
 
 For '''unimplemented''' and '''untested''' features see [[snapshots TODO]] page.
-
-==== Directory rename across multiple snapshots ====
-Directory rename may break snapshot consistency with more then a single snapshot.
-
-The unionmount-testsuite tests that demonstrate this issue:
-  run --sn=1 rename-move-dir
-  run --sn=1 rename-pop-dir
-  run --sn=1 rename-new-pop-dir
-
-It is possible to circumvent this issue by mounting the writable mount with the redirect_dir feature disabled, which resorts to the legacy overlayfs -EXDEV behavior. See [[Overlayfs overview#renaming directories]].
-
-
