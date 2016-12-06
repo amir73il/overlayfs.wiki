@@ -102,7 +102,7 @@ Explicit whiteout is requested from the overlay mount by passing a
 negative dentry and non zero open flags to d_real().  d_real() is
 normally used to copy up a file from lower to upper before open
 for write. Similarly, the new API means "copy nothing to upper before
-it changed to something".
+it changes to something".
 
 
 Readdir
@@ -112,6 +112,7 @@ Readdir on current snapshot is very similar to readdir from a regular
 overlayfs mount of single upper and single lower with one exception -
 lower directory may have been deleted, so whiteouts in an upper dir
 need to be hidden, also when there is no lower directory.
+
 
 Renaming directories
 --------------------
@@ -127,7 +128,7 @@ handle it in two different ways:
 2) If the "redirect_fh" feature is enabled, then the file handle of the lower
    directory will be stored in an extended attribute "trusted.overlay.fh" on
    the copied up directory.  The file handle is then used to lookup the lower 
-   directory whe reading from snapshot.  This lookup method is invariant to
+   directory when reading from snapshot.  This lookup method is invariant to
    lower directory renames.
 
 
