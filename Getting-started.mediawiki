@@ -88,4 +88,4 @@ mount -t overlay overlay /snapshot -olowerdir=/lower,upperdir=/upper/4,workdir=/
 mount -t overlay overlay /backup/snapshot/ -oro,lowerdir=/backup/base:/upper/0:/upper/1:/upper/2:/upper/3:/snapshot
 </pre>
 
-'''NOTE''' that is you try to execute all the tests with multiple snapshots (i.e. run --sn=10), the test will run until it hits the 
+'''NOTE''' that is you try to execute all the tests with multiple snapshots (i.e. run --sn=10), the test will run until it hits the known issue of [https://github.com/amir73il/overlayfs/issues/1 directory rename and multiple snapshots].
