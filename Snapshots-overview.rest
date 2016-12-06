@@ -1,3 +1,5 @@
+This page should be synced with Documentation/filesystems/overlayfs-snapshots.txt.
+
 Written by: Amir Goldstein
 
 See Documentation/filesystems/overlayfs.txt for required background.
