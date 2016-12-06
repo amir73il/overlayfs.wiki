@@ -12,7 +12,7 @@ Non empty lower directory rename returns -EXDEV.
 The copy_up operation essentially creates a new, identical file and moves it over to the old name.
 Any files that were open for read before the copy up will continue to access the old data.
 * fix is available on Miklos' overlayfs-rorw branch
-* xfstest overlay/016 was added to track this issue
+* xfstest [https://github.com/amir73il/xfstests/blob/overlayfs-devel/tests/overlay/016 overlay/016] was added to track this issue
 
 == Stable inode numbers ==
 The copy up file may be on a different filesystem, so both st_dev and st_ino of the file may change.
