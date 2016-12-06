@@ -29,3 +29,11 @@
 * LVM thin volumes mangle the underlying block layout, which may lead to fragmentation and performance degradation over time.
 * Overlayfs snapshot should have negligible performance overhead on file system operations.
 * LVM thin volumes incur copy on write cost per block write, because they do not work with native file system block size.
+
+=== Can I take overlayfs snapshots for a test drive? ===
+* Yes. You can.
+* See [[Getting started]] for a general idea.
+* More convenient install and usage script will be provided further down the road.
+
+=== How can I contribute to overlayfs snapshots project? ===
+* See [[Overlayfs snapshots#Contributing]]
