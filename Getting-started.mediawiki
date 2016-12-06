@@ -1,0 +1,63 @@
+=Install overlayfs snapshots=
+
+==Download and build kernel with overlayfs snapshots support==
+Clone the kernel sources from [https://github.com/amir73il/linux.git github].
+
+Build the kernel with overlayfs module and choose to enable overlayfs snapshots and redirect_fh features:
+<pre>
+Overlay filesystem support (OVERLAY_FS) [N/m/y/?] (NEW) m
+  Overlayfs: turn on redirect dir feature by default (OVERLAY_FS_REDIRECT_DIR) [N/y/?] (NEW) y
+    Overlayfs: turn on redirect by file handle by default (OVERLAY_FS_REDIRECT_FH) [N/y/?] (NEW) y
+  Overlayfs snapshot support (Experimental) (OVERLAY_FS_SNAPSHOT) [N/y/?] (NEW) y
+</pre>
+
+==Test overlayfs snapshots==
+
+===Setup overlayfs snapshot mount===
+Clone the enhanced unionmount-testsuite sources from [https://github.com/amir73il/unionmount-testsuite.git github].
+
+To setup overlayfs snapshots over tmpfs, run:
+<pre>
+# sudo mkdir -p /base /lower /upper /backup /snapshot /mnt
+# sudo ./run --sn --set-up
+# mount |tail -7
+lower_layer on /base type tmpfs (rw,relatime)
+lower_layer on /lower type tmpfs (rw,relatime)
+lower_layer on /upper type tmpfs (rw,relatime)
+backup on /backup type tmpfs (rw,relatime)
+overlay on /snapshot type overlay (rw,relatime,lowerdir=/lower,upperdir=/upper/0,workdir=/upper/work)
+overlay on /backup/snapshot type overlay (ro,relatime,lowerdir=/backup/base:/snapshot,redirect_dir=on)
+snapshot on /mnt type snapshot (rw,relatime,snapshot=/snapshot,upperdir=/lower,redirect_dir=on)
+</pre>
+
+* /base is the common file system for /lower and /upper
+* /lower and /upper are bind mounts into /base
+* /lower contains an initial setup of files and dirs for the different tests
+* /upper contains empty upper layer 0 and works dir
+* /backup is another tmpfs. /backup/base is empty.
+* /backup/full contains a full copy of the setup in lower before the tests begin
+* /snapshot is the "current" snapshot (/lower + /upper)
+* /backup/snapshot is the "first" snapshot (<no older upper layers> + "current" /snapshot)
+* /mnt is the overlayfs snapshot mount where every change in /lower triggers COW to /upper/0
+
+===Test overlayfs snapshot tests===
+To execute all unionmount tests with overlayfs snapshots, run:
+<pre>
+# sudo time ./run --sn
+***
+*** ./run --sn --ts=0 open-plain
+***
+TEST open-plain.py:10: Open O_RDONLY
+ ./run --open-file /mnt/a/foo100 -r -R :xxx:yyy:zzz
+ ./run --open-file /mnt/a/foo100 -r -R :xxx:yyy:zzz
+
+...
+
+TEST impermissible.py:75: Impermissible utimes
+ ./run --utimes /mnt/a/rootfile104 -B -E EACCES
+ ./run --utimes /mnt/a/rootfile104 -B -E EACCES
+ ./run --utimes /mnt/a/rootfile104
+ ./run --open-file /mnt/a/rootfile104 -r -R :xxx:yyy:zzz
+2.06user 9.46system 0:35.75elapsed 32%CPU (0avgtext+0avgdata 24520maxresident)k
+0inputs+0outputs (0major+619086minor)pagefaults 0swaps
+</pre>
