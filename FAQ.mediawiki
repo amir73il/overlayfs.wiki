@@ -27,5 +27,5 @@
 * Overlayfs snapshots use available local file system free space. LVM uses thinp pool blocks.
 * Overlayfs snapshots use local file system block allocators, which are aware of underlying disk geometry.
 * LVM thin volumes mangle the underlying block layout, which may lead to fragmentation and performance degradation over time.
-* Overlayfs snapshot should have negligible performance overhead on writable mount operations.
-* LVM thin volumes incur copy on write cost per block, because they do not work with native file system block size
+* Overlayfs snapshot should have negligible performance overhead on file system operations.
+* LVM thin volumes incur copy on write cost per block write, because they do not work with native file system block size.
