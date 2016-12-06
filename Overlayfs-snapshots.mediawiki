@@ -1,3 +1,6 @@
+Overlayfs snapshots bring file level snapshots capability
+to any local file system.
+
 Overlayfs snapshots feature is a POC at this stage.
 
 The project goal is to get overlayfs snapshots from POC to production stage and to get the feature upstreamed.
