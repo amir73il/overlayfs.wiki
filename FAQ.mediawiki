@@ -26,4 +26,4 @@
 * Overlayfs snapshots are on directory sub-tree level. LVM thin snapshot are on volume level.
 * Overlayfs snapshots use available local file system free space. LVM uses thinp pool blocks.
 * Overlayfs snapshots use local file system block allocators, which are aware of underlying disk geometry.
-* LVM thin volumes mangle the underlying disk layout, which may lead to fragmentation and performance degradation over time.
+* LVM thin volumes mangle the underlying block layout, which may lead to fragmentation and performance degradation over time.
