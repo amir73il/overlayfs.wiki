@@ -10,6 +10,6 @@ The unionmount-testsuite tests that demonstrate this issue:
   run --sn=1 rename-pop-dir
   run --sn=1 rename-new-pop-dir
 
-It is possible to circumvent this issue by mounting the writable mount with the redirect_dir disabled, which resorts to the legacy overlayfs -EXDEV behavior. See [[Overlayfs overview#renaming directories]].
+It is possible to circumvent this issue by mounting the writable mount with the redirect_dir feature disabled, which resorts to the legacy overlayfs -EXDEV behavior. See [[Overlayfs overview#renaming directories]].
 
 
