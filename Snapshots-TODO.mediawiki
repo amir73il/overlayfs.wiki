@@ -1,5 +1,5 @@
 == Bugs ==
-
+* Fix [[Known issues#Directory rename across multiple snapshots]]
 
 * Taking a new snapshot requires un-mounting the writable mount
 * Taking a new snapshot requires un-mounting the read-only snapshot mounts
