@@ -11,13 +11,13 @@ Non empty lower directory rename returns -EXDEV.
 == ro/rw fd data inconsistency ==
 The copy_up operation essentially creates a new, identical file and moves it over to the old name.
 Any files that were open for read before the copy up will continue to access the old data.
-* fix is available on Miklos' overlayfs-rorw branch
+* fix is available on Miklos' [http://git.kernel.org/cgit/linux/kernel/git/mszeredi/vfs.git/log/?h=overlayfs-rorw overlayfs-rorw branch]
 * xfstest [https://github.com/amir73il/xfstests/blob/overlayfs-devel/tests/overlay/016 overlay/016] was added to track this issue
 
 == Stable inode numbers ==
 The copy up file may be on a different filesystem, so both st_dev and st_ino of the file may change.
 This unexpected behavior breaks a few user program, such as yum and tar.
-* Miklos posted a raw POC available on his overlayfs-constino branch
+* Miklos posted a raw POC available on his [http://git.kernel.org/cgit/linux/kernel/git/mszeredi/vfs.git/log/?h=overlayfs-constino overlayfs-constino branch]
 * The readdir implementation (stable d_ino specifically) is very slow and needs to be optimized
 * ''A related, but more far away goal after stable inode numbers could be stable file handles, which would allow exporting an overlayfs over NFS.'' 
 
