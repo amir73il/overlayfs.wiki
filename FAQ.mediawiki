@@ -1,4 +1,4 @@
-== Which local file systems can used with overlayfs snapshots? ==
+== Which local file systems can be used with overlayfs snapshots? ==
 * Any local file system that can be used as overlayfs upper layer:
 ** Not network file systems
 ** Not FUSE file systems
