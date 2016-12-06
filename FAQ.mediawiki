@@ -7,8 +7,8 @@
 * reflink/clone support of local file system is essential to overlayfs snapshots performance
 
 == What is the difference between overlayfs and Btrfs snapshots? ==
-* Overlayfs snapshots work on top of any local file system, btrfs included.
-* Overlayfs snapshots are on sub-directory level. Btrfs snapshot are on volume and sub-volume level.
+* Overlayfs snapshots work on top of any local file system, btrfs included
+* Overlayfs snapshots are on sub-directory level. Btrfs snapshot are on [sub]volume level.
 * Btrfs snapshots are writable and stackable. Overlayfs snapshots are read-only.
 
 == What is the difference between overlayfs snapshots and LVM thinp snapshots? ==
