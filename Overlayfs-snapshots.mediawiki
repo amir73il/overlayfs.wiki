@@ -44,4 +44,4 @@ The [https://github.com/amir73il/xfstests-bld xfstests-bld] KVM image is used to
 Contributions to overlayfs snapshots project are most welcome
 in the form of code review, testing, articles and public attention.
 
-Please post any questions to the author of the patches and CC the [linux-unionfs@vger.kernel.org linux-unionfs mailing list].
+Please post any questions to the author of the patches and CC the [mailto:linux-unionfs@vger.kernel.org linux-unionfs] mailing list.
