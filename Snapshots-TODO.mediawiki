@@ -7,7 +7,7 @@
 * Take a new snapshot without un-mounting the writable mount
   mount -o remount,snapshot=/mnt@{N} /mnt
 * Take a new snapshot without un-mounting older snapshot mounts
-  mount -o remount,lowerdir=<snap{N-1}>:...<snap0>:/mnt@{N} /mnt@0
+  mount -o remount,lowerdir=<snap0>:...<snap{N-1}>:/mnt@{N} /mnt@0
 * Snapshot offline delete - merge of un-mounted overlayfs layers
 ** Merge 2 directories and cleanup whiteouts that do not cover anything
 * Snapshot online delete - merge of mounted overlayfs layers
