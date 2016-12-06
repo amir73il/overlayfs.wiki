@@ -68,7 +68,7 @@ TEST impermissible.py:75: Impermissible utimes
 ===Run overlayfs multiple snapshots tests===
 To execute a specific test (e.g. mkdir) with a up to 10 overlayfs snapshots, run:
 <pre>
-# sudo ./run --sn mkdir
+# sudo ./run --sn=10 mkdir
 ***
 *** ./run --sn=10 --ts=0 mkdir
 ***
@@ -87,3 +87,5 @@ TEST mkdir.py:114: Create directory over dangling sym
 mount -t overlay overlay /snapshot -olowerdir=/lower,upperdir=/upper/4,workdir=/upper/work
 mount -t overlay overlay /backup/snapshot/ -oro,lowerdir=/backup/base:/upper/0:/upper/1:/upper/2:/upper/3:/snapshot
 </pre>
+
+'''NOTE''' that is you try to execute all the tests with multiple snapshots (i.e. run --sn=10), the test will run until it hits the 
