@@ -1,6 +1,6 @@
-Overlayfs snapshots project is developed by [http://www.ctera.com/ CTERA Networks] as the successor of [http://next3.sf.net/ NEXT3(R)] to provide local snapshots capability for its [http://www.ctera.com/technology/cloud-storage-gateways/ Cloud Storage Gateways].
+Overlayfs snapshots project is a POC at this stage.
 
-'''The project's current status is POC.'''
+The project goal is to get overlayfs snapshot from POC to production.
 
 == Requirements ==
 * Incremental read-only snapshots of directory sub-tree
