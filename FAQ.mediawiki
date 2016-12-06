@@ -1,8 +1,8 @@
 === What is the development status of overlayfs snapshots? ===
 * Overlayfs snapshots feature is a POC
 * The major drawback at this stage of POC is that taking a new snapshot requires that applications do not have any open files in the target directory sub-tree
-* There is a testsuite that verifies snapshots consistency. See [[Overlayfs snapshots#testing]]
-* There is one known issue regarding [https://github.com/amir73il/overlayfs/issues/1 directory rename and multiple snapshots]
+* There is a testsuite that verifies snapshots consistency (see [[Overlayfs snapshots#testing]]).
+* There is one known issue regarding [https://github.com/amir73il/overlayfs/issues/1 directory rename and multiple snapshots].
 
 === Which local file systems can be used with overlayfs snapshots? ===
 * Any local file system that can be used as overlayfs upper layer:
