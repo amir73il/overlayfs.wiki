@@ -1,5 +1,5 @@
 Overlayfs exhibits some known issues of non-standard file system behavior.
-The following issues are taken from the [[Overlayfs-overview#non-standard-behavior]] section.
+The following issues are taken from the [[Overlayfs overview#Non standard behavior]] section.
 Solutions to some of these issues are in different stages of development.
 
 == Directory rename ==
