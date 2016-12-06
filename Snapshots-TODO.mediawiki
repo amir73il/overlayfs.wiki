@@ -1,5 +1,5 @@
 == Bugs ==
-* Fix [https://github.com/amir73il/overlayfs/issues/1 Directory rename across multiple snapshots]
+* Fix [https://github.com/amir73il/overlayfs/issues/1 directory rename across multiple snapshots]
 
 == Features ==
 * Taking a new snapshot requires un-mounting the writable mount
