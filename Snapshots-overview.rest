@@ -37,6 +37,7 @@ tools ignore these values and will not be affected.
 Upper and Lower
 ---------------
 
+...
 An overlay filesystem combines two filesystems - an 'upper' filesystem
 and a 'lower' filesystem.  When a name exists in both filesystems, the
 object in the 'upper' filesystem is visible while the object in the
@@ -61,6 +62,7 @@ filesystem type.
 Directories
 -----------
 
+...
 Overlaying mainly involves directories.  If a given name appears in both
 upper and lower filesystems and refers to a non-directory in either,
 then the lower object is hidden - the name refers only to the upper
@@ -89,59 +91,32 @@ Only the lists of names from directories are merged.  Other content
 such as metadata and extended attributes are reported for the upper
 directory only.  These attributes of the lower directory are hidden.
 
-whiteouts and opaque directories
---------------------------------
+Explicit whiteouts
+------------------
 
-In order to support rm and rmdir without changing the lower
-filesystem, an overlay filesystem needs to record in the upper filesystem
-that files have been removed.  This is done using whiteouts and opaque
-directories (non-directories are always opaque).
+In order to support create and mkdir in lower without the risk of
+those objects apearing in the snapshot, whiteouts need to be created in
+upper prior to creating objects in lower.
 
-A whiteout is created as a character device with 0/0 device number.
-When a whiteout is found in the upper level of a merged directory, any
-matching name in the lower level is ignored, and the whiteout itself
-is also hidden.
+Explicit whiteout is requested from the overlay mount by passing a
+negative dentry and non zero open flags to d_real().  d_real() is
+normally used to copy up a file from lower to upper before open
+for write. Similarly, the new API means "copy nothing to upper before
+it changed to something".
 
-A directory is made opaque by setting the xattr "trusted.overlay.opaque"
-to "y".  Where the upper filesystem contains an opaque directory, any
-directory in the lower filesystem with the same name is ignored.
 
-readdir
+Readdir
 -------
 
-When a 'readdir' request is made on a merged directory, the upper and
-lower directories are each read and the name lists merged in the
-obvious way (upper is read first, then lower - entries that already
-exist are not re-added).  This merged name list is cached in the
-'struct file' and so remains as long as the file is kept open.  If the
-directory is opened and read by two processes at the same time, they
-will each have separate caches.  A seekdir to the start of the
-directory (offset 0) followed by a readdir will cause the cache to be
-discarded and rebuilt.
+Readdir on current snapshot is very similar to readdir from a regular
+overlayfs mount of single upper and single lower with one exception -
+lower directory may have been deleted, so whiteouts in an upper dir
+need to be hidden, also when there is no lower directory.
 
-This means that changes to the merged directory do not appear while a
-directory is being read.  This is unlikely to be noticed by many
-programs.
-
-seek offsets are assigned sequentially when the directories are read.
-Thus if
-  - read part of a directory
-  - remember an offset, and close the directory
-  - re-open the directory some time later
-  - seek to the remembered offset
-
-there may be little correlation between the old and new locations in
-the list of filenames, particularly if anything has changed in the
-directory.
-
-Readdir on directories that are not merged is simply handled by the
-underlying directory (upper or lower).
-
-renaming directories
+Renaming directories
 --------------------
 
-When renaming a directory that is on the lower layer or merged (i.e. the
-directory was not created on the upper layer to start with) overlayfs can
+When renaming a directory in the lower layer overlayfs snapshot mount can
 handle it in two different ways:
 
 1) return EXDEV error: this error is returned by rename(2) when trying to
@@ -149,15 +124,17 @@ handle it in two different ways:
    applications are usually prepared to hande this error (mv(1) for example
    recursively copies the directory tree).  This is the default behavior.
 
-2) If the "redirect_dir" feature is enabled, then the directory will be
-   copied up (but not the contents).  Then the "trusted.overlay.redirect"
-   extended attribute is set to the path of the original location from the
-   root of the overlay.  Finally the directory is moved to the new
-   location.
+2) If the "redirect_fh" feature is enabled, then the file handle of the lower
+   directory will be stored in an extended attribute "trusted.overlay.fh" on
+   the copied up directory.  The file handle is then used to lookup the lower 
+   directory whe reading from snapshot.  This lookup method is invariant to
+   lower directory renames.
+
 
 Non-directories
 ---------------
 
+...
 Objects that are not directories (files, symlinks, device-special
 files etc.) are presented either from the upper or lower filesystem as
 appropriate.  When a file in the lower filesystem is accessed in a way
@@ -184,53 +161,24 @@ overlay filesystem (though an operation on the name of the file such as
 rename or unlink will of course be noticed and handled).
 
 
-Multiple lower layers
----------------------
+Multiple snapshots
+------------------
 
-Multiple lower layers can now be given using the the colon (":") as a
-separator character between the directory names.  For example:
+Multiple snapshot layers are stacked on top of the current snapshot to
+get a view of the file system at time M.  The historic upper layers are
+stacked in reverse order, oldest upper layer on top.
+For example, to get a view at time 2 from current snapshot at time 4:
 
-  mount -t overlay overlay -olowerdir=/lower1:/lower2:/lower3 /merged
+  mount -t overlay overlay -olowerdir=/upper/2:/upper/3:/snap/4 /snap/2
 
-As the example shows, "upperdir=" and "workdir=" may be omitted.  In
-that case the overlay will be read-only.
+As the example shows, "upperdir=" and "workdir=" are omitted, so the
+mount is read-only.
 
-The specified lower directories will be stacked beginning from the
-rightmost one and going left.  In the above example lower1 will be the
-top, lower2 the middle and lower3 the bottom layer.
-
-
-Non-standard behavior
----------------------
-
-The copy_up operation essentially creates a new, identical file and
-moves it over to the old name.  The new file may be on a different
-filesystem, so both st_dev and st_ino of the file may change.
-
-Any open files referring to this inode will access the old data.
-
-If a file with multiple hard links is copied up, then this will
-"break" the link.  Changes will not be propagated to other names
-referring to the same inode.
-
-Unless "redirect_dir" feature is enabled, rename(2) on a lower or merged
-directory will fail with EXDEV.
-
-Changes to underlying filesystems
----------------------------------
-
-Offline changes, when the overlay is not mounted, are allowed to either
-the upper or the lower trees.
-
-Changes to the underlying filesystems while part of a mounted overlay
-filesystem are not allowed.  If the underlying filesystem is changed,
-the behavior of the overlay is undefined, though it will not result in
-a crash or deadlock.
 
 Testsuite
 ---------
 
-There is a fork of the testsuite developed by David Howells, with overlayfs snaphsots support at:
+There is a fork of the testsuite developed by David Howells, with support for testinng overlayfs snapshots at:
 
   https://github.com/amir73il/unionmount-testsuite.git
 
