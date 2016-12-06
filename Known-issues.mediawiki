@@ -1,5 +1,4 @@
 Following is a list of '''known issues''' in current overlayfs snapshots POC:
-
 * Directory rename breaks snapshot consistency with more then a single snapshot
 
 The unionmount-testsuite tests that demonstrate this issue:
@@ -8,7 +7,6 @@ The unionmount-testsuite tests that demonstrate this issue:
   run --sn=1 rename-new-pop-dir
 
 Following is a list of '''unimplemented features''' in current overlayfs snapshots POC:
-
 * Taking a new snapshot requires un-mounting the writable mount
 * Taking a new snapshot requires un-mounting the read-only snapshot mounts
 * Snapshot consolidation (delete/merge) is not yet implemented
