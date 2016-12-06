@@ -91,6 +91,10 @@ mount -t overlay overlay /backup/snapshot/ -oro,lowerdir=/backup/base:/upper/0:/
 '''NOTE''' that is you try to execute all the tests with multiple snapshots (i.e. run --sn=10), the test will run until it hits the known issue of [https://github.com/amir73il/overlayfs/issues/1 directory rename and multiple snapshots].
 
 ==Advanced overlayfs snapshots testing==
+===Download and build xfsprogs with XFS reflink support===
+Clone the latest xfsprogs sources from [https://github.com/amir73il/xfsprogs.git github].
+
+Build and install the latest xfsprogs with XFS reflink support.
 
 ===Setup overlayfs snapshot over XFS with reflink support ===
 
