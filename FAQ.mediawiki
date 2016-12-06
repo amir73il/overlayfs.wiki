@@ -1,3 +1,9 @@
+=== What is the development status of overlayfs snapshots? ===
+* Overlayfs snapshots feature is a POC
+* Taking a new snapshot requires that applications do not have any open files in the target directory sub-tree
+* There is a testsuite that verifies snapshots consistency. See [[Overlayfs snapshots#testing]]
+* There is one known issue regarding [https://github.com/amir73il/overlayfs/issues/1 directory rename and multiple snapshots]
+
 === Which local file systems can be used with overlayfs snapshots? ===
 * Any local file system that can be used as overlayfs upper layer:
 ** Not network file systems
@@ -13,11 +19,11 @@
 
 === Differences between overlayfs and Btrfs snapshots? ===
 * Overlayfs snapshots work on top of another local file system, btrfs included. Btrfs snapshots are built in.
-* Overlayfs snapshots are on sub-directory level. Btrfs snapshot are on [sub]volume level.
+* Overlayfs snapshots are on directory sub-tree level. Btrfs snapshot are on [sub]volume level.
 * Btrfs snapshots are writable and may be nested. Overlayfs snapshots are read-only.
 
 === Differences between overlayfs snapshots and LVM thin snapshots? ===
-* Overlayfs snapshots are on sub-directory level. LVM thin snapshot are on volume level.
+* Overlayfs snapshots are on directory sub-tree level. LVM thin snapshot are on volume level.
 * Overlayfs snapshots use available local file system free space. LVM uses thinp pool blocks.
 * Overlayfs snapshots use local file system block allocators, which are aware of underlying disk geometry.
 * LVM thin volumes mangle the underlying disk layout, which may lead to fragmentation and performance degradation over time.
