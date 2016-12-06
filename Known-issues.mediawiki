@@ -9,11 +9,11 @@ The unionmount-testsuite tests that demonstrate this issue:
 
 Following is a list of '''unimplemented features''' in current overlayfs snapshots POC:
 
-* Taking new snapshot requires un-mounting the writable mount and the read-only snapshot mounts
+* Taking a new snapshot requires un-mounting the writable mount and the read-only snapshot mounts
 * Snapshot consolidation (delete/merge) is not yet implemented
-
 
 Following is a list of '''untested features''' in current overlayfs snapshots POC:
 
 * Performance benchmarks on writable mount have not been run yet
 * Stress tests with concurrent file system operations have not been run yet
+* Concurrent access to the file in writable mount and read-only snapshot need to be stress tested to look for race conditions
