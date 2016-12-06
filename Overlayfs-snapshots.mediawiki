@@ -20,7 +20,6 @@ The project goal is to get overlayfs snapshots from POC to production stage and 
 
 * [[FAQ]]
 * [[Getting started]]
-* [[Known issues]]
 
 === Developers ===
 
