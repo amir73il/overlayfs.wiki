@@ -1,3 +1,0 @@
-'''Known issues''' with current overlayfs snapshots POC are tracked on [https://github.com/amir73il/overlayfs/issues github].
-
-For '''unimplemented''' and '''untested''' features please visit [[snapshots TODO]] page.
