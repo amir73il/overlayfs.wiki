@@ -6,7 +6,7 @@ The unionmount-testsuite tests that demonstrate this issue:
   run --sn=1 rename-pop-dir
   run --sn=1 rename-new-pop-dir
 
-It is possible to circumvent this issue by mounting the writable mount with the redirect_dir=off mount option, which resorts to old overlayfs -EXDEV behavior for populated directory rename.
+It is possible to circumvent this issue by mounting the writable mount with the redirect_dir=off mount option, which resorts to old -EXDEV behavior. See [[Overlayfs overview#renaming directories]].
 
 Following is a list of '''unimplemented features''' in current overlayfs snapshots POC:
 * Taking a new snapshot requires un-mounting the writable mount
