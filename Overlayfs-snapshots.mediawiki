@@ -1,6 +1,6 @@
 Overlayfs snapshots project is a POC at this stage.
 
-The project goal is to get overlayfs snapshot from POC to production.
+The project goal is to get overlayfs snapshot from POC to production stage.
 
 == Requirements ==
 * Incremental read-only snapshots of directory sub-tree
