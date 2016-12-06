@@ -40,8 +40,8 @@ snapshot on /mnt type snapshot (rw,relatime,snapshot=/snapshot,upperdir=/lower,r
 * /backup/snapshot is the "first" snapshot ((no older upper layers) + "current" /snapshot)
 * /mnt is the overlayfs snapshot mount where every change in /lower triggers COW to /upper/0
 
-===Test overlayfs snapshot tests===
-To execute all unionmount tests with overlayfs snapshots, run:
+===Run overlayfs snapshot tests===
+To execute all unionmount tests with a single overlayfs snapshot, run:
 <pre>
 # sudo time ./run --sn
 ***
