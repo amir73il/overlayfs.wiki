@@ -2,6 +2,7 @@
 * Fix [https://github.com/amir73il/overlayfs/issues/1 directory rename across multiple snapshots]
 
 == Features ==
+* Script for simple overlayfs snapshot management (create, delete)
 * Taking a new snapshot requires un-mounting the writable mount
 * Taking a new snapshot requires un-mounting the read-only snapshot mounts
 * Snapshot consolidation (delete/merge) is not yet implemented
