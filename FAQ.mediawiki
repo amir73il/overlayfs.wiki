@@ -1,0 +1,17 @@
+== Which local file systems can used with overlayfs snapshots? ==
+* Any local file system that can be used as overlayfs upper layer
+** Not network file systems
+** Not FUSE file systems
+** Not another overlay file system
+* The local file system must support NFS export operations
+* reflink support (clone_file_range) of local file system is essential to overlayfs snapshots file COW performance
+
+== What is the difference between overlayfs and Btrfs snapshots? ==
+* Overlayfs snapshots work on top of any local file system, btrfs included.
+* Overlayfs snapshots are on sub-directory level. Btrfs snapshot are on volume and sub-volume level.
+* Btrfs snapshots are writable and stackable. Overlayfs snapshots are read-only.
+
+== What is the difference between overlayfs snapshots and LVM thinp snapshots? ==
+* Performance: no per block overhead to write performance
+* Maintenance: no need to pre-allocate disk space for snapshots 
+* Persistence: snapshots don't vanish when disk is full
