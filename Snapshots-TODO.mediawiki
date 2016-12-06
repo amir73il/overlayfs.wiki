@@ -5,8 +5,11 @@
 * Script for simple overlayfs snapshot management (mount, create, delete)
 * Overlayfs snapshots support for snapper
 * Take a new snapshot without un-mounting the writable mount
+** e.g.: ''mount -o remount,snapshot=/mnt@{N} /mnt''
 * Take a new snapshot without un-mounting the read-only snapshot mounts
+** e.g.: ''mount -o remount,lowerdir=<snap{N-1}>:...<snap0>:/mnt@{N} /mnt@0''
 * Snapshot offline delete - merge of un-mounted overlayfs layers
+** Merge 2 directories and cleanup whiteouts that do not cover anything
 * Snapshot online delete - merge of mounted overlayfs layers
 ** "Move up" from lower to upper and delete remaining lower files
 
