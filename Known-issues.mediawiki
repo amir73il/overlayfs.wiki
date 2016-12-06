@@ -1,5 +1,6 @@
 This page lists the '''known issues''' with current overlayfs snapshots POC.
-For '''missing''' and '''untested''' features see [[snapshots TODO]] page.
+
+For '''unimplemented''' and '''untested''' features see [[snapshots TODO]] page.
 
 * Directory rename breaks snapshot consistency with more then a single snapshot
 
