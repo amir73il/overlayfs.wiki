@@ -4,7 +4,7 @@
 ** Not FUSE file systems
 ** Not another overlay file system
 * The local file system must support NFS export operations
-* reflink/clone support of local file system is essential to overlayfs snapshots write performance
+* reflink/clone support of local file system is essential to overlayfs snapshots performance
 
 == What is the difference between overlayfs and Btrfs snapshots? ==
 * Overlayfs snapshots work on top of any local file system, btrfs included.
