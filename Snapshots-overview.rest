@@ -187,7 +187,8 @@ their content, e.g.:
 Testsuite
 ---------
 
-There is a fork of the testsuite developed by David Howells, with support for testing overlayfs snapshots at:
+There is a fork of the testsuite developed by David Howells, with support
+for testing overlayfs snapshots at:
 
   https://github.com/amir73il/unionmount-testsuite.git
 
