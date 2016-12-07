@@ -119,10 +119,10 @@ programs.
 
 seek offsets are assigned sequentially when the directories are read.
 Thus if
-- read part of a directory
-- remember an offset, and close the directory
-- re-open the directory some time later
-- seek to the remembered offset
+* read part of a directory
+* remember an offset, and close the directory
+* re-open the directory some time later
+* seek to the remembered offset
 
 there may be little correlation between the old and new locations in
 the list of filenames, particularly if anything has changed in the
