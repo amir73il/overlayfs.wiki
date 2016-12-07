@@ -118,7 +118,7 @@ directory is being read.  This is unlikely to be noticed by many
 programs.
 
 seek offsets are assigned sequentially when the directories are read.
-Thus if:
+Thus if
 
 - read part of a directory
 - remember an offset, and close the directory
