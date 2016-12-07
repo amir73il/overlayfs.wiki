@@ -116,7 +116,7 @@ in two different ways:
 
 2. If the "redirect_fh" feature is enabled, then the file handle of the lower
    directory will be stored in an extended attribute "trusted.overlay.fh" on
-   the copied up directory.  The file handle is then used to lookup the lower 
+   the copied up directory.  The file handle is then used to lookup the lower
    directory when reading from the snapshot overlay.  This lookup method is
    invariant to lower directory renames.
 
