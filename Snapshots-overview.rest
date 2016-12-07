@@ -43,7 +43,7 @@ of that object, but its content shall remain constant.
 Snapshot mount
 --------------
 
-The secret souce that is responsible of 'covering up' before lower layer
+The secret sauce that is responsible of 'covering up' before lower layer
 changes is the 'snapshot mount'. A 'snapshot mount', although similar by
 name, is not a the same as a 'snapshot overlay'. In fact, it is not an
 overlay at all.
@@ -85,7 +85,7 @@ Underlying filesystem
 The upper and lower directories of a snapshot overlay must be on the
 same underlying filesystem.  The underlying filesystem must be supported
 for an overlay upper layer, so it must be writable and must be a local
-filesystem with extended attribues support.
+filesystem with extended attributes support.
 
 On top of these standard overlayfs requirements, the underlying filesystem
 must also support NFS export operations, so it could use the "rediect_fh"
@@ -111,7 +111,7 @@ in two different ways:
 
 1. return EXDEV error: this error is returned by rename(2) when trying to
    move a file or directory across filesystem boundaries.  Hence
-   applications are usually prepared to hande this error (mv(1) for example
+   applications are usually prepared to handle this error (mv(1) for example
    recursively copies the directory tree).  This is the default behavior.
 
 2. If the "redirect_fh" feature is enabled, then the file handle of the lower
@@ -128,7 +128,7 @@ With regular overlay, when a new directory is created in upper on top of
 a whited out object, that directory is marked as opaque to prevent merging
 it with lower directories of the same name.
 
-With snapshot overlay, a similar result is achived implicitly from the
+With snapshot overlay, a similar result is achieved implicitly from the
 "redirect_fh" feature. When a lower directory has been deleted and a new
 object of the same name created in its place, the file handle stored in
 the upper directory, that used to lookup the lower directory becomes stale.
@@ -142,7 +142,7 @@ Explicit whiteouts
 ------------------
 
 In order to support create and mkdir in lower without the risk of those
-objects bing exposed in the snapshot overlay, whiteouts need to be created
+objects being exposed in the snapshot overlay, whiteouts need to be created
 in upper prior to creating objects in lower.
 
 Explicit whiteout is requested from the overlay mount by passing a
@@ -160,7 +160,7 @@ mount, but only a single level of nesting is allowed. Together with
 the underlying filesystem at level 0, this amounts to the maximum allowed
 filesystem stack depth of 2.
 
-To get a view of anyting but the latest snapshot overlay, a single
+To get a view of anything but the latest snapshot overlay, a single
 overlayfs mount is stacked on top of the latest snapshot overlay and
 the historic upper layers are used as lower layers in reverse order,
 oldest upper layer on top. For example, to get a view at time 2 from
