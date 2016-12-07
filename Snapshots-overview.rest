@@ -7,120 +7,108 @@ See Documentation/filesystems/overlayfs.txt for required background.
 Overlayfs Snapshots
 ===================
 
-This document describes a prototype for a new approach to providing
-...
+This document describes the overlayfs snapshots feature.
 
-Upper Lower and Snapshot
-------------------------
-...
+Snapshot overlay
+----------------
 
-overlay-filesystem functionality in Linux (sometimes referred to as
-union-filesystems).  An overlay-filesystem tries to present a
-filesystem which is the result over overlaying one filesystem on top
-of the other.
+A 'snapshot overlay' may be thought of as a 'reverse overlay'.
+It looks exactly like a regular overlay mount with one 'lower' layer
+and one 'upper' layer, combined into a unified view, e.g.:
 
-The result will inevitably fail to look exactly like a normal
-filesystem for various technical reasons.  The expectation is that
-many use cases will be able to ignore these differences.
+  mount -t overlay snap0 -olowerdir=/lower,upperdir=/upper/0,\
+workdir=/work /snap/0
 
-This approach is 'hybrid' because the objects that appear in the
-filesystem do not all appear to belong to that filesystem.  In many
-cases an object accessed in the union will be indistinguishable
-from accessing the corresponding object from the original filesystem.
-This is most obvious from the 'st_dev' field returned by stat(2).
+Although the mount looks the same and has similar characteristics to
+a regular overlay mount, it is used in a non conventional way for a
+different use case.
 
-While directories will report an st_dev from the overlay-filesystem,
-all non-directory objects will report an st_dev from the lower or
-upper filesystem that is providing the object.  Similarly st_ino will
-only be unique when combined with st_dev, and both of these can change
-over the lifetime of a non-directory object.  Many applications and
-tools ignore these values and will not be affected.
+With a regular overlay mount, the lower layer is expected to remain
+unchanged, while upper layer is modified to contain all changes
+performed on the union overlay mount.
 
-Upper and Lower
----------------
+With a snapshot overlay mount, lower layer is allowed to change,
+while upper layer is modified to 'cover up' on these changes by
+creating copies of the original objects, before they are modified
+in the lower layer.
 
-...
-An overlay filesystem combines two filesystems - an 'upper' filesystem
-and a 'lower' filesystem.  When a name exists in both filesystems, the
-object in the 'upper' filesystem is visible while the object in the
-'lower' filesystem is either hidden or, in the case of directories,
-merged with the 'upper' object.
+The result is that the content of the snapshot overlay remains
+constant and therefore, can be used as a snapshot in time of the
+lower layer at the time that the snapshot overlay was mounted.
 
-It would be more correct to refer to an upper and lower 'directory
-tree' rather than 'filesystem' as it is quite possible for both
-directory trees to be in the same filesystem and there is no
-requirement that the root of a filesystem be given for either upper or
-lower.
+As with regular overlay, the st_dev and st_ino fields of an
+object in the snapshot overlay may change during the life time
+of that object, but its content shall remain constant.
 
-The lower filesystem can be any filesystem supported by Linux and does
-not need to be writable.  The lower filesystem can even be another
-overlayfs.  The upper filesystem will normally be writable and if it
-is it must support the creation of trusted.* extended attributes, and
-must provide valid d_type in readdir responses, so NFS is not suitable.
 
-A read-only overlay of two read-only filesystems may use any
-filesystem type.
+Snapshot mount
+--------------
 
-Directories
------------
+The secret souce that is responsible of 'covering up' before lower layer
+changes is the 'snapshot mount'. A 'snapshot mount', although similar by
+name, is not a the same as a 'snapshot overlay'. In fact, it is not an
+overlay at all.
 
-...
-Overlaying mainly involves directories.  If a given name appears in both
-upper and lower filesystems and refers to a non-directory in either,
-then the lower object is hidden - the name refers only to the upper
-object.
+The snapshot mount acts as a shim over the lower layer to intercept
+filesystem operations before modifying the lower layer objects and precede
+those operations with "copy up" to upper layer.
 
-Where both upper and lower objects are directories, a merged directory
-is formed.
+A snapshot mount takes 2 mount options: 'snapshot=' and 'upperdir='.
+The 'snapshot=' mount option points to a snapshot overlay mount point.
+The 'upperdir=' mount option points to the lower dir of the snapshot overlay.
+For example:
 
-At mount time, the two directories given as mount options "lowerdir" and
-"upperdir" are combined into a merged directory:
+  mount -t snapshot current -oupperdir=/lower,snapshot=/snap/0 /lower
 
-  mount -t overlay overlay -olowerdir=/lower,upperdir=/upper,\
-workdir=/work /merged
+In this example, the snapshot mount is mounted at /lower, on top of the
+underlying filesystem, so any future access to /lower directory will not go
+unnoticed.
 
-The "workdir" needs to be an empty directory on the same filesystem
-as upperdir.
+Notice that the file system type used for the snapshot mount is 'snapshot'
+and not 'overlay'. This distinction is merely a way to identify the role
+of the mount. Under the hood, the snapshot mount super block operations
+are somewhat different then the standard overlayfs super block operations,
+because they serve a different purpose.
 
-Then whenever a lookup is requested in such a merged directory, the
-lookup is performed in each actual directory and the combined result
-is cached in the dentry belonging to the overlay filesystem.  If both
-actual lookups find directories, both are stored and a merged
-directory is created, otherwise only one is stored: the upper if it
-exists, else the lower.
+The most notably different operation is d_real().  Like, the standard
+overlayfs d_real() it will trigger copy up, before any change to an object.
+Unlike standard overlayfs d_real(), it always returns the same dentry
+is was given as input. So when an application opens a file in /lower it
+will really always get a direct handle to the file is lower.
 
-Only the lists of names from directories are merged.  Other content
-such as metadata and extended attributes are reported for the upper
-directory only.  These attributes of the lower directory are hidden.
+As a result, filesystem operations on the snapshot mount should not exhibit
+any of the overlayfs non standard behavior patterns.
 
-Explicit whiteouts
-------------------
 
-In order to support create and mkdir in lower without the risk of
-those objects apearing in the snapshot, whiteouts need to be created in
-upper prior to creating objects in lower.
+Underlying filesystem
+---------------------
 
-Explicit whiteout is requested from the overlay mount by passing a
-negative dentry and non zero open flags to d_real().  d_real() is
-normally used to copy up a file from lower to upper before open
-for write. Similarly, the new API means "copy nothing to upper before
-it changes to something".
+The upper and lower directories of a snapshot overlay must be on the
+same underlying filesystem.  The underlying filesystem must be supported
+for an overlay upper layer, so it must be writable and must be a local
+filesystem with extended attribues support.
+
+On top of these standard overlayfs requirements, the underlying filesystem
+must also support NFS export operations, so it could use the "rediect_fh"
+feature (see "Renaming directories" section).
 
 
 Readdir
 -------
 
-Readdir from latest snapshot is very similar to readdir from a regular
-overlayfs mount of single upper and single lower with one exception -
+Readdir from a snapshot overlay is very similar to readdir from a regular
+overlay of single upper and single lower with one exception -
 lower directory may have been deleted, so whiteouts in an upper dir
 need to be hidden, also when there is no lower directory.
+
+Readdir from the snapshot mount is a native readdir of the lower dir.
 
 
 Renaming directories
 --------------------
 
-When renaming a directory in the lower layer overlayfs snapshot mount can
-handle it in two different ways:
+When renaming a directory in the lower layer, snapshot mount can handle it
+in two different ways:
 
 1) return EXDEV error: this error is returned by rename(2) when trying to
    move a file or directory across filesystem boundaries.  Hence
@@ -130,52 +118,71 @@ handle it in two different ways:
 2) If the "redirect_fh" feature is enabled, then the file handle of the lower
    directory will be stored in an extended attribute "trusted.overlay.fh" on
    the copied up directory.  The file handle is then used to lookup the lower 
-   directory when reading from snapshot.  This lookup method is invariant to
-   lower directory renames.
+   directory when reading from the snapshot overlay.  This lookup method is
+   invariant to lower directory renames.
 
 
-Non-directories
----------------
+Implicit opaque directory
+-------------------------
 
-...
-Objects that are not directories (files, symlinks, device-special
-files etc.) are presented either from the upper or lower filesystem as
-appropriate.  When a file in the lower filesystem is accessed in a way
-the requires write-access, such as opening for write access, changing
-some metadata etc., the file is first copied from the lower filesystem
-to the upper filesystem (copy_up).  Note that creating a hard-link
-also requires copy_up, though of course creation of a symlink does
-not.
+With regular overlay, when a new directory is created in upper on top of
+a whited out object, that directory is marked as opaque to prevent merging
+it with lower directories of the same name.
 
-The copy_up may turn out to be unnecessary, for example if the file is
-opened for read-write but the data is not modified.
+With snapshot overlay, a similar result is achived implicitly from the
+"redirect_fh" feature. When a lower directory has been deleted and a new
+object of the same name created in its place, the file handle stored in
+the upper directory, that used to lookup the lower directory becomes stale.
 
-The copy_up process first makes sure that the containing directory
-exists in the upper filesystem - creating it and any parents as
-necessary.  It then creates the object with the same metadata (owner,
-mode, mtime, symlink-target etc.) and then if the object is a file, the
-data is copied from the lower to the upper filesystem.  Finally any
-extended attributes are copied up.
+When the snapshot overlay lookup reaches a stale directory file handle, it
+treats it as if the upper directory is opaque to get the expected result
+of not exposing the new objects in lower in the snapshot overlay.
 
-Once the copy_up is complete, the overlay filesystem simply
-provides direct access to the newly created file in the upper
-filesystem - future operations on the file are barely noticed by the
-overlay filesystem (though an operation on the name of the file such as
-rename or unlink will of course be noticed and handled).
+
+Explicit whiteouts
+------------------
+
+In order to support create and mkdir in lower without the risk of those
+objects bing exposed in the snapshot overlay, whiteouts need to be created
+in upper prior to creating objects in lower.
+
+Explicit whiteout is requested from the overlay mount by passing a
+negative dentry and non zero open flags to d_real().  d_real() is
+normally used to request a copy up of a file from lower to upper before
+opening the file for write.  Similarly, the new API means "copy nothing
+to upper before it changes to something".
 
 
 Multiple snapshots
 ------------------
 
-Multiple snapshot layers are stacked on top of the latest snapshot to
-get a view of the file system at time M.  The historic upper layers are
-stacked in reverse order, oldest upper layer on top.
-For example, to get a view at time 2 from snapshot at time 4:
+An overlayfs mount may be stacked on top of another (lower) overlayfs
+mount, but only a single level of nesting is allowed. Together with
+the underlying filesystem at level 0, this amounts to the maximum allowed
+filesystem stack depth of 2.
 
-  mount -t overlay overlay -olowerdir=/upper/2:/upper/3:/snap/4 /snap/2
+To get a view of anyting but the latest snapshot overlay, a single
+overlayfs mount is stacked on top of the latest snapshot overlay and
+the historic upper layers are used as lower layers in reverse order,
+oldest upper layer on top.
+For example, to get a view at time 2 from snapshot overlay at time 4:
+
+  mount -t overlay snap2 -olowerdir=/upper/2:/upper/3:/snap/4 /snap/2
 
 As the example shows, "upperdir=" and "workdir=" are omitted, so the
-mount is read-only.
+stacked overlay mount is read-only.
+
+Similarly, we could mount more nested snapshot overlays to get a view
+of the lower dir at any other snapshot time, e.g.:
+
+  mount -t overlay snap3 -olowerdir=/upper/3:/snap/4 /snap/3
+
+NOTE, that all these mounts will become stale once /snap/4 is no
+longer the latest snapshot and they will have to be remounted with
+the new latest snapshot as the lowest layer in order to revalidate
+their content, e.g.:
+
+  mount -t overlay snap3 -olowerdir=/upper/3:/upper/4:/snap/5 /snap/3
 
 
 Testsuite
