@@ -16,8 +16,7 @@ A 'snapshot overlay' may be thought of as a 'reverse overlay'.
 It looks exactly like a regular overlay mount with one 'lower' layer
 and one 'upper' layer, combined into a unified view, e.g.:
 
-  mount -t overlay snap0 -olowerdir=/lower,upperdir=/upper/0,\
-workdir=/work /snap/0
+  mount -t overlay snap0 -olowerdir=/lower,upperdir=/upper/0,workdir=/work /snap/0
 
 Although the mount looks the same and has similar characteristics to
 a regular overlay mount, it is used in a non conventional way for a
@@ -110,12 +109,12 @@ Renaming directories
 When renaming a directory in the lower layer, snapshot mount can handle it
 in two different ways:
 
-1) return EXDEV error: this error is returned by rename(2) when trying to
+1. return EXDEV error: this error is returned by rename(2) when trying to
    move a file or directory across filesystem boundaries.  Hence
    applications are usually prepared to hande this error (mv(1) for example
    recursively copies the directory tree).  This is the default behavior.
 
-2) If the "redirect_fh" feature is enabled, then the file handle of the lower
+2. If the "redirect_fh" feature is enabled, then the file handle of the lower
    directory will be stored in an extended attribute "trusted.overlay.fh" on
    the copied up directory.  The file handle is then used to lookup the lower 
    directory when reading from the snapshot overlay.  This lookup method is
@@ -164,8 +163,8 @@ filesystem stack depth of 2.
 To get a view of anyting but the latest snapshot overlay, a single
 overlayfs mount is stacked on top of the latest snapshot overlay and
 the historic upper layers are used as lower layers in reverse order,
-oldest upper layer on top.
-For example, to get a view at time 2 from snapshot overlay at time 4:
+oldest upper layer on top. For example, to get a view at time 2 from
+the latest snapshot overlay at time 4:
 
   mount -t overlay snap2 -olowerdir=/upper/2:/upper/3:/snap/4 /snap/2
 
