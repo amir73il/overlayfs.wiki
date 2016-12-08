@@ -45,7 +45,7 @@ Snapshot mount
 
 The secret sauce that is responsible of 'covering up' before lower layer
 changes is the 'snapshot mount'. A 'snapshot mount', although similar by
-name, is not a the same as a 'snapshot overlay'. In fact, it is not an
+name, is not the same as a 'snapshot overlay'. In fact, it is not an
 overlay at all.
 
 The snapshot mount acts as a shim over the lower layer to intercept
@@ -88,7 +88,7 @@ for an overlay upper layer, so it must be writable and must be a local
 filesystem with extended attributes support.
 
 On top of these standard overlayfs requirements, the underlying filesystem
-must also support NFS export operations, so it could use the "rediect_fh"
+must also support NFS export operations, so it could use the "redirect_fh"
 feature (see "Renaming directories" section).
 
 
