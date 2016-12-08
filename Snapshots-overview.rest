@@ -97,9 +97,16 @@ Readdir
 -------
 
 Readdir from a snapshot overlay is very similar to readdir from a regular
-overlay of single upper and single lower with one exception -
-lower directory may have been deleted, so whiteouts in an upper dir
-need to be hidden, also when there is no lower directory.
+overlay of single upper and single lower with one exception - with snapshot
+overlay, the lower directory may have been deleted.
+
+With regular overlay, upper dir with no lower dir means this is a new 'pure'
+upper directory, so readdir from overlay is a native readdir of the upper dir.
+
+With snapshot overlay, upper dir with no lower means that upper was copied
+from lower and then lower was deleted. In this case there may be residue
+whiteouts in the upper directory, so readdir from overlay must hide them
+like it does when reading a merged upper+lower directory.
 
 Readdir from the snapshot mount is a native readdir of the lower dir.
 
