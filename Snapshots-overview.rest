@@ -93,6 +93,23 @@ must also support NFS export operations, so it could use the "redirect_fh"
 feature (see "Renaming directories" section).
 
 
+Unlink and rmdir
+----------------
+
+One of the core functions of a snapshot mount is that write access to *any*
+object in the filesystem is preceded by copy up to upper. This is similar,
+but not the the same as regular overlay. with regular overlay, unlink() and
+rmdir() do not copy up the removed object, but only its parents.
+
+With snapshot mount, unlink() and rmdir() in lower first copies up the
+object to upper and then the object is removed from lower. The result is that
+the object is only in upper, which is the desired outcome.
+
+The case of recursive directory remove is not any different, except, the
+removed directories are already in upper before the rmdir(), because they had
+to be copied up to contain copied up files on earlier unlink() calls.
+
+
 Readdir
 -------
 
