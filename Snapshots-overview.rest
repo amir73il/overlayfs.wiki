@@ -16,7 +16,8 @@ A 'snapshot overlay' may be thought of as a 'reverse overlay'.
 It looks exactly like a regular overlay mount with one 'lower' layer
 and one 'upper' layer, combined into a unified view, e.g.:
 
- mount -t overlay snap0 -olowerdir=/lower,upperdir=/upper/0,workdir=/w /snap/0
+  mount -t overlay snap0 -olowerdir=/lower,upperdir=/upper/0,\
+  workdir=/work /snap/0
 
 Although the mount looks the same and has similar characteristics to
 a regular overlay mount, it is used in a non conventional way for a
