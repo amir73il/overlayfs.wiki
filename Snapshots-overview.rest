@@ -165,8 +165,8 @@ Multiple snapshots
 
 An overlayfs mount may be stacked on top of another (lower) overlayfs
 mount, but only a single level of nesting is allowed. Together with
-the underlying filesystem at level 0, this amounts to the maximum allowed
-filesystem stack depth of 2.
+the underlying filesystem at level 0, this amounts to filesystem stack
+depth of 2, the maximum allowed by VFS (FILESYSTEM_MAX_STACK_DEPTH).
 
 To get a view of anything but the latest snapshot overlay, a single
 overlayfs mount is stacked on top of the latest snapshot overlay and
