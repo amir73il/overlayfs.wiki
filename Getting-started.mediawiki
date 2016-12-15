@@ -56,12 +56,21 @@ overlay snapshot test commands:
 usage: ovlsnapshot {test|tests} <path> [test-number] [file-size-mb]
 </pre>
 
-==Setup an overlayfs snapshot mount==
-Run the "ovlsnapshot mount $MNT" command to create a new overlayfs snapshot mount.
-
-
 ==Take a snapshot==
-To take a snapshot named 'Monday', use the command "ovlsnapshot take $MNT Monday".
+To take a snapshot named 'Monday' on a directory, use the command "ovlsnapshot take $MNT@Monday".
+
+<pre>
+# ovlsnapshot take $MNT@Monday
+snapshot /mnt/xfs/tests@Monday was created
+.
+# mount |grep $MNT
+/dev/sda6 on /mnt/xfs/tests/@ type xfs (rw,relatime,attr2,inode64,noquota)
+snapshot@Monday on /mnt/xfs/tests type snapshot (rw,relatime,snapshot=@/Monday/m,upperdir=/mnt/xfs/tests,redirect_dir=off)
+snapshot@Monday on /mnt/xfs/tests/@/Monday/m type overlay (ro,relatime,lowerdir=/mnt/xfs/tests,upperdir=@/Monday/u,workdir=@/Monday/w,redirect_dir=off)
+
+</pre>
+
+==List snapshots==
 To view the status of snapshots, use the command "ovlsnapshot list $MNT".
 
 
@@ -74,7 +83,7 @@ Finally, to delete snapshot 'Monday', use the command "ovlsnapshot delete $MNT M
 
 
 ==Testing overlayfs snapshots==
-The command 'ovlsnapshot tests $MNT' - runs a few simple overlayfs snapshots sanity tests.
+The command "ovlsnapshot tests $MNT" runs a few simple overlayfs snapshots sanity tests.
 
 <pre>
 Running snapshot test 1:
