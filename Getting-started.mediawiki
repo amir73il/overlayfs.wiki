@@ -24,7 +24,7 @@ install -m 755 ovlsnapshot /sbin
 </pre>
 
 =Getting started with overlayfs snapshots=
-Please follow the steps below to setup and start using overlayfs snapshots.
+Follow the steps below to setup and start using overlayfs snapshots.
 
 The instruction below use the environment variable $MNT to represent a directory
 to snapshot. For example, you could set:
