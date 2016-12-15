@@ -69,8 +69,9 @@ snapshot@Monday on /mnt/xfs/tests type snapshot (rw,relatime,snapshot=@/Monday/m
 snapshot@Monday on /mnt/xfs/tests/@/Monday/m type overlay (ro,relatime,lowerdir=/mnt/xfs/tests,upperdir=@/Monday/u,workdir=@/Monday/w,redirect_dir=off)
 </pre>
 
-In the example above the overlay mount with read-write access is mounted over the directory /mnt/xfs/tests and the read-only snapshot overlay of Monday snapshot is mounted at /mnt/xfs/tests/@/Monday/m.
-The mount entry at /mnt/xfs/tests/@ is a bind mount to the underlying XFS filesystem, but it is covered by the snapshot mount and not accessible.
+In the example above, the overlay mount with read-write access is mounted over the directory /mnt/xfs/tests and the read-only snapshot overlay of Monday snapshot is mounted at /mnt/xfs/tests/@/Monday/m. Changed made in the /mnt/xfs/tests directory while the snapshot mount is mounted will not be visible in the snapshot overlay.
+
+The mount entry at /mnt/xfs/tests/@ is an auxiliary bind mount to the underlying XFS filesystem, but it is covered by the snapshot mount and therefore, not accessible.
 
 ==List snapshots==
 To view the status of snapshots, use the command "ovlsnapshot list $MNT".
