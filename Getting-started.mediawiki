@@ -1,6 +1,6 @@
-==Install overlayfs snapshots==
+=Install overlayfs snapshots=
 
-===Download and build kernel with overlayfs snapshots support===
+==Download and build kernel with overlayfs snapshots support==
 Clone the kernel sources from [https://github.com/amir73il/linux.git github].
 
 Build the kernel with overlayfs module and choose to enable overlayfs snapshots and redirect_fh features:
@@ -11,7 +11,127 @@ Overlay filesystem support (OVERLAY_FS) [N/m/y/?] (NEW) m
   Overlayfs snapshot support (Experimental) (OVERLAY_FS_SNAPSHOT) [N/y/?] (NEW) y
 </pre>
 
+==Download and install overlayfs snapshots helper scripts==
+Clone the helper scripts from [https://github.com/amir73il/overlayfs.git github].
+
+<pre>
+# git clone https://github.com/amir73il/overlayfs.git
+# cd overlayfs/scripts
+# make install
+install -m 755 mount.snapshot /sbin
+install -m 755 umount.snapshot /sbin
+install -m 755 ovlsnapshot /sbin
+</pre>
+
+=Getting started with overlayfs snapshots=
+Please follow the steps below to setup and start using overlayfs snapshots.
+
+The instruction below use the environment variable $MNT to represent a directory
+to snapshot. For example, you could set:
+<pre>
+# MNT=/mnt/xfs/tests
+# mkdir $MNT
+</pre>
+
+Following are some examples of using the ovlsnapshot helper script.
+
+Run "ovlsnapshot" with no arguments to get the script usage message:
+
+<pre>
+ovlsnapshot v0.1 (overlay snapshot management script)
+usage: ovlsnapshot help [cmd]
+usage: ovlsnapshot version
+
+overlay snapshot commands:
+usage: ovlsnapshot {mount|status} <path>
+usage: ovlsnapshot {umount|list} [<path>|-a]
+usage: ovlsnapshot {create|take}  <path>[[/]@[/]<snapshot-name>] (default-name=<date.time>)
+usage: ovlsnapshot {delete|remove} <path>[/]@[/]<snapshot-name>
+
+snapshot command parameter may be given in ZFS style <path>@<snapshot-name>
+and it may be given as the snapshot directory path <path>/@/<snapshot-name>.
+If <snapshot-name> part is omitted, command may apply to all snapshots (e.g. umount).
+
+overlay snapshot test commands:
+usage: ovlsnapshot {test|tests} <path> [test-number] [file-size-mb]
+</pre>
+
+==Setup an overlayfs snapshot mount==
+Run the "ovlsnapshot mount $MNT" command to create a new overlayfs snapshot mount.
+
+
+==Take a snapshot==
+To take a snapshot named 'Monday', use the command "ovlsnapshot take $MNT Monday".
+To view the status of snapshots, use the command "ovlsnapshot list $MNT".
+
+
+==Mount snapshots==
+To mount snapshot 'Monday', use the command "ovlsnapshot mount $MNT".
+
+
+==Delete a snapshot==
+Finally, to delete snapshot 'Monday', use the command "ovlsnapshot delete $MNT Monday".
+
+
 ==Testing overlayfs snapshots==
+The command 'ovlsnapshot tests $MNT' - runs a few simple overlayfs snapshots sanity tests.
+
+<pre>
+Running snapshot test 1:
+------------------------
+Appending 1M zeros to 1M.1 oflag=direct
+Writing 1M random data to 1 files
+.
+Files in snapshot mount:
+A/a.txt:aligator
+B/b.txt:bizon
+C/c.txt:camel
+.
+1M.1: OK
+.
+snapshot /mnt/xfs/tests@1 was created
+.
+Create test:
+------------
+Creating d.txt
+Creating e.txt
+.
+Files in snapshot mount:
+A/a.txt:aligator
+B/b.txt:bizon
+C/c.txt:camel
+D/d.txt:dodo
+E/e.txt:emu
+.
+A/a.txt: OK
+B/b.txt: OK
+C/c.txt: OK
+D/d.txt: OK
+E/e.txt: OK
+.
+Files in snapshot 1:
+A/a.txt:aligator
+B/b.txt:bizon
+C/c.txt:camel
+.
+1M.1: OK
+.
+overlay snapshot /mnt/xfs/tests@1 is mounted.
+
+/mnt/xfs/tests filesystem disk usage: 811M 41G 2%
+/mnt/xfs/tests directory  disk usage: 12M
+/mnt/xfs/tests snapshots  disk usage: 8.0K
+.
+Snapshots list at '/mnt/xfs/tests':
+-------------------------
+* = current, M = mounted, D = deleted
+
+Status Name	Disk-usage
+--------------------------
+*M     1	4.0K
+.
+...
+</pre>
 
 Visit the [[Testing snapshots]] page for instructions how to run the unionmount snapshot tests.
 
