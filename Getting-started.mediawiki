@@ -57,7 +57,7 @@ usage: ovlsnapshot {test|tests} <path> [test-number] [file-size-mb]
 </pre>
 
 ==Take a snapshot==
-To take a snapshot named 'Monday' on a directory, use the command "ovlsnapshot take $MNT@Monday".
+To take a snapshot named 'Monday' on $MNT, use the command "ovlsnapshot take $MNT@Monday".
 
 <pre>
 # ovlsnapshot take $MNT@Monday
@@ -76,12 +76,46 @@ Changes made under the /mnt/xfs/tests snapshot mount will not be visible in the 
 The mount entry at /mnt/xfs/tests/@ is an auxiliary bind mount to the underlying XFS filesystem, but it is covered by the snapshot mount and therefore, not accessible.
 
 ==List snapshots==
-To view the status of snapshots, use the command "ovlsnapshot list $MNT".
+To view the status of snapshots on $MNT, use the command "ovlsnapshot list $MNT".
 
+<pre>
+# ovlsnapshot list $MNT
+overlay snapshot /mnt/xfs/tests@Monday is mounted.
+
+/mnt/xfs/tests filesystem disk usage: 810M 41G 2%
+/mnt/xfs/tests directory  disk usage: 11M
+/mnt/xfs/tests snapshots  disk usage: 4.0K
+.
+Snapshots list at '/mnt/xfs/tests':
+-------------------------
+* = current, M = mounted, D = deleted
+
+Status Name	Disk-usage
+--------------------------
+*M     Monday	0
+.
+</pre>
 
 ==Mount snapshots==
-To mount snapshot 'Monday', use the command "ovlsnapshot mount $MNT".
+To mount snapshots at $MNT, use the command "ovlsnapshot mount $MNT".
 
+<pre>
+# ovlsnapshot umount $MNT
+snapshot /mnt/xfs/tests@Monday was unmounted
+.
+# ovlsnapshot mount $MNT
+snapshot /mnt/xfs/tests@Monday was mounted
+.
+</pre>
+
+The same can be achieved with the native mount commands:
+<pre>
+# umount $MNT
+# mount -t snapshot
+# mount -t snapshot snapshot $MNT
+# mount -t snapshot
+snapshot@Monday on /mnt/xfs/tests type snapshot (rw,relatime,snapshot=@/Monday/m,upperdir=/mnt/xfs/tests,redirect_dir=off)
+</pre>
 
 ==Delete a snapshot==
 Finally, to delete snapshot 'Monday', use the command "ovlsnapshot delete $MNT Monday".
