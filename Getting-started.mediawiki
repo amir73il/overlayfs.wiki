@@ -56,23 +56,28 @@ overlay snapshot test commands:
 usage: ovlsnapshot {test|tests} <path> [test-number] [file-size-mb]
 </pre>
 
-==Take a snapshot==
-To take a snapshot named 'Monday' on $MNT, use the command "ovlsnapshot take $MNT@Monday".
+==Taking a snapshot==
+To take a snapshot named 'Sunday' on $MNT, use the command "ovlsnapshot take $MNT@Sunday".
 
 <pre>
+# ovlsnapshot take $MNT@Sunday
+snapshot /mnt/xfs/tests@Sunday was created
+.
 # ovlsnapshot take $MNT@Monday
 snapshot /mnt/xfs/tests@Monday was created
 .
+
 # mount |grep xfs
 /dev/sda6 on /mnt/xfs type xfs (rw,relatime,attr2,inode64,noquota)
 /dev/sda6 on /mnt/xfs/tests/@ type xfs (rw,relatime,attr2,inode64,noquota)
 snapshot@Monday on /mnt/xfs/tests type snapshot (rw,relatime,snapshot=@/Monday/m,upperdir=/mnt/xfs/tests,redirect_dir=off)
 snapshot@Monday on /mnt/xfs/tests/@/Monday/m type overlay (ro,relatime,lowerdir=/mnt/xfs/tests,upperdir=@/Monday/u,workdir=@/Monday/w,redirect_dir=off)
+snapshot@Sunday on /mnt/xfs/tests/@/Sunday/m type overlay (ro,relatime,lowerdir=@/Sunday/u:@/Monday/m,redirect_dir=off)
 </pre>
 
-In the example above, the overlay mount with read-write access is mounted over the directory /mnt/xfs/tests and the read-only snapshot overlay of Monday snapshot is mounted at /mnt/xfs/tests/@/Monday/m.
+In the example above, the snapshot mount with read-write access is mounted over the directory /mnt/xfs/tests and the read-only snapshot overlays of Sunday and Monday snapshots are mounted at /mnt/xfs/tests/@/Sunday/m and /mnt/xfs/tests/@/Monday/m.
 
-Changes made under the /mnt/xfs/tests snapshot mount will not appear in the snapshot overlay.
+Changes made under the /mnt/xfs/tests snapshot mount will not appear in the snapshot overlays.
 
 The mount entry at /mnt/xfs/tests/@ is an auxiliary bind mount to the underlying XFS filesystem, but it is covered by the snapshot mount and therefore, not accessible. /mnt/xfs is the root XFS filesystem mount.
 
@@ -94,11 +99,12 @@ Snapshots list at '/mnt/xfs/tests':
 Status Name	Disk-usage
 --------------------------
 *M     Monday	0
+ M     Sunday	0
 .
 </pre>
 
 ==Mounting snapshots==
-After taking a snapshot, the snapshot mount and snapshot overlay are mounted.
+After taking a snapshot, the snapshot mount and all snapshot overlays are mounted.
 
 To unmount the snapshot mount and all snapshot overlays at $MNT, use the command "ovlsnapshot umount $MNT".
 
@@ -124,11 +130,67 @@ The same can be achieved with the native mount/umount commands. The mount helper
 # mount |grep snapshot
 snapshot@Monday on /mnt/xfs/tests type snapshot (rw,relatime,snapshot=@/Monday/m,upperdir=/mnt/xfs/tests,redirect_dir=off)
 snapshot@Monday on /mnt/xfs/tests/@/Monday/m type overlay (ro,relatime,lowerdir=/mnt/xfs/tests,upperdir=@/Monday/u,workdir=@/Monday/w,redirect_dir=off)
+snapshot@Sunday on /mnt/xfs/tests/@/Sunday/m type overlay (ro,relatime,lowerdir=@/Sunday/u:@/Monday/m,redirect_dir=off)
 </pre>
 
-==Delete a snapshot==
-Finally, to delete snapshot 'Monday', use the command "ovlsnapshot delete $MNT Monday".
+==Deleting a snapshot==
+Deleting a snapshot is a subtle business, because the upper dir of each overlay is required for composing the snapshot overlay of older snapshots and all snapshot overlays depend on the current snapshot overlay.
 
+Therefore, there are two delete commands with slightly different semantics. When the snapshot mount and overlays are mounted, use the command "ovlsnapshot delete $MNT@Sunday" to unmount the Sunday snapshot overlay and mark it for deletion. After a snapshot is deleted, its content is not lost, but its status in the list command will show as D (deleted) and its snapshot overlay will no longer be mounted on subsequent snapshot mount command. 
+
+<pre>
+# ovlsnapshot delete $MNT@Sunday
+snapshot /mnt/xfs/tests@Sunday was deleted
+.
+# ovlsnapshot list $MNT
+overlay snapshot /mnt/xfs/tests@Monday is mounted.
+
+/mnt/xfs/tests filesystem disk usage: 810M 41G 2%
+/mnt/xfs/tests directory  disk usage: 11M
+/mnt/xfs/tests snapshots  disk usage: 4.0K
+.
+Snapshots list at '/mnt/xfs/tests':
+-------------------------
+* = current, M = mounted, D = deleted
+
+Status Name	Disk-usage
+--------------------------
+*M     Monday	0
+ D     Sunday	0
+.
+</pre>
+
+When the snapshot mount and overlays are unmounted, use the command "ovlsnapshot remove $MNT@Sunday" to permanently delete the content of the Sunday snapshot. To maintain the snapshot dependencies, only the oldest snapshot can be removed. Merging snapshots is not yet supported.
+
+<pre>
+# ovlsnapshot umount /mnt/xfs/tests
+snapshot /mnt/xfs/tests@Monday was unmounted
+.
+# ovlsnapshot remove $MNT@Sunday
+snapshot /mnt/xfs/tests@Sunday was removed
+.
+# ovlsnapshot list $MNT
+overlay snapshot /mnt/xfs/tests@Monday is not mounted.
+
+/mnt/xfs/tests filesystem disk usage: 810M 41G 2%
+/mnt/xfs/tests directory  disk usage: 11M
+/mnt/xfs/tests snapshots  disk usage: 4.0K
+.
+Snapshots list at '/mnt/xfs/tests':
+-------------------------
+* = current, M = mounted, D = deleted
+
+Status Name	Disk-usage
+--------------------------
+*      Monday	0
+.
+# ovlsnapshot remove $MNT@Monday
+snapshot /mnt/xfs/tests@Monday was removed
+.
+# ovlsnapshot list $MNT
+No overlay snapshots at '/mnt/xfs/tests'.
+.
+</pre>
 
 ==Testing overlayfs snapshots==
 The command "ovlsnapshot tests $MNT" runs a few simple overlayfs snapshots sanity tests.
