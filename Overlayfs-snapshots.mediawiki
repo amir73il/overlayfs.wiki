@@ -34,7 +34,8 @@ Overlayfs snapshots are regularly tested over underlying file system xfs formatt
 
 ==== Correctness ====
 The [https://github.com/amir73il/unionmount-testsuite/commits/ovl_snapshot unionmount test suite] was originally developed by David Howells to test for union file system correctness. The test suite was enhanced to be able to setup overlayfs over xfs+reflink and instrumented with overlayfs snapshot consistency validation tests.
-See [[Testing snapshots]] for instructions how to tun these tests.
+
+Visit the [[Testing snapshots]] page for instructions how to tun these tests.
 
 ==== Compliance ====
 POSIX compliance tests and general VFS system calls coverage are run on regular basis both on overlayfs mount and snapshot mount using the [https://github.com/amir73il/pjdfstest pjdfstest test suite].
