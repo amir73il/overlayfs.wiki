@@ -63,7 +63,8 @@ To take a snapshot named 'Monday' on $MNT, use the command "ovlsnapshot take $MN
 # ovlsnapshot take $MNT@Monday
 snapshot /mnt/xfs/tests@Monday was created
 .
-# mount |grep $MNT
+# mount |grep xfs
+/dev/sda6 on /mnt/xfs type xfs (rw,relatime,attr2,inode64,noquota)
 /dev/sda6 on /mnt/xfs/tests/@ type xfs (rw,relatime,attr2,inode64,noquota)
 snapshot@Monday on /mnt/xfs/tests type snapshot (rw,relatime,snapshot=@/Monday/m,upperdir=/mnt/xfs/tests,redirect_dir=off)
 snapshot@Monday on /mnt/xfs/tests/@/Monday/m type overlay (ro,relatime,lowerdir=/mnt/xfs/tests,upperdir=@/Monday/u,workdir=@/Monday/w,redirect_dir=off)
@@ -71,9 +72,9 @@ snapshot@Monday on /mnt/xfs/tests/@/Monday/m type overlay (ro,relatime,lowerdir=
 
 In the example above, the overlay mount with read-write access is mounted over the directory /mnt/xfs/tests and the read-only snapshot overlay of Monday snapshot is mounted at /mnt/xfs/tests/@/Monday/m.
 
-Changes made under the /mnt/xfs/tests snapshot mount will not be visible in the snapshot overlay.
+Changes made under the /mnt/xfs/tests snapshot mount will not appear in the snapshot overlay.
 
-The mount entry at /mnt/xfs/tests/@ is an auxiliary bind mount to the underlying XFS filesystem, but it is covered by the snapshot mount and therefore, not accessible.
+The mount entry at /mnt/xfs/tests/@ is an auxiliary bind mount to the underlying XFS filesystem, but it is covered by the snapshot mount and therefore, not accessible. /mnt/xfs is the root XFS filesystem mount.
 
 ==List snapshots==
 To view the status of snapshots on $MNT, use the command "ovlsnapshot list $MNT".
@@ -96,8 +97,14 @@ Status Name	Disk-usage
 .
 </pre>
 
-==Mount snapshots==
-To mount snapshots at $MNT, use the command "ovlsnapshot mount $MNT".
+==Mounting snapshots==
+After taking a snapshot, the snapshot mount and snapshot overlay are mounted.
+
+To unmount the snapshot mount and all snapshot overlays at $MNT, use the command "ovlsnapshot umount $MNT".
+
+Changes made under the /mnt/xfs/tests directory when it is not mounted as snapshot mount may appear in the snapshot overlay when it is mounted.
+
+To mount the snapshot mount and all snapshot overlays at $MNT, use the command "ovlsnapshot mount $MNT".
 
 <pre>
 # ovlsnapshot umount $MNT
@@ -108,7 +115,8 @@ snapshot /mnt/xfs/tests@Monday was mounted
 .
 </pre>
 
-The same can be achieved with the native mount commands:
+The same can be achieved with the native mount/umount commands. The mount helpers mount.snapshot and umount.snapshot take care of mounting and unmounting the snapshot mount and all of the snapshot overlays.
+
 <pre>
 # umount $MNT
 # mount |grep snapshot
