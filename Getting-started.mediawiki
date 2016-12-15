@@ -192,7 +192,7 @@ No overlay snapshots at '/mnt/xfs/tests'.
 .
 </pre>
 
-==Testing overlayfs snapshots==
+=Testing overlayfs snapshots=
 The command "ovlsnapshot tests $MNT" runs a few simple overlayfs snapshots sanity tests.
 
 <pre>
@@ -252,5 +252,5 @@ Status Name	Disk-usage
 ...
 </pre>
 
-Visit the [[Testing snapshots]] page for instructions how to run the unionmount snapshot tests.
+Visit the [[Testing snapshots]] page for instructions how to run the unionmount snapshot testsuite.
 
