@@ -1,7 +1,7 @@
 === What is the development status of overlayfs snapshots? ===
 * Overlayfs snapshots feature is a POC
 * The major drawback at this stage of POC is that taking a new snapshot requires that applications do not have any open files in the target directory sub-tree
-* There is a testsuite that verifies snapshots consistency (see [[Overlayfs snapshots#testing]]).
+* There is a testsuite that verifies snapshots consistency (see [[Testing snapshots]]).
 * There is one known issue regarding [https://github.com/amir73il/overlayfs/issues/1 directory rename and multiple snapshots].
 
 === Which local file systems can be used with overlayfs snapshots? ===
@@ -32,8 +32,8 @@
 
 === Can I take overlayfs snapshots for a test drive? ===
 * Yes. You can.
-* See [[Getting started]] for a general idea.
-* More convenient install and usage script will be provided further down the road.
+* See [[Getting started]].
+* More convenient installer for standalone module will be provided further down the road.
 
 === How can I contribute to overlayfs snapshots project? ===
 * See [[Overlayfs snapshots#Contributions]]
