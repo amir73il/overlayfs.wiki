@@ -111,10 +111,11 @@ snapshot /mnt/xfs/tests@Monday was mounted
 The same can be achieved with the native mount commands:
 <pre>
 # umount $MNT
-# mount -t snapshot
+# mount |grep snapshot
 # mount -t snapshot snapshot $MNT
-# mount -t snapshot
+# mount |grep snapshot
 snapshot@Monday on /mnt/xfs/tests type snapshot (rw,relatime,snapshot=@/Monday/m,upperdir=/mnt/xfs/tests,redirect_dir=off)
+snapshot@Monday on /mnt/xfs/tests/@/Monday/m type overlay (ro,relatime,lowerdir=/mnt/xfs/tests,upperdir=@/Monday/u,workdir=@/Monday/w,redirect_dir=off)
 </pre>
 
 ==Delete a snapshot==
