@@ -8,6 +8,7 @@ The project goal is to get overlayfs snapshots from POC to production stage and 
 == Requirements ==
 * Incremental read-only snapshots of directory sub-tree
 * Independent of underlying local file system
+* Inode cache of unmodified files is shared among all snapshots
 * Snapshots use available file system disk space
 * Snapshot deletion automatically frees up disk space
 * Minimal performance overhead to file system operation in the writable mount
