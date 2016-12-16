@@ -2,7 +2,7 @@
 * Fix [https://github.com/amir73il/overlayfs/issues/1 directory rename across multiple snapshots]
 
 == Features ==
-* Script for simple overlayfs snapshot management (mount, create, delete)
+* <strike>Script for simple overlayfs snapshot management (mount, create, delete)</strike>
 * Overlayfs snapshots support for snapper
 * Take a new snapshot without un-mounting the writable mount
   mount -t overlay snapN -o lowerdir=/lower,upperdir=/upper/N,workdir=/work /snap/N
