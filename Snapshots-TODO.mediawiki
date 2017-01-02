@@ -15,7 +15,7 @@
 ** "Move up" from lower to upper and delete remaining lower files
 
 == Testing ==
-* Write xfstests to cover all overlayfs [[non standard behavior]] issues
+* <strike>Write xfstests to cover all overlayfs [[non standard behavior]] issues</strike>
 * Run stress tests with concurrent file system operations on writable mount to prove race free and low locks contention overhead
 * Run stress tests with concurrent access to the same file/dir in writable mount and in read-only snapshot to prove race free and low locks contention overhead
 
