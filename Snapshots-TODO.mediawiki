@@ -6,7 +6,7 @@
 * <strike>Take a new snapshot without un-mounting the writable mount</strike>
   mount -t overlay snapN -o lowerdir=/lower,upperdir=/upper/N,workdir=/work /snap/N
   mount -o remount,snapshot=/snap/N /mnt
-* Freeze snapshot mount before snapshot take (remount)
+* <strike>Freeze snapshot mount before snapshot take (remount)</strike>
 * Handle files that are open during snapshot take
 * Take a new snapshot without un-mounting older snapshot mounts
   mount -o remount,lowerdir=/upper/0:.../upper/N-1:/snap/N /snap/0
