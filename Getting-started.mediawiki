@@ -56,8 +56,32 @@ overlay snapshot test commands:
 usage: ovlsnapshot {test|tests} <path> [test-number] [file-size-mb]
 </pre>
 
+==Creating a snapshot mount==
+To mount a snapshot mount of directory $MNT, use the command "ovlsnapshot mount $MNT".
+
+<pre>
+# ovlsnapshot mount $MNT
+snapshot /mnt/xfs/tests@ was mounted
+.
+</pre>
+
+The same can be achieved with the native mount command, which invokes the mount helper mount.snapshot.
+
+<pre>
+# mount -t snapshot snapshot $MNT
+</pre>
+
+In both cases the result is a snapshot mount at path $MNT/@/_
+
+<pre>
+# mount |grep snapshot
+snapshot@ on /mnt/xfs/tests/@/_ type snapshot (rw,relatime,upperdir=/mnt/xfs/tests,nosnapshot,redirect_dir=off)
+</pre>
+
+At this point, the snapshot mount has no snapshots and all operations on snapshot mount pass through to the underlying fs.
+
 ==Taking snapshots==
-To take a snapshot named 'Sunday' on $MNT, use the command "ovlsnapshot take $MNT@Sunday".
+To take a snapshot named 'Sunday' of $MNT, use the command "ovlsnapshot take $MNT@Sunday".
 
 <pre>
 # ovlsnapshot take $MNT@Sunday
@@ -67,19 +91,17 @@ snapshot /mnt/xfs/tests@Sunday was created
 snapshot /mnt/xfs/tests@Monday was created
 .
 
-# mount |grep xfs
-/dev/sda6 on /mnt/xfs type xfs (rw,relatime,attr2,inode64,noquota)
-/dev/sda6 on /mnt/xfs/tests/@ type xfs (rw,relatime,attr2,inode64,noquota)
-snapshot@Monday on /mnt/xfs/tests type snapshot (rw,relatime,snapshot=@/Monday/m,upperdir=/mnt/xfs/tests,redirect_dir=off)
-snapshot@Monday on /mnt/xfs/tests/@/Monday/m type overlay (ro,relatime,lowerdir=/mnt/xfs/tests,upperdir=@/Monday/u,workdir=@/Monday/w,redirect_dir=off)
-snapshot@Sunday on /mnt/xfs/tests/@/Sunday/m type overlay (ro,relatime,lowerdir=@/Sunday/u:@/Monday/m,redirect_dir=off)
+# mount |grep snapshot
+snapshot@ on /mnt/xfs/tests/@/_ type snapshot (rw,relatime,upperdir=/mnt/xfs/tests,snapshot=@/Monday/_,redirect_dir=off)
+snapshot@Monday on /mnt/xfs/tests/@/Monday/_ type overlay (ro,relatime,lowerdir=/mnt/xfs/tests,upperdir=@/Monday/u,workdir=@/Monday/w)
+snapshot@Sunday on /mnt/xfs/tests/@/Sunday/_ type overlay (ro,relatime,lowerdir=@/Sunday/u:@/Monday/_,redirect_dir=on)
 </pre>
 
-In the example above, the snapshot mount with read-write access is mounted over the directory /mnt/xfs/tests and the read-only snapshot overlays of Sunday and Monday snapshots are mounted at /mnt/xfs/tests/@/Sunday/m and /mnt/xfs/tests/@/Monday/m.
+In the example above, the snapshot mount with read-write access is mounted at $MNT/@/_.
+The read-only snapshot overlays of Sunday and Monday are mounted at $MNT/@/Sunday/_ and $MNT/@/Monday/_.
 
-Changes made under the /mnt/xfs/tests snapshot mount will not appear in the snapshot overlays.
-
-The mount entry at /mnt/xfs/tests/@ is an auxiliary bind mount to the underlying XFS filesystem, but it is covered by the snapshot mount and therefore, not accessible. /mnt/xfs is the root XFS filesystem mount.
+Changes made in the snapshot mount will not appear in the snapshot overlays.
+Changes made directly in $MNT directory may appear in the snapshot overlays.
 
 ==Listing snapshots==
 To view the status of snapshots on $MNT, use the command "ovlsnapshot list $MNT".
@@ -104,13 +126,11 @@ Status Name	Disk-usage
 </pre>
 
 ==Mounting snapshots==
-After taking a snapshot, the snapshot mount and all snapshot overlays are mounted.
+After taking snapshots, the snapshot mount and all snapshot overlays are mounted.
 
-To unmount the snapshot mount and all snapshot overlays at $MNT, use the command "ovlsnapshot umount $MNT".
+To unmount the snapshot mount and all snapshot overlays of $MNT, use the command "ovlsnapshot umount $MNT".
 
-Changes made under the /mnt/xfs/tests directory when it is not mounted as snapshot mount may appear in the snapshot overlay when it is mounted.
-
-To mount the snapshot mount and all snapshot overlays at $MNT, use the command "ovlsnapshot mount $MNT".
+To mount the snapshot mount and all snapshot overlays of $MNT, use the command "ovlsnapshot mount $MNT".
 
 <pre>
 # ovlsnapshot umount $MNT
@@ -124,13 +144,13 @@ snapshot /mnt/xfs/tests@Monday was mounted
 The same can be achieved with the native mount/umount commands. The mount helpers mount.snapshot and umount.snapshot take care of mounting and unmounting the snapshot mount and all of the snapshot overlays.
 
 <pre>
-# umount $MNT
+# umount $MNT/@/_
 # mount |grep snapshot
 # mount -t snapshot snapshot $MNT
 # mount |grep snapshot
-snapshot@Monday on /mnt/xfs/tests type snapshot (rw,relatime,snapshot=@/Monday/m,upperdir=/mnt/xfs/tests,redirect_dir=off)
-snapshot@Monday on /mnt/xfs/tests/@/Monday/m type overlay (ro,relatime,lowerdir=/mnt/xfs/tests,upperdir=@/Monday/u,workdir=@/Monday/w,redirect_dir=off)
-snapshot@Sunday on /mnt/xfs/tests/@/Sunday/m type overlay (ro,relatime,lowerdir=@/Sunday/u:@/Monday/m,redirect_dir=off)
+snapshot@Monday on /mnt/xfs/tests/@/Monday/_ type overlay (ro,relatime,lowerdir=/mnt/xfs/tests,upperdir=@/Monday/u,workdir=@/Monday/w)
+snapshot@Sunday on /mnt/xfs/tests/@/Sunday/_ type overlay (ro,relatime,lowerdir=@/Sunday/u:@/Monday/_,redirect_dir=on)
+snapshot@ on /mnt/xfs/tests/@/_ type snapshot (rw,relatime,upperdir=/mnt/xfs/tests,snapshot=@/Monday/_,redirect_dir=off)
 </pre>
 
 ==Deleting snapshots==
@@ -163,7 +183,7 @@ Status Name	Disk-usage
 When the snapshot mount and overlays are unmounted, use the command "ovlsnapshot remove $MNT@Sunday" to permanently delete the content of the Sunday snapshot. To maintain the snapshot dependencies, only the oldest snapshot can be removed. Merging snapshots is not yet supported.
 
 <pre>
-# ovlsnapshot umount /mnt/xfs/tests
+# ovlsnapshot umount $MNT
 snapshot /mnt/xfs/tests@Monday was unmounted
 .
 # ovlsnapshot remove $MNT@Sunday
@@ -196,6 +216,11 @@ No overlay snapshots at '/mnt/xfs/tests'.
 The command "ovlsnapshot tests $MNT" runs a few simple overlayfs snapshots sanity tests.
 
 <pre>
+# ovlsnapshot tests $MNT
+ovlsnapshot: umount: snapshot /mnt/xfs/tests@ is not mounted!
+snapshot /mnt/xfs/tests@ was mounted
+.
+
 Running snapshot test 1:
 ------------------------
 Appending 1M zeros to 1M.1 oflag=direct
