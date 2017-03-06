@@ -13,16 +13,16 @@ Clone the enhanced unionmount-testsuite sources from [https://github.com/amir73i
 
 To setup overlayfs snapshots over tmpfs, run:
 <pre>
-# mkdir -p /base /lower /upper /backup /snapshot /mnt
+# mkdir -p /base /lower /upper /backup /mnt
 # ./run --sn --set-up
 # mount |tail -7
 lower_layer on /base type tmpfs (rw,relatime)
 lower_layer on /lower type tmpfs (rw,relatime)
 lower_layer on /upper type tmpfs (rw,relatime)
 backup on /backup type tmpfs (rw,relatime)
-overlay on /snapshot type overlay (rw,relatime,lowerdir=/lower,upperdir=/upper/0,workdir=/upper/work)
-overlay on /backup/snapshot type overlay (ro,relatime,lowerdir=/backup/base:/snapshot,redirect_dir=on)
-snapshot on /mnt type snapshot (rw,relatime,snapshot=/snapshot,upperdir=/lower,redirect_dir=on)
+overlay on /backup/snapshot/0 type overlay (rw,relatime,lowerdir=/lower,upperdir=/upper/0,workdir=/upper/work)
+overlay on /backup/snapshot/incremental type overlay (ro,relatime,lowerdir=/backup/base:/backup/snapshot/0,redirect_dir=on)
+snapshot on /mnt type snapshot (rw,relatime,upperdir=/lower,snapshot=/backup/snapshot/0,redirect_dir=on)
 </pre>
 
 * /base is the common file system for /lower and /upper
@@ -31,9 +31,9 @@ snapshot on /mnt type snapshot (rw,relatime,snapshot=/snapshot,upperdir=/lower,r
 * /upper contains empty upper layer 0 and works dir
 * /backup is another tmpfs. /backup/base is empty.
 * /backup/full contains a full copy of the setup in lower before the tests begin
-* /snapshot is the "current" snapshot (/lower + /upper)
-* /backup/snapshot is the "first" snapshot ((no older upper layers) + "current" /snapshot)
-* /mnt is the overlayfs snapshot mount where every change in /lower triggers COW to /upper/0
+* /backup/snapshot/0 is the "current" snapshot (/lower + /upper)
+* /backup/snapshot/incremenal is the "first" snapshot ((no older upper layers) + "current" /snapshot)
+* /mnt is the snapshot mount where every change in /lower triggers COW to /upper/0
 
 ===Run overlayfs single snapshot tests===
 To execute all unionmount tests with a single overlayfs snapshot, run:
@@ -108,16 +108,16 @@ meta-data=/dev/mapper/ssd-lower_layer isize=512    agcount=4, agsize=327680 blks
 
 To cleanup old tmpfs mounts and setup overlayfs snapshots over the newly created test volume, run:
 <pre>
-# umount /mnt /snapshot /backup/snapshot /backup /lower /upper /base
+# umount /mnt /backup/snapshot/* /backup /lower /upper /base
 # ./run --sn --set-up
 # mount |tail -7
 /dev/mapper/ssd-lower_layer on /base type xfs (rw,relatime,attr2,inode64,noquota)
 /dev/mapper/ssd-lower_layer on /lower type xfs (rw,relatime,attr2,inode64,noquota)
 /dev/mapper/ssd-lower_layer on /upper type xfs (rw,relatime,attr2,inode64,noquota)
 backup on /backup type tmpfs (rw,relatime)
-overlay on /snapshot type overlay (rw,relatime,lowerdir=/lower,upperdir=/upper/0,workdir=/upper/work)
-overlay on /backup/snapshot type overlay (ro,relatime,lowerdir=/backup/base:/snapshot,redirect_dir=on)
-snapshot on /mnt type snapshot (rw,relatime,snapshot=/snapshot,upperdir=/lower,redirect_dir=on)
+overlay on /backup/snapshot/0 type overlay (rw,relatime,lowerdir=/lower,upperdir=/upper/0,workdir=/upper/work)
+overlay on /backup/snapshot/incremental type overlay (ro,relatime,lowerdir=/backup/base:/backup/snapshot/0,redirect_dir=on)
+snapshot on /mnt type snapshot (rw,relatime,upperdir=/lower,snapshot=/backup/snapshot/0,redirect_dir=on)
 </pre>
 
 The testsuite setup recognizes the fstab entry for /base and mounts it as the common file system for /upper and /lower instead of mounting a tmpfs.
