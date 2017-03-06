@@ -32,7 +32,7 @@ snapshot on /mnt type snapshot (rw,relatime,upperdir=/lower,snapshot=/backup/sna
 * /backup is another tmpfs. /backup/base is empty.
 * /backup/full contains a full copy of the setup in lower before the tests begin
 * /backup/snapshot/0 is the "current" snapshot (/lower + /upper)
-* /backup/snapshot/incremenal is the "first" snapshot ((no older upper layers) + "current" /snapshot)
+* /backup/snapshot/incremenal is the "first" snapshot ("current" /snapshot + all previous upper layers)
 * /mnt is the snapshot mount where every change in /lower triggers COW to /upper/0
 
 ===Run overlayfs single snapshot tests===
