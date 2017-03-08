@@ -4,14 +4,14 @@ Solutions to some of these issues are in different stages of development.
 
 == Directory rename ==
 rename(2) on a lower or merged directory will fail with EXDEV.
-* The redirect_dir feature that fixes this issue is queued for v4.10
+* The redirect_dir feature that fixes this was merged in kernel v4.10
 * A test option run --ov=N was [https://github.com/amir73il/unionmount-testsuite/commits/overlayfs-devel added to unionmount-testsuite] to verify correctness of dir rename with and without overlay layers recycling
 * redirect_fh (by file handle) optimized implementation for all layers on same fs is available on [https://github.com/amir73il/linux/commits/redirect_fh redirect_fh branch] on github 
 
 == ro/rw fd data inconsistency ==
 The copy_up operation essentially creates a new, identical file and moves it over to the old name.
 Any files that were open for read before the copy up will continue to access the old data.
-* A fix is available on Miklos' [http://git.kernel.org/cgit/linux/kernel/git/mszeredi/vfs.git/log/?h=overlayfs-rorw overlayfs-rorw branch]
+* A fix is available on Miklos' [http://git.kernel.org/cgit/linux/kernel/git/mszeredi/vfs.git/log/?h=overlay-ro-rw-fix overlay-ro-rw-fix branch]
 * An xfstest [https://github.com/amir73il/xfstests/blob/overlayfs-devel/tests/overlay/016 overlay/016] was added to track this issue
 
 == Stable inode numbers ==
@@ -20,9 +20,11 @@ This unexpected behavior breaks a few user program, such as yum and tar.
 * Miklos posted a raw POC available on his [http://git.kernel.org/cgit/linux/kernel/git/mszeredi/vfs.git/log/?h=overlayfs-constino overlayfs-constino branch]
 * The readdir implementation (stable d_ino specifically) is very slow and needs to be optimized
 * ''A related, but more far away goal after stable inode numbers could be stable file handles, which would allow exporting an overlayfs over NFS.'' 
+* An xfstest [https://github.com/amir73il/xfstests/blob/overlayfs-devel/tests/overlay/017 overlay/017] was added to track this issue
 
 == Broken hardlink ==
 If a file with multiple hard links is copied up, then this will
 "break" the link.  Changes will not be propagated to other names
 referring to the same inode.
 * ''It is possible to imagine how solving the stable file handle goal could be used to solve the broken hardlink issue - if there is a method to locate a lower file handle that has been copied up by inode number/generation, the same method can be used to check, when opening a lower file, if the same inode has been already copied up for another alias''
+* An xfstest [https://github.com/amir73il/xfstests/blob/overlayfs-devel/tests/overlay/018 overlay/018] was added to track this issue
