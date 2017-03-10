@@ -180,7 +180,7 @@ Status Name	Disk-usage
 .
 </pre>
 
-When the snapshot mount and overlays are unmounted, use the command "ovlsnapshot remove $MNT@Sunday" to permanently delete the content of the Sunday snapshot. To maintain the snapshot dependencies, only the oldest snapshot can be removed. Merging snapshots is not yet supported.
+Use the command "ovlsnapshot remove $MNT@Sunday" to permanently delete the content of the Sunday snapshot. To maintain the snapshot dependencies, only the oldest snapshot can be removed. Merging snapshots is not yet supported.
 
 <pre>
 # ovlsnapshot umount $MNT
@@ -209,6 +209,16 @@ snapshot /mnt/xfs/tests@Monday was removed
 .
 # ovlsnapshot list $MNT
 No overlay snapshots at '/mnt/xfs/tests'.
+.
+</pre>
+
+Alternatively, use the command "ovlsnapshot clean $MNT" to permanently delete all snapshots of $MNT.
+ 
+<pre>
+$ sudo ovlsnapshot clean $MNT
+snapshot /mnt/xfs@Sunday was removed
+snapshot /mnt/xfs@Monday was removed
+all snapshots at '/mnt/xfs' removed
 .
 </pre>
 
