@@ -15,6 +15,7 @@
 
 == Testing ==
 * <strike>Write xfstests to cover all overlayfs [[non standard behavior]] issues</strike>
+* unionmount-testsuite ./run --ov=N --recycle
 * <strike>xfstests mount cycle of base fs on -overlay run</strike>
 * xfstests mkfs of base fs on -overlay run
 * Stress test and performance benchmark
