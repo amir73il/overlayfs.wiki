@@ -3,10 +3,10 @@
 * <strike>POSIX ACL fixes</strike> (v4.8..v4.9)
 * <strike>File locks</strike> (v4.9)
 * <strike>Redirect dir</strike> (v4.10)
-** Redirect by file handle (RFC)
+** [https://github.com/amir73il/linux/commits/redirect_fh Redirect by file handle] (RFC)
 * Consistent rd/wr file descriptor (v4.12 ?)
-* Constant st_ino/d_ino (POC)
-** Rename dtype (POC)
+* [http://git.kernel.org/cgit/linux/kernel/git/mszeredi/vfs.git/log/?h=overlayfs-constino Constant st_ino/d_ino] (POC)
+** [https://github.com/amir73il/linux/commits/rename_dtype Rename dtype] (POC)
 ** Unbreaking hardlinks (???)
 ** NFS export (???)
 
@@ -16,7 +16,7 @@
 
 == Testing ==
 * <strike>Write xfstests to cover all overlayfs [[non standard behavior]] issues</strike>
-* <strike>unionmount-testsuite recycle layers</strike>
+* <strike>unionmount-testsuite [https://github.com/amir73il/unionmount-testsuite/commits/overlayfs-devel recycle layers]</strike>
 ** unionmount-testsuite configure recycle points
 * <strike>xfstests mount cycle of base fs on -overlay run</strike>
 ** xfstests mkfs of base fs on -overlay run
