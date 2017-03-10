@@ -1,7 +1,10 @@
-== POSIX Compliance ==
+== Compliance ==
 * <strike>Redirect dir</strike> (v4.10)
 ** Redirect by file handle (RFC)
 * Consistent rd/wr file descriptor (v4.12 ?)
+* consistent st_ino/d_ino (POC)
+** Rename dtype (POC)
+* NFS exportable
 
 == Performance ==
 * <strike>Clone up</strike> (v4.10)
