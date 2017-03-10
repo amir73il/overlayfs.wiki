@@ -4,7 +4,7 @@
 * <strike>File locks</strike> (v4.9)
 * <strike>Redirect dir</strike> (v4.10)
 ** [https://github.com/amir73il/linux/commits/redirect_fh Redirect by file handle] (RFC)
-* Consistent rd/wr file descriptor (v4.12 ?)
+* [http://git.kernel.org/cgit/linux/kernel/git/mszeredi/vfs.git/log/?h=overlay-ro-rw-fix Consistent rd/wr file descriptor] (v4.12 ?)
 * [http://git.kernel.org/cgit/linux/kernel/git/mszeredi/vfs.git/log/?h=overlayfs-constino Constant st_ino/d_ino] (POC)
 ** [https://github.com/amir73il/linux/commits/rename_dtype Rename dtype] (POC)
 ** Unbreaking hardlinks (???)
