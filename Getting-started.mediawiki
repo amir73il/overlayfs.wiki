@@ -212,13 +212,13 @@ No overlay snapshots at '/mnt/xfs/tests'.
 .
 </pre>
 
-Alternatively, use the command "ovlsnapshot clean $MNT" to permanently delete all snapshots of $MNT.
- 
+Use the command "ovlsnapshot clean $MNT" to permanently delete all snapshots of $MNT.
+
 <pre>
-$ sudo ovlsnapshot clean $MNT
-snapshot /mnt/xfs@Sunday was removed
-snapshot /mnt/xfs@Monday was removed
-all snapshots at '/mnt/xfs' removed
+# ovlsnapshot clean $MNT
+snapshot /mnt/xfs/tests@Sunday was removed
+snapshot /mnt/xfs/tests@Monday was removed
+all snapshots at '/mnt/xfs/tests' removed
 .
 </pre>
 
