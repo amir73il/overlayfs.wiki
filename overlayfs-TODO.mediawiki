@@ -1,0 +1,11 @@
+== Compliance ==
+* <strike>Redirect dir</strike> (v4.10)
+
+== Performance ==
+* <strike>Clone up</strike> (v4.10)
+* <strike>Concurrent copy up</strike> (v4.11-rc1)
+
+== Testing ==
+* <strike>Write xfstests to cover all overlayfs [[non standard behavior]] issues</strike>
+* <strike>xfstests mount cycle of base fs on -overlay run</strike>
+* xfstests mkfs of base fs on -overlay run
