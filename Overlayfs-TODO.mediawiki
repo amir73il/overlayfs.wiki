@@ -24,4 +24,5 @@
 
 == Features ==
 * Recycle upper layer of mounted overlay (???)
+** [https://github.com/amir73il/linux/commits/ovl_freeze Freeze support] (RFC)
 * Offline/online layers merge tool
