@@ -1,13 +1,14 @@
 == Compliance ==
 * <strike>SELinux support</strike> (v4.8)
 * <strike>POSIX ACL fixes</strike> (v4.8..v4.9)
+* <strike>File locks</strike> (v4.9)
 * <strike>Redirect dir</strike> (v4.10)
 ** Redirect by file handle (RFC)
 * Consistent rd/wr file descriptor (v4.12 ?)
 * Constant st_ino/d_ino (POC)
 ** Rename dtype (POC)
 ** Unbreaking hardlinks (???)
-** NFS exportable
+** NFS export (???)
 
 == Performance ==
 * <strike>Clone up</strike> (v4.10)
@@ -15,12 +16,12 @@
 
 == Testing ==
 * <strike>Write xfstests to cover all overlayfs [[non standard behavior]] issues</strike>
-* <strike>unionmount-testsuite ./run --ov=N --recycle</strike>
+* <strike>unionmount-testsuite recycle layers</strike>
 ** unionmount-testsuite configure recycle points
 * <strike>xfstests mount cycle of base fs on -overlay run</strike>
 ** xfstests mkfs of base fs on -overlay run
-* Stress test and performance benchmark
+* Stress test
 
 == Features ==
 * Recycle upper layer of mounted overlay (???)
-* Offline/Online layers merge tool
+* Offline/online layers merge tool
