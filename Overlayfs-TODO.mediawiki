@@ -6,9 +6,9 @@
 * <strike>Redirect dir</strike> (v4.10)
 * For all layers on same fs:
 ** Constant stat(2) st_ino/st_dev (v4.12 ?)
-** Constant readdir(3) d_ino (???)
-** Unbreaking hardlinks (???)
-** NFS export (???)
+** [https://github.com/amir73il/linux/commits/ovl-stable-inode Constant readdir(3) d_ino] (POC)
+** [https://github.com/amir73il/linux/commits/ovl-hardlinks Unbreaking hardlinks] (POC)
+** [https://github.com/amir73il/linux/commits/ovl-nfs-export NFS export] (POC)
 ** [https://github.com/amir73il/linux/commits/ovl-rocopyup Consistent rd/wr file descriptor] (POC)
 ** [https://github.com/amir73il/linux/commits/ovl-verify-lower Verify lower dir by file handle] (POC)
 
@@ -30,4 +30,4 @@
 * Recycle upper layer of mounted overlay (???)
 ** [https://github.com/amir73il/linux/commits/ovl_freeze Freeze support] (POC)
 * Offline/online layers merge tool
-* [[Overlayfs snapshots]] (???)
+* [[Overlayfs snapshots]] (POC)
