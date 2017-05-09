@@ -4,12 +4,13 @@
 * <strike>POSIX ACL fixes</strike> (v4.8..v4.9)
 * <strike>File locks</strike> (v4.9)
 * <strike>Redirect dir</strike> (v4.10)
-** [https://github.com/amir73il/linux/commits/redirect_fh Redirect by file handle] (RFC)
-* [http://git.kernel.org/cgit/linux/kernel/git/mszeredi/vfs.git/log/?h=overlay-ro-rw-fix Consistent rd/wr file descriptor] (v4.12 ?)
-* [http://git.kernel.org/cgit/linux/kernel/git/mszeredi/vfs.git/log/?h=overlayfs-constino Constant st_ino/d_ino] (POC)
-** [https://github.com/amir73il/linux/commits/rename_dtype Rename dtype] (POC)
+* For all layers on same fs:
+** Constant stat(2) st_ino/st_dev (v4.12 ?)
+** Constant readdir(3) d_ino (???)
 ** Unbreaking hardlinks (???)
 ** NFS export (???)
+** [https://github.com/amir73il/linux/commits/ovl-rocopyup Consistent rd/wr file descriptor] (POC)
+** [https://github.com/amir73il/linux/commits/ovl-verify-lower Verify lower dir by file handle] (POC)
 
 == Performance ==
 * <strike>Clone up</strike> (v4.10)
@@ -27,6 +28,6 @@
 
 == Features ==
 * Recycle upper layer of mounted overlay (???)
-** [https://github.com/amir73il/linux/commits/ovl_freeze Freeze support] (RFC)
+** [https://github.com/amir73il/linux/commits/ovl_freeze Freeze support] (POC)
 * Offline/online layers merge tool
 * [[Overlayfs snapshots]] (???)
