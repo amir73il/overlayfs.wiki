@@ -9,7 +9,12 @@ Following are instructions how to setup and run the test suite.
 ==Basic overlayfs snapshots testing==
 
 ===Setup unionmount testsuite===
-Clone the enhanced unionmount-testsuite sources from [https://github.com/amir73il/unionmount-testsuite.git github].
+Clone the enhanced unionmount-testsuite sources from [https://github.com/amir73il/unionmount-testsuite.git github]:
+
+<pre>
+# git clone -b ovl_snapshot https://github.com/amir73il/unionmount-testsuite.git
+# cd unionmount-testsuite
+</pre>
 
 To setup overlayfs snapshots over tmpfs, run:
 <pre>
