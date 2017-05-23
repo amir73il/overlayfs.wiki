@@ -5,11 +5,11 @@
 * <strike>File locks</strike> (v4.9)
 * <strike>Redirect dir</strike> (v4.10)
 * [https://github.com/amir73il/linux/commits/ovl-constino Constant readdir(3) d_ino] (RFC)
+* [https://github.com/amir73il/linux/commits/ovl-verify-dir Verify lower dir by file handle] (RFC)
 * [https://github.com/amir73il/linux/commits/ovl-index-dir Unbreaking hardlinks] (RFC)
-* [https://github.com/amir73il/linux/commits/ovl-nfs-export NFS export] (POC)
 * For all layers on same fs:
 ** Constant stat(2) st_ino/st_dev (v4.12-rc1)
-** [https://github.com/amir73il/linux/commits/ovl-verify-dir Verify lower dir by file handle] (RFC)
+** [https://github.com/amir73il/linux/commits/ovl-nfs-export NFS export] (POC)
 ** [https://github.com/amir73il/linux/commits/ovl-rocopyup Consistent rd/wr file descriptor] (POC)
 ** Sharing cache pages between lower and upper clones (???)
 * For all layers not on same fs:
