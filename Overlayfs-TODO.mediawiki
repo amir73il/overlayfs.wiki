@@ -13,7 +13,7 @@
 ** [https://github.com/amir73il/linux/commits/ovl-rocopyup Consistent rd/wr file descriptor] (POC)
 ** Sharing cache pages between lower and upper clones (???)
 * For all layers not on same fs:
-** Constant stat(2) st_ino/st_dev
+** [https://github.com/amir73il/linux/commits/ovl-constino Constant stat(2) st_ino/st_dev] (RFC)
 ** Sharing cache pages between lower and upper copies (???)
 
 == Performance ==
