@@ -45,10 +45,11 @@ usage: ovlsnapshot help [cmd]
 usage: ovlsnapshot version
 
 overlay snapshot commands:
-usage: ovlsnapshot {mount|status} <path>
-usage: ovlsnapshot {umount|list} [<path>|-a]
+usage: ovlsnapshot {status|list}  [<path>|-a]
+usage: ovlsnapshot {umount|mount} [<path>|-a]
 usage: ovlsnapshot {create|take}  <path>[[/]@[/]<snapshot-name>] (default-name=<date.time>)
 usage: ovlsnapshot {delete|remove} <path>[/]@[/]<snapshot-name>
+usage: ovlsnapshot {clean}         <path>
 
 snapshot command parameter may be given in ZFS style <path>@<snapshot-name>
 and it may be given as the snapshot directory path <path>/@/<snapshot-name>.
