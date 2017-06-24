@@ -20,13 +20,12 @@ To setup overlayfs snapshots over tmpfs, run:
 <pre>
 # mkdir -p /base /lower /upper /backup /mnt
 # ./run --sn --set-up
-# mount |tail -7
+# mount |tail -6
 lower_layer on /base type tmpfs (rw,relatime)
 lower_layer on /lower type tmpfs (rw,relatime)
 lower_layer on /upper type tmpfs (rw,relatime)
 backup on /backup type tmpfs (rw,relatime)
-overlay on /backup/snapshot/0 type overlay (rw,relatime,lowerdir=/lower,upperdir=/upper/0,workdir=/upper/work)
-overlay on /backup/snapshot/incremental type overlay (ro,relatime,lowerdir=/backup/base:/backup/snapshot/0,redirect_dir=on)
+overlay on /backup/snapshot/0 type overlay (ro,relatime,lowerdir=/lower,upperdir=/upper/0,workdir=/upper/work)
 snapshot on /mnt type snapshot (rw,relatime,upperdir=/lower,snapshot=/backup/snapshot/0,redirect_dir=on)
 </pre>
 
@@ -115,13 +114,12 @@ To cleanup old tmpfs mounts and setup overlayfs snapshots over the newly created
 <pre>
 # umount /mnt /backup/snapshot/* /backup /lower /upper /base
 # ./run --sn --set-up
-# mount |tail -7
+# mount |tail -6
 /dev/mapper/ssd-lower_layer on /base type xfs (rw,relatime,attr2,inode64,noquota)
 /dev/mapper/ssd-lower_layer on /lower type xfs (rw,relatime,attr2,inode64,noquota)
 /dev/mapper/ssd-lower_layer on /upper type xfs (rw,relatime,attr2,inode64,noquota)
 backup on /backup type tmpfs (rw,relatime)
 overlay on /backup/snapshot/0 type overlay (rw,relatime,lowerdir=/lower,upperdir=/upper/0,workdir=/upper/work)
-overlay on /backup/snapshot/incremental type overlay (ro,relatime,lowerdir=/backup/base:/backup/snapshot/0,redirect_dir=on)
 snapshot on /mnt type snapshot (rw,relatime,upperdir=/lower,snapshot=/backup/snapshot/0,redirect_dir=on)
 </pre>
 
