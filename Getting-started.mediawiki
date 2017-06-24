@@ -3,11 +3,9 @@
 ==Download and build kernel with overlayfs snapshots support==
 Clone the kernel sources from [https://github.com/amir73il/linux.git github].
 
-Build the kernel with overlayfs module and choose to enable overlayfs snapshots and redirect_fh features:
+Build the kernel with overlayfs module and choose to enable overlayfs snapshots feature:
 <pre>
 Overlay filesystem support (OVERLAY_FS) [N/m/y/?] (NEW) m
-  Overlayfs: turn on redirect dir feature by default (OVERLAY_FS_REDIRECT_DIR) [N/y/?] (NEW) y
-    Overlayfs: turn on redirect by file handle by default (OVERLAY_FS_REDIRECT_FH) [N/y/?] (NEW) y
   Overlayfs snapshot support (Experimental) (OVERLAY_FS_SNAPSHOT) [N/y/?] (NEW) y
 </pre>
 
