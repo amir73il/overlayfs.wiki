@@ -42,7 +42,7 @@ snapshot on /mnt type snapshot (rw,relatime,upperdir=/lower,snapshot=/backup/sna
 ===Run overlayfs single snapshot tests===
 To execute all unionmount tests with a single overlayfs snapshot, run:
 <pre>
-# time ./run --sn
+# time ./run --sn --verify
 ***
 *** ./run --sn --ts=0 open-plain
 ***
@@ -67,7 +67,7 @@ TEST impermissible.py:75: Impermissible utimes
 ===Run overlayfs multiple snapshots tests===
 To execute a specific test (e.g. mkdir) with a up to 10 overlayfs snapshots, run:
 <pre>
-# ./run --sn=10 mkdir
+# ./run --sn=10 --verify mkdir
 ***
 *** ./run --sn=10 --ts=0 mkdir
 ***
