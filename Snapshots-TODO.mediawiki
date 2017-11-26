@@ -1,6 +1,6 @@
 == Bugs ==
-* <strike>Fix [https://github.com/amir73il/overlayfs/issues/1 directory rename across multiple snapshots]</strike>
-* CoW files that are open during snapshot take
+* <strike>[https://github.com/amir73il/overlayfs/issues/1 Directory rename across multiple snapshots]</strike>
+* [https://github.com/amir73il/overlayfs/issues/3 CoW files that are open during snapshot take]
 
 == Features ==
 * <strike>Script for simple overlayfs snapshot management (mount, create, delete)</strike>
