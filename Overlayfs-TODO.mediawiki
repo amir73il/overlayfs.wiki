@@ -15,6 +15,7 @@
 * For all layers not on same fs:
 ** Constant stat(2) st_ino/st_dev (v4.15-rc1?)
 ** [https://github.com/amir73il/linux/commits/ovl-xino Consistent getdents(2) d_ino] (RFC)
+** [https://marc.info/?l=linux-unionfs&m=150548390508678&w=2 Consistent rd/wr file descriptor] (POC)
 ** Sharing cache pages between lower and upper copies (???)
 
 == Performance ==
