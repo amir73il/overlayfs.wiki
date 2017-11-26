@@ -10,7 +10,7 @@
 * For all layers on same fs:
 ** <strike>Constant stat(2) st_ino/st_dev</strike> (v4.12)
 ** <strike>Consistent getdents(2) d_ino</strike> (v4.14)
-** [https://github.com/amir73il/linux/commits/ovl-rocopyup Consistent rd/wr file descriptor] (POC)
+** [https://github.com/amir73il/linux/commits/ovl-rocopyup Consistent rd/wr file descriptor by Clone-On-Read] (POC)
 ** Sharing cache pages between lower and upper clones (???)
 * For all layers not on same fs:
 ** Constant stat(2) st_ino/st_dev (v4.15-rc1?)
