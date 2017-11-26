@@ -1,5 +1,6 @@
 == Bugs ==
-* Fix [https://github.com/amir73il/overlayfs/issues/1 directory rename across multiple snapshots]
+* <strike>Fix [https://github.com/amir73il/overlayfs/issues/1 directory rename across multiple snapshots]</strike>
+* CoW files that are open during snapshot take
 
 == Features ==
 * <strike>Script for simple overlayfs snapshot management (mount, create, delete)</strike>
@@ -7,7 +8,6 @@
   mount -t overlay snapN -o lowerdir=/lower,upperdir=/upper/N,workdir=/work /snap/N
   mount -o remount,snapshot=/snap/N /mnt
 * <strike>Freeze snapshot mount before snapshot take (remount)</strike>
-* Handle files that are open during snapshot take
 * Take a new snapshot without un-mounting older snapshot mounts
   mount -o remount,lowerdir=/upper/0:.../upper/N-1:/snap/N /snap/0
 * Snapshot offline delete - merge of un-mounted overlayfs layers
