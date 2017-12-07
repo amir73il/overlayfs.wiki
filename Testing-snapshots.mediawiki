@@ -91,7 +91,7 @@ mount -t overlay overlay /backup/snapshot/ -oro,lowerdir=/backup/base:/upper/0:/
 
 ==Advanced overlayfs snapshots testing==
 ===Download and build xfsprogs with XFS reflink support===
-Clone the latest xfsprogs sources from [https://github.com/amir73il/xfsprogs.git github].
+Clone the latest xfsprogs sources from [git://git.kernel.org/pub/scm/fs/xfs/xfsprogs-dev.git kernel.org].
 
 Build and install the latest xfsprogs with XFS reflink support.
 
