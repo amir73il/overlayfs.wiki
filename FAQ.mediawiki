@@ -1,8 +1,7 @@
 === What is the development status of overlayfs snapshots? ===
 * Overlayfs snapshots feature is a POC
-* The major drawback at this stage of POC is that taking a new snapshot requires that applications do not have any open files in the target directory sub-tree
 * There is a testsuite that verifies snapshots consistency (see [[Testing snapshots]]).
-* There is one known issue regarding [https://github.com/amir73il/overlayfs/issues/1 directory rename and multiple snapshots].
+* There is one known issue regarding [https://github.com/amir73il/overlayfs/issues/3 files that are open for write during snapshot take].
 
 === Which local file systems can be used with overlayfs snapshots? ===
 * Any local file system that can be used as overlayfs upper layer:
@@ -12,7 +11,7 @@
 * The local file system must support NFS export operations.
 * Without reflink/clone support of local file system the performance overhead of overlayfs snapshots for opening a large file for write can be significant.
 
-=== Which local file is recommended for overlayfs snapshots? ===
+=== Which local file system is recommended for overlayfs snapshots? ===
 * The reflink support requirement makes XFS with reflink support the best candidate for local file system for overlayfs snapshot.
 * Btrfs could also be used as local file system for overlayfs snapshots, but it already has built in snapshots support.
 * Ext4 and XFS without reflink support can be used with overlayfs snapshots as long as long delays on opening large files for write can be tolerated.
