@@ -13,15 +13,16 @@ Any files that were open for read before the copy up will continue to access the
 * A fix is available on Miklos' [http://git.kernel.org/cgit/linux/kernel/git/mszeredi/vfs.git/log/?h=overlay-ro-rw-fix overlay-ro-rw-fix branch]
 * An xfstest [https://github.com/amir73il/xfstests/blob/overlayfs-devel/tests/overlay/016 overlay/016] was added to track this issue
 
-== Stable inode numbers ==
+== Constant inode numbers ==
 The copy up file may be on a different filesystem, so both st_dev and st_ino of the file may change.
 This unexpected behavior breaks a few user program, such as yum and tar.
 * The origin file handle feature fixes this issue
 * A fix for the setup of all layers on the same filesystem was merged in kernel v4.12
 * A fix for the setup of not all layers on the same filesystem was merged in kernel v4.15-rc1
-* An xfstest [https://github.com/amir73il/xfstests/blob/overlayfs-devel/tests/overlay/017 overlay/017] was added to track this issue
+* A test option --verify was [https://github.com/amir73il/unionmount-testsuite/commits/overlayfs-devel added to unionmount-testsuite] to verify constant inode numbers across copy up 
+* The xfstests [https://github.com/amir73il/xfstests/blob/overlayfs-devel/tests/overlay/017 overlay/017] and [https://github.com/amir73il/xfstests/blob/overlayfs-devel/tests/overlay/043 overlay/043] were added to track this issue for same and non-same filesystem setup
 
 == Broken hardlink ==
 If a file with multiple hard links is copied up, then this will "break" the link.  Changes will not be propagated to other names referring to the same inode.
 * The index feature that fixes this issue was merged in kernel v4.13
-* An xfstest [https://github.com/amir73il/xfstests/blob/overlayfs-devel/tests/overlay/018 overlay/018] was added to track this issue
+* The xfstests [https://github.com/amir73il/xfstests/blob/overlayfs-devel/tests/overlay/018 overlay/018] and [https://github.com/amir73il/xfstests/blob/overlayfs-devel/tests/overlay/044 overlay/044] were added to track this issue for same and non-same filesystem setup
