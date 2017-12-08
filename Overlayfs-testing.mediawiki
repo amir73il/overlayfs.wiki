@@ -107,7 +107,7 @@ mount -t overlay overlay /mnt -orw,lowerdir=/upper/2:/upper/1:/upper/0:/lower,up
 
 The feature of rotating upper layers was added to test the redirect_dir feature, which supports directory redirects on upper as well as middle layers.
 
-'''NOTE''' that the test ''run --ov=10 --samefs --verify rename-mass-5'' will fail on kernels <= v4.13.y or if index feature is disabled, because when hard links are broken on copy up, their inode number changes.
+'''NOTE''' that the test ''run --ov=10 --samefs --verify rename-mass-5'' will fail on kernels <= v4.13.3 or if index feature is disabled, because when hard links are broken on copy up, their inode number changes.
 
 ==Advanced overlayfs testing==
 Overlayfs performs better in a setup where all layers are the same fs and that fs supports the clone_file_range() operation. In that case, files will be cloned up instead of copied up. clone_file_range() is a metadata operation that is much faster than copy data for large files.
