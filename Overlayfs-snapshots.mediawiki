@@ -24,7 +24,7 @@ The project goal is to get overlayfs snapshots from POC to production stage and 
 
 === [[Snapshots overview]] ===
 === [[Snapshots FAQ]] ===
-=== [[Getting started with overlayfs snapshots]] ===
+=== [[Snapshots HOWTO]] ===
 === [[Snapshots TODO]] ===
 
 == Development ==
