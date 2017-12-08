@@ -5,7 +5,7 @@ Solutions to some of these issues are in different stages of development.
 == Directory rename ==
 rename(2) on a lower or merged directory will fail with EXDEV.
 * The redirect_dir feature that fixes this issue was merged in kernel v4.10
-* A test option run --ov=N was [https://github.com/amir73il/unionmount-testsuite/commits/overlayfs-devel added to unionmount-testsuite] to verify correctness of dir rename with and without overlay layers rotating. 
+* A test option run --ov=N was added to [https://github.com/amir73il/unionmount-testsuite/commits/overlayfs-devel unionmount-testsuite] to verify correctness of dir rename with and without overlay layers rotating. 
 
 == ro/rw fd data inconsistency ==
 The copy_up operation essentially creates a new, identical file and moves it over to the old name.
