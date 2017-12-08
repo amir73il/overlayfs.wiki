@@ -70,7 +70,7 @@ TEST open-plain.py:10: Open O_RDONLY
 
 The test run will abort on the first failure it encounters.
 
-To execute all unionmount tests while checking for constant st_ino across copy up on same fs setup, run:
+To execute all unionmount tests while checking for constant inode numbers across copy up on same fs setup, run:
 <pre>
 # ./run --ov --samefs --verify
 ***
@@ -82,9 +82,7 @@ TEST open-plain.py:10: Open O_RDONLY
 ...
 </pre>
 
-The --verify option was added to test the index feature, which prevents breaking hardlinks on copy up.
-
-'''NOTE''' that constant st_ino verification will fail on kernels <= v4.13.y or if index feature is disabled. On kernels >= v4.15-rc1 with index feature enabled, constant st_ino verification will pass also without --samefs setup.
+'''NOTE''' that constant inode number verification will fail on kernels <= v4.12 or without --samefs setup. On kernels >= v4.15-rc1, constant inode number verification will pass also without --samefs setup.
 
 ===Run overlayfs tests with multiple lower layers===
 To execute a specific test (e.g. mkdir) with a up to 10 lower layers, run:
