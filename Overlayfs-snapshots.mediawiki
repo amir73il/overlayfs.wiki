@@ -23,7 +23,7 @@ The project goal is to get overlayfs snapshots from POC to production stage and 
 [http://events.linuxfoundation.org/sites/events/files/slides/overlayfs-snapshots-vault-2017_0.pdf Slides for Vault Conference 2017 (PDF format)]
 
 === [[Snapshots overview]] ===
-=== [[FAQ]] ===
+=== [[Snapshots FAQ]] ===
 === [[Getting started]] ===
 === [[Snapshots TODO]] ===
 
