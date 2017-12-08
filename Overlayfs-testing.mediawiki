@@ -55,32 +55,38 @@ overlay on /mnt type overlay (rw,relatime,lowerdir=/lower,upperdir=/upper/0,work
 
 unionmount-testsuite does not provide a way to configure those paths.
 
-===Run overlayfs single lower layer tests===
-To execute all unionmount tests with a single lower layer, run:
+===Run overlayfs tests===
+To execute all unionmount tests, run:
 <pre>
-# time ./run --ov
+# ./run --ov
 ***
 *** ./run --ov --ts=0 open-plain
 ***
 TEST open-plain.py:10: Open O_RDONLY
  ./run --open-file /mnt/a/foo100 -r -R :xxx:yyy:zzz
  ./run --open-file /mnt/a/foo100 -r -R :xxx:yyy:zzz
-
 ...
-
-TEST impermissible.py:75: Impermissible utimes
- ./run --utimes /mnt/a/rootfile104 -B -E EACCES
- ./run --utimes /mnt/a/rootfile104 -B -E EACCES
- ./run --utimes /mnt/a/rootfile104
- ./run --open-file /mnt/a/rootfile104 -r -R :xxx:yyy:zzz
-2.06user 9.46system 0:35.75elapsed 32%CPU (0avgtext+0avgdata 24520maxresident)k
-0inputs+0outputs (0major+619086minor)pagefaults 0swaps
-# dmesg |tail -n 50
 </pre>
 
-''dmesg'' output will give you a sense of what was going on while the test was running.
+The test run will abort on the first failure it encounters.
 
-===Run overlayfs multiple lower layers tests===
+To execute all unionmount tests while checking for constant st_ino across copy up on same fs setup, run:
+<pre>
+# ./run --ov --samefs --verify
+***
+*** ./run --ov --ts=0 open-plain
+***
+TEST open-plain.py:10: Open O_RDONLY
+ ./run --open-file /mnt/a/foo100 -r -R :xxx:yyy:zzz
+ ./run --open-file /mnt/a/foo100 -r -R :xxx:yyy:zzz
+...
+</pre>
+
+The --verify option was added to test the index feature, which prevents breaking hardlinks on copy up.
+
+''NOTE'' that constant st_ino verification will fail on kernels <= v4.13.y or if index feature is disabled. On kernels >= v4.15-rc1 with index feature enabled, constant st_ino verification will pass also without --samefs setup.
+
+===Run overlayfs tests with multiple lower layers===
 To execute a specific test (e.g. mkdir) with a up to 10 lower layers, run:
 <pre>
 # ./run --ov=10 -v mkdir
