@@ -14,7 +14,7 @@ The project goal is to get overlayfs snapshots from POC to production stage and 
 * Minimal performance overhead to file system operation in the writable mount
 * POSIX compliance for file system operation in the writable mount
 * File access to read-only snapshots may be slower then local file system access
-* Reading from snapshots may exhibit some overlayfs [[non-standard behavior]]
+* Reading from snapshots may exhibit some [[overlayfs non-standard behavior]]
 * Take new snapshot in O(1) time and disk space
 * No upper limit on number or size of snapshots
 
@@ -24,7 +24,7 @@ The project goal is to get overlayfs snapshots from POC to production stage and 
 
 === [[Snapshots overview]] ===
 === [[Snapshots FAQ]] ===
-=== [[Getting started]] ===
+=== [[Getting started with overlayfs snapshots]] ===
 === [[Snapshots TODO]] ===
 
 == Development ==
