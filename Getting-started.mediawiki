@@ -287,5 +287,5 @@ Status Name	Disk-usage
 ...
 </pre>
 
-Visit the [[Testing snapshots]] page for instructions how to run the unionmount snapshot testsuite.
+Visit the [[Snapshots testing]] page for instructions how to run the unionmount snapshot testsuite.
 
