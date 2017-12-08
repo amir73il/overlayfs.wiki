@@ -33,7 +33,7 @@
 
 === Can I take overlayfs snapshots for a test drive? ===
 * Yes. You can.
-* See [[Getting started]].
+* See [[Getting started with overlayfs snapshots]].
 * More convenient installer for standalone module will be provided further down the road.
 
 === How can I contribute to overlayfs snapshots project? ===
