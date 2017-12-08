@@ -104,12 +104,17 @@ mount -t overlay overlay /mnt -orw,lowerdir=/upper/2:/upper/1:/upper/0:/lower,up
 The feature of rotating upper layers was added to test the redirect_dir feature, which supports directory redirects on upper as well as middle layers.
 
 ==Advanced overlayfs testing==
+Overlayfs performs better in a setup where all layers are the same fs and that fs supports the clone_file_range() operation. In that case, files will be cloned up instead of copied up. clone_file_range() is a metadata operation that is much faster than copy data for large files.
+
+From the filesystems that are supported as overlayfs upper fs, btrfs supports clone_file_range() and xfs supports clone_file_range() when formatted with experimental reflink support.
+
 ===Download and build xfsprogs with XFS reflink support===
 Clone the latest xfsprogs sources from [git://git.kernel.org/pub/scm/fs/xfs/xfsprogs-dev.git kernel.org].
 
 Build and install the latest xfsprogs with XFS reflink support.
 
 ===Setup overlayfs mount over XFS with reflink support ===
+xfs reflink is still an experimental feature, so make sure you use latest upstream kernel or latest v4.9.y stable kernel.
 
 Following example creates a test volume named 'lower_layer' formatted with XFS with reflink support:
 <pre>
