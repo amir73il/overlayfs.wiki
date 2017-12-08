@@ -84,7 +84,7 @@ TEST open-plain.py:10: Open O_RDONLY
 
 The --verify option was added to test the index feature, which prevents breaking hardlinks on copy up.
 
-''NOTE'' that constant st_ino verification will fail on kernels <= v4.13.y or if index feature is disabled. On kernels >= v4.15-rc1 with index feature enabled, constant st_ino verification will pass also without --samefs setup.
+'''NOTE''' that constant st_ino verification will fail on kernels <= v4.13.y or if index feature is disabled. On kernels >= v4.15-rc1 with index feature enabled, constant st_ino verification will pass also without --samefs setup.
 
 ===Run overlayfs tests with multiple lower layers===
 To execute a specific test (e.g. mkdir) with a up to 10 lower layers, run:
