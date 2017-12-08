@@ -1,0 +1,138 @@
+=Unionmount testsuite=
+
+The [https://github.com/amir73il/unionmount-testsuite/commits/overlayfs-devel unionmount test suite] was originally developed by David Howells to test for union file system correctness.
+
+The test suite was enhanced to be able to setup overlayfs over xfs+reflink and instrumented with more overlayfs validation tests.
+
+Following are instructions how to setup and run the test suite.
+
+==Basic overlayfs testing==
+
+===Setup unionmount testsuite===
+Clone the enhanced unionmount-testsuite sources from [https://github.com/amir73il/unionmount-testsuite.git github]:
+
+<pre>
+# git clone https://github.com/amir73il/unionmount-testsuite.git
+# cd unionmount-testsuite
+</pre>
+
+To setup overlayfs where both lower and upper are different tmpfs, run:
+<pre>
+# mkdir -p /lower /upper /mnt
+# ./run --ov -s
+# mount |tail -3
+lower_layer on /lower type tmpfs (rw,relatime)
+lower_layer on /upper type tmpfs (rw,relatime)
+overlay on /mnt type overlay (rw,relatime,lowerdir=/lower,upperdir=/upper/0,workdir=/upper/work0)
+</pre>
+
+To setup overlayfs where lower is squashfs and upper is tmpfs, run:
+<pre>
+# mkdir -p /lower /upper /mnt
+# ./run --ov --squashfs -s
+# mount |tail -3
+/lower/a.img on /lower type squashfs (ro,relatime)
+lower_layer on /upper type tmpfs (rw,relatime)
+overlay on /mnt type overlay (rw,relatime,lowerdir=/lower,upperdir=/upper/0,workdir=/upper/work0)
+</pre>
+
+To setup overlayfs where both layers are on the same tmpfs run:
+<pre>
+# mkdir -p /lower /upper /mnt
+# ./run --ov --samefs -s
+# mount |tail -4
+lower_layer on /base type tmpfs (rw,relatime)
+lower_layer on /lower type tmpfs (rw,relatime)
+lower_layer on /upper type tmpfs (rw,relatime)
+overlay on /mnt type overlay (rw,relatime,lowerdir=/lower,upperdir=/upper/0,workdir=/upper/work0)
+</pre>
+
+* /base is the common file system for /lower and /upper
+* /lower and /upper are bind mounts into /base
+* /lower contains an initial setup of files and dirs for the different tests
+* /upper contains empty upper layer 0 and work dir
+* /mnt is the overlayfs mount
+
+unionmount-testsuite does not provide a way to configure those paths.
+
+===Run overlayfs single lower layer tests===
+To execute all unionmount tests with a single lower layer, run:
+<pre>
+# time ./run --ov
+***
+*** ./run --ov --ts=0 open-plain
+***
+TEST open-plain.py:10: Open O_RDONLY
+ ./run --open-file /mnt/a/foo100 -r -R :xxx:yyy:zzz
+ ./run --open-file /mnt/a/foo100 -r -R :xxx:yyy:zzz
+
+...
+
+TEST impermissible.py:75: Impermissible utimes
+ ./run --utimes /mnt/a/rootfile104 -B -E EACCES
+ ./run --utimes /mnt/a/rootfile104 -B -E EACCES
+ ./run --utimes /mnt/a/rootfile104
+ ./run --open-file /mnt/a/rootfile104 -r -R :xxx:yyy:zzz
+2.06user 9.46system 0:35.75elapsed 32%CPU (0avgtext+0avgdata 24520maxresident)k
+0inputs+0outputs (0major+619086minor)pagefaults 0swaps
+# dmesg |tail -n 50
+</pre>
+
+''dmesg'' output will give you a sense of what was going on while the test was running.
+
+===Run overlayfs multiple lower layers tests===
+To execute a specific test (e.g. mkdir) with a up to 10 lower layers, run:
+<pre>
+# ./run --ov=10 -v mkdir
+***
+*** ./run --ov=10 --ts=0 mkdir
+***
+TEST mkdir.py:10: Create directory
+...
+# dmesg |tail -n 50
+</pre>
+
+''dmesg'' output will give you a sense of what was going on while the test was running.
+After every successful mkdir() or rename() operation, the testsuite creates a new upper layer and 
+rotates the current upper layer to the top of the lower layers stack. For example:
+
+<pre>
+TEST mkdir.py:114: Create directory over dangling sym
+mount -t overlay overlay /mnt -orw,lowerdir=/upper/2:/upper/1:/upper/0:/lower,upperdir=/upper/3,workdir=/upper/work3
+</pre>
+
+The feature of rotating upper layers was added to test the redirect_dir feature, which supports directory redirects on upper as well as middle layers.
+
+==Advanced overlayfs testing==
+===Download and build xfsprogs with XFS reflink support===
+Clone the latest xfsprogs sources from [git://git.kernel.org/pub/scm/fs/xfs/xfsprogs-dev.git kernel.org].
+
+Build and install the latest xfsprogs with XFS reflink support.
+
+===Setup overlayfs mount over XFS with reflink support ===
+
+Following example creates a test volume named 'lower_layer' formatted with XFS with reflink support:
+<pre>
+# lvcreate -n lower_layer -L 5g ssd
+# mkfs.xfs -m rmapbt=1,reflink=1 /dev/mapper/ssd-lower_layer 
+meta-data=/dev/mapper/ssd-lower_layer isize=512    agcount=4, agsize=327680 blks
+         =                       sectsz=512   attr=2, projid32bit=1
+         =                       crc=1        finobt=1, sparse=0, rmapbt=1, reflink=1
+...
+# echo /dev/mapper/ssd-lower_layer /base xfs noauto >> /etc/fstab
+</pre>
+
+'''NOTE''' that the name of the volume must end with 'lower_layer' as this is how the testsuite setup recognizes this mount.
+
+To cleanup old tmpfs mounts and setup overlayfs snapshots over the newly created test volume, run:
+<pre>
+# umount /mnt /lower /upper /base
+# ./run --ov --samefs -s
+# mount |tail -4
+/dev/mapper/ssd-lower_layer on /base type xfs (rw,relatime,attr2,inode64,noquota)
+/dev/mapper/ssd-lower_layer on /lower type xfs (ro,relatime,attr2,inode64,noquota)
+/dev/mapper/ssd-lower_layer on /upper type xfs (rw,relatime,attr2,inode64,noquota)
+overlay on /mnt type overlay (rw,relatime,lowerdir=/lower,upperdir=/upper/0,workdir=/upper/work0)
+</pre>
+
+The testsuite setup recognizes the fstab entry for /base and mounts it as the common file system for /upper and /lower instead of mounting a tmpfs.
