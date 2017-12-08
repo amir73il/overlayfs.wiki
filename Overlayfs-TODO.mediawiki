@@ -25,7 +25,7 @@
 == Testing ==
 * <strike>Run generic xfstests on overlayfs</strike>
 * <strike>Write xfstests overlayfs specific tests</strike>
-* <strike>Write xfstests to cover all overlayfs [[non standard behavior]] issues</strike>
+* <strike>Write xfstests to cover all [[overlayfs non standard behavior]] issues</strike>
 * <strike>xfstests mount cycle of base fs on -overlay run</strike>
 ** xfstests mkfs of base fs on -overlay run
 * <strike>unionmount-testsuite [https://github.com/amir73il/unionmount-testsuite/commits/overlayfs-devel rotate layers]</strike>
