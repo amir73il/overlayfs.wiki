@@ -82,7 +82,7 @@ TEST open-plain.py:10: Open O_RDONLY
 ...
 </pre>
 
-'''NOTE''' that constant inode number verification will fail on kernels <= v4.12 or without --samefs setup. On kernels >= v4.15-rc1, constant inode number verification will pass also without --samefs setup.
+'''NOTE''' that constant inode number verification will fail on kernels <= v4.12 or without --samefs setup. On kernels >= v4.15-rc1, constant inode number verification will pass also without --samefs setup. Constant inode number verification will also fail with --squashfs setup, because a squashfs does not have a UUID, overlayfs cannot store reliable ''origin'' file handle references to lower inode in upper inode.
 
 ===Run overlayfs tests with multiple lower layers===
 To execute a specific test (e.g. mkdir) with a up to 10 lower layers, run:
