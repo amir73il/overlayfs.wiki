@@ -38,7 +38,7 @@ overlay on /mnt type overlay (rw,relatime,lowerdir=/lower,upperdir=/upper/0,work
 
 To setup overlayfs where both layers are on the same tmpfs run:
 <pre>
-# mkdir -p /lower /upper /mnt
+# mkdir -p /base /lower /upper /mnt
 # ./run --ov --samefs -s
 # mount |tail -4
 lower_layer on /base type tmpfs (rw,relatime)
