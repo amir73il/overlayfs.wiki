@@ -125,10 +125,10 @@ xfs reflink is still an experimental feature, so make sure you use latest upstre
 Following example creates a test volume named 'lower_layer' formatted with XFS with reflink support:
 <pre>
 # lvcreate -n lower_layer -L 5g ssd
-# mkfs.xfs -m rmapbt=1,reflink=1 /dev/mapper/ssd-lower_layer 
+# mkfs.xfs -m reflink=1 /dev/mapper/ssd-lower_layer 
 meta-data=/dev/mapper/ssd-lower_layer isize=512    agcount=4, agsize=327680 blks
          =                       sectsz=512   attr=2, projid32bit=1
-         =                       crc=1        finobt=1, sparse=0, rmapbt=1, reflink=1
+         =                       crc=1        finobt=1, sparse=0, rmapbt=0, reflink=1
 ...
 # echo /dev/mapper/ssd-lower_layer /base xfs noauto >> /etc/fstab
 </pre>
