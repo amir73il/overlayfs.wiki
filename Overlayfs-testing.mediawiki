@@ -23,7 +23,7 @@ To setup overlayfs where both lower and upper are different tmpfs, run:
 # mount |tail -3
 lower_layer on /lower type tmpfs (rw,relatime)
 lower_layer on /upper type tmpfs (rw,relatime)
-overlay on /mnt type overlay (rw,relatime,lowerdir=/lower,upperdir=/upper/0,workdir=/upper/work0)
+overlay on /mnt type overlay (rw,relatime,lowerdir=/lower,upperdir=/upper/0/u,workdir=/upper/0/w)
 </pre>
 
 To setup overlayfs where lower is squashfs and upper is tmpfs, run:
@@ -33,7 +33,7 @@ To setup overlayfs where lower is squashfs and upper is tmpfs, run:
 # mount |tail -3
 /lower/a.img on /lower type squashfs (ro,relatime)
 lower_layer on /upper type tmpfs (rw,relatime)
-overlay on /mnt type overlay (rw,relatime,lowerdir=/lower,upperdir=/upper/0,workdir=/upper/work0)
+overlay on /mnt type overlay (rw,relatime,lowerdir=/lower,upperdir=/upper/0/u,workdir=/upper/0/w)
 </pre>
 
 To setup overlayfs where both layers are on the same tmpfs run:
@@ -44,7 +44,7 @@ To setup overlayfs where both layers are on the same tmpfs run:
 lower_layer on /base type tmpfs (rw,relatime)
 lower_layer on /lower type tmpfs (rw,relatime)
 lower_layer on /upper type tmpfs (rw,relatime)
-overlay on /mnt type overlay (rw,relatime,lowerdir=/lower,upperdir=/upper/0,workdir=/upper/work0)
+overlay on /mnt type overlay (rw,relatime,lowerdir=/lower,upperdir=/upper/0/u,workdir=/upper/0/w)
 </pre>
 
 * /base is the common file system for /lower and /upper
@@ -74,7 +74,7 @@ To execute all unionmount tests while checking for constant inode numbers across
 <pre>
 # ./run --ov --samefs --verify
 ***
-*** ./run --ov --ts=0 open-plain
+*** ./run --ov --samefs --ts=0 open-plain
 ***
 TEST open-plain.py:10: Open O_RDONLY
  ./run --open-file /mnt/a/foo100 -r -R :xxx:yyy:zzz
@@ -82,14 +82,14 @@ TEST open-plain.py:10: Open O_RDONLY
 ...
 </pre>
 
-'''NOTE''' that constant inode number verification will fail on kernels <= v4.12 or without --samefs setup. On kernels >= v4.15-rc1, constant inode number verification will pass also without --samefs setup. Constant inode number verification will also fail with --squashfs setup, because a squashfs does not have a UUID, overlayfs cannot store reliable ''origin'' file handle references to lower inode in upper inode.
+'''NOTE''' that the --verify option automatically enables the "index" and "xino" features on kernels where they are supported. Therefore, constant inode number verification will fail on kernels < v4.13 with --samefs setup and on kernels < v4.16 without --samefs setup. Constant inode number verification will also fail with --squashfs setup, because a squashfs does not have a UUID, overlayfs cannot store reliable ''origin'' file handle references to lower inode in upper inode.
 
 ===Run overlayfs tests with multiple lower layers===
-To execute a specific test (e.g. mkdir) with a up to 10 lower layers, run:
+To execute a specific test (e.g. mkdir) with a up to 10 middle layers, 2 of which are on a unique filesystem, run:
 <pre>
-# ./run --ov=10 -v mkdir
+# ./run --ov=10 --maxfs=2 -v mkdir
 ***
-*** ./run --ov=10 --ts=0 mkdir
+*** ./run --ov=10 --maxfs=2 --ts=0 mkdir
 ***
 TEST mkdir.py:10: Create directory
 ...
@@ -102,12 +102,12 @@ rotates the current upper layer to the top of the lower layers stack. For exampl
 
 <pre>
 TEST mkdir.py:114: Create directory over dangling sym
-mount -t overlay overlay /mnt -orw,lowerdir=/upper/2:/upper/1:/upper/0:/lower,upperdir=/upper/3,workdir=/upper/work3
+mount -t overlay overlay /mnt -orw,lowerdir=/upper/2/u:/upper/1/u:/upper/0/u:/lower,upperdir=/upper/3/u,workdir=/upper/3/w
 </pre>
 
-The feature of rotating upper layers was added to test the redirect_dir feature, which supports directory redirects on upper as well as middle layers.
+The feature of rotating upper layers was added to test the "redirect_dir" feature, which supports directory redirects on upper as well as middle layers.
 
-'''NOTE''' that the test ''run --ov=10 --samefs --verify rename-mass-5'' will fail on kernels <= v4.13 or if index feature is disabled, because when hard links are broken on copy up, their inode number changes.
+'''NOTE''' that the test ''run --ov=10 --samefs --verify rename-mass-5'' will fail on kernels < v4.13, because when hard links are broken on copy up, their inode number changes.
 
 ==Advanced overlayfs testing==
 Overlayfs performs better in a setup where all layers are the same fs and that fs supports the clone_file_range() operation. In that case, files will be cloned up instead of copied up. clone_file_range() is a metadata operation that is much faster than copy data for large files.
@@ -143,7 +143,7 @@ To cleanup old tmpfs mounts and setup overlayfs snapshots over the newly created
 /dev/mapper/ssd-lower_layer on /base type xfs (rw,relatime,attr2,inode64,noquota)
 /dev/mapper/ssd-lower_layer on /lower type xfs (ro,relatime,attr2,inode64,noquota)
 /dev/mapper/ssd-lower_layer on /upper type xfs (rw,relatime,attr2,inode64,noquota)
-overlay on /mnt type overlay (rw,relatime,lowerdir=/lower,upperdir=/upper/0,workdir=/upper/work0)
+overlay on /mnt type overlay (rw,relatime,lowerdir=/lower,upperdir=/upper/0/u,workdir=/upper/0/w)
 </pre>
 
 The testsuite setup recognizes the fstab entry for /base and mounts it as the common file system for /upper and /lower instead of mounting a tmpfs.
