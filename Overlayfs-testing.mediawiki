@@ -1,6 +1,6 @@
 =Unionmount testsuite=
 
-The [https://github.com/amir73il/unionmount-testsuite/commits/overlayfs-devel unionmount test suite] was originally developed by David Howells to test for union file system correctness.
+The [https://github.com/amir73il/unionmount-testsuite unionmount test suite] was originally developed by David Howells to test for union file system correctness.
 
 The test suite was enhanced to be able to setup overlayfs over xfs+reflink and instrumented with more overlayfs validation tests.
 
