@@ -82,7 +82,7 @@ TEST open-plain.py:10: Open O_RDONLY
 ...
 </pre>
 
-'''NOTE''' that the --verify option automatically enables the "index" and "xino" features on kernels where they are supported. Therefore, constant inode number verification will fail on kernels < v4.13 with --samefs setup and on kernels < v4.16 without --samefs setup. Constant inode number verification will also fail with --squashfs setup, because a squashfs does not have a UUID, overlayfs cannot store reliable ''origin'' file handle references to lower inode in upper inode.
+'''NOTE''' that the --verify option automatically enables the "index" and "xino" features on kernels where they are supported. Constant inode number verification will fail on kernels < v4.12 with --samefs setup and on kernels < v4.16 without --samefs setup. Constant inode number verification will also fail with --squashfs setup, because a squashfs does not have a UUID, overlayfs cannot store reliable ''origin'' file handle references to lower inode in upper inode.
 
 ===Run overlayfs tests with multiple lower layers===
 To execute a specific test (e.g. mkdir) with a up to 10 middle layers, 2 of which are on a unique filesystem, run:
@@ -107,7 +107,7 @@ mount -t overlay overlay /mnt -orw,lowerdir=/upper/2/u:/upper/1/u:/upper/0/u:/lo
 
 The feature of rotating upper layers was added to test the "redirect_dir" feature, which supports directory redirects on upper as well as middle layers.
 
-'''NOTE''' that the test ''run --ov=10 --samefs --verify rename-mass-5'' will fail on kernels < v4.13, because when hard links are broken on copy up, their inode number changes.
+'''NOTE''' that the test ''run --ov=10 --samefs --verify rename-mass-5'' will fail on kernels < v4.13, because when hard links from middle layer are broken on copy up, their inode number changes.
 
 ==Advanced overlayfs testing==
 Overlayfs performs better in a setup where all layers are the same fs and that fs supports the clone_file_range() operation. In that case, files will be cloned up instead of copied up. clone_file_range() is a metadata operation that is much faster than copy data for large files.
