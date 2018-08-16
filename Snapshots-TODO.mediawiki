@@ -1,7 +1,7 @@
 == Bugs ==
 * <strike>[https://github.com/amir73il/overlayfs/issues/1 Directory rename across multiple snapshots]</strike>
 * [https://github.com/amir73il/overlayfs/issues/3 CoW files that are open during snapshot take]
-* Check if file was CoW ''after'' read/get operation to validate the result
+* Check if file was CoW '''after''' read/get operation to validate the result
 
 == Features ==
 * <strike>Script for simple overlayfs snapshot management (mount, create, delete)</strike>
