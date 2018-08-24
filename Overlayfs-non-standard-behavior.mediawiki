@@ -25,5 +25,5 @@ If a file with multiple hard links is copied up, then this will "break" the link
 == ro/rw fd data inconsistency ==
 The copy_up operation essentially creates a new, identical file and moves it over to the old name.
 Any files that were open for read before the copy up will continue to access the old data.
-* A fix is available on Miklos' [http://git.kernel.org/cgit/linux/kernel/git/mszeredi/vfs.git/log/?h=overlay-ro-rw-fix overlay-ro-rw-fix branch]
+* A fix is available on Miklos' [http://git.kernel.org/cgit/linux/kernel/git/mszeredi/vfs.git/log/?h=overlayfs-rorw overlayfs-rorw branch]
 * An xfstest [https://github.com/amir73il/xfstests/blob/overlayfs-devel/tests/overlay/016 overlay/016] was added to track this issue
