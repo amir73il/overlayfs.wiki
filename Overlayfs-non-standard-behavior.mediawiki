@@ -12,8 +12,8 @@ rename(2) on a lower or merged directory will fail with EXDEV.
 The copy up file may be on a different filesystem, so both st_dev and st_ino of the file may change.
 This unexpected behavior breaks a few user program, such as yum and tar.
 * The origin file handle feature fixes this issue
-* A fix for the setup of all layers on the same filesystem was merged in kernel v4.12
-* A fix for the setup of not all layers on the same filesystem was merged in kernel v4.15-rc1
+* Fixes for the setup of all layers on the same filesystem were merged in kernels v4.12 and 4.14
+* Fixes for the setup of not all layers on the same filesystem were merged in kernels v4.15 and v4.17
 * A test option --verify was [https://github.com/amir73il/overlayfs/wiki/Overlayfs-testing#run-overlayfs-tests added to unionmount-testsuite] to verify constant inode numbers across copy up 
 * The xfstests [https://github.com/amir73il/xfstests/blob/overlayfs-devel/tests/overlay/017 overlay/017] and [https://github.com/amir73il/xfstests/blob/overlayfs-devel/tests/overlay/043 overlay/043] were added to track this issue for same and non-same filesystem setup
 
