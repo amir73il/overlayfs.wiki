@@ -87,15 +87,12 @@ mount -t overlay overlay /snapshot -olowerdir=/lower,upperdir=/upper/4,workdir=/
 mount -t overlay overlay /backup/snapshot/ -oro,lowerdir=/backup/base:/upper/0:/upper/1:/upper/2:/upper/3:/snapshot
 </pre>
 
-'''NOTE''' that if you try to execute all the tests with multiple snapshots (i.e. run --sn=10), the test will run until it hits the known issue of [https://github.com/amir73il/overlayfs/issues/1 directory rename and multiple snapshots].
 
 ==Advanced overlayfs snapshots testing==
-===Download and build xfsprogs with XFS reflink support===
-Clone the latest xfsprogs sources from [git://git.kernel.org/pub/scm/fs/xfs/xfsprogs-dev.git kernel.org].
-
-Build and install the latest xfsprogs with XFS reflink support.
 
 ===Setup overlayfs snapshot mount over XFS with reflink support ===
+
+Make sure you have a recent version of xfsprogs with XFS reflink support.
 
 Following example creates a test volume named 'lower_layer' formatted with XFS with reflink support:
 <pre>
