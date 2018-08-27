@@ -120,7 +120,7 @@ Clone the latest xfsprogs sources from [git://git.kernel.org/pub/scm/fs/xfs/xfsp
 Build and install the latest xfsprogs with XFS reflink support.
 
 ===Setup overlayfs mount over XFS with reflink support ===
-xfs reflink is still an experimental feature, so make sure you use latest upstream kernel or latest v4.9.y stable kernel.
+xfs reflink was an experimental feature until kernel v4.16, so make sure you use a recent upstream kernel or latest v4.9.y stable kernel.
 
 Following example creates a test volume named 'lower_layer' formatted with XFS with reflink support:
 <pre>
