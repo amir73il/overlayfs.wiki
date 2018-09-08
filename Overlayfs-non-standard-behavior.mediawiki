@@ -15,16 +15,16 @@ This unexpected behavior breaks a few user program, such as yum and tar.
 * Fixes for the setup of all layers on the same filesystem were merged in kernels v4.12 and 4.14
 * Fixes for the setup of not all layers on the same filesystem were merged in kernels v4.15 and v4.17
 * A test option --verify was [https://github.com/amir73il/overlayfs/wiki/Overlayfs-testing#run-overlayfs-tests added to unionmount-testsuite] to verify constant inode numbers across copy up 
-* The xfstests [https://github.com/amir73il/xfstests/blob/overlayfs-devel/tests/overlay/017 overlay/017] and [https://github.com/amir73il/xfstests/blob/overlayfs-devel/tests/overlay/043 overlay/043] were added to track this issue for same and non-same filesystem setup
+* The xfstests [https://github.com/amir73il/xfstests/blob/overlayfs-devel/tests/overlay/017 overlay/017] and [https://github.com/amir73il/xfstests/blob/overlayfs-devel/tests/overlay/043 overlay/043] were added to cover this issue for same and non-same filesystem setup
 
 == Broken hardlink ==
 If a file with multiple hard links is copied up, then this will "break" the link.  Changes will not be propagated to other names referring to the same inode.
 * The index feature that fixes this issue was merged in kernel v4.13
-* The xfstests [https://github.com/amir73il/xfstests/blob/overlayfs-devel/tests/overlay/018 overlay/018] and [https://github.com/amir73il/xfstests/blob/overlayfs-devel/tests/overlay/044 overlay/044] were added to track this issue for same and non-same filesystem setup
+* The xfstests [https://github.com/amir73il/xfstests/blob/overlayfs-devel/tests/overlay/018 overlay/018] and [https://github.com/amir73il/xfstests/blob/overlayfs-devel/tests/overlay/044 overlay/044] were added to cover this issue for same and non-same filesystem setup
 
 == ro/rw fd data inconsistency ==
 The copy_up operation essentially creates a new, identical file and moves it over to the old name.
 Any files that were open for read before the copy up will continue to access the old data.
 * A fix for the case of read(2) was merged in kernel v4.19-rc1
 * Data accessed via a MAP_SHARED|PROT_READ mapped file may still access the old data
-* An xfstests [https://github.com/amir73il/xfstests/blob/overlayfs-devel/tests/overlay/016 overlay/016] and [https://github.com/amir73il/xfstests/blob/overlayfs-devel/tests/overlay/061 overlay/061] were added to track both issue
+* The xfstests [https://github.com/amir73il/xfstests/blob/overlayfs-devel/tests/overlay/016 overlay/016] and [https://github.com/amir73il/xfstests/blob/overlayfs-devel/tests/overlay/061 overlay/061] were added to cover both flavors the issue
