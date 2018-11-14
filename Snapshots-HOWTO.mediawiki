@@ -78,7 +78,7 @@ In both cases the result is a snapshot mount at path $MNT/@/_
 
 <pre>
 # mount |grep snapshot
-snapshot@ on /mnt/xfs/tests/@/_ type snapshot (rw,relatime,upperdir=/mnt/xfs/tests,nosnapshot,redirect_dir=off)
+/mnt/xfs/tests on /mnt/xfs/tests/@/_ type snapshot (rw,noatime,nosnapshot)
 </pre>
 
 At this point, the snapshot mount has no snapshots and all operations on snapshot mount pass through to the underlying fs.
@@ -95,9 +95,9 @@ snapshot /mnt/xfs/tests@Monday was created
 .
 
 # mount |grep snapshot
-snapshot@ on /mnt/xfs/tests/@/_ type snapshot (rw,relatime,upperdir=/mnt/xfs/tests,snapshot=@/Monday/_,redirect_dir=off)
-snapshot@Monday on /mnt/xfs/tests/@/Monday/_ type overlay (ro,relatime,lowerdir=/mnt/xfs/tests,upperdir=@/Monday/u,workdir=@/Monday/w)
-snapshot@Sunday on /mnt/xfs/tests/@/Sunday/_ type overlay (ro,relatime,lowerdir=@/Sunday/u:@/Monday/_,redirect_dir=on)
+/mnt/xfs/tests on /mnt/xfs/tests/@/_ type snapshot (rw,noatime,snapshot=@/Monday/_)
+/mnt/xfs/tests@Monday on /mnt/xfs/tests/@/Monday/_ type overlay (ro,noatime,lowerdir=/mnt/xfs/tests,upperdir=@/Monday/u,workdir=@/Monday/w,redirect_dir=origin,index=on,nfs_export=on)
+/mnt/xfs/tests@Sunday on /mnt/xfs/tests/@/Sunday/_ type overlay (ro,noatime,lowerdir=@/Sunday/u:@/Monday/_,redirect_dir=origin,index=on,nfs_export=nested)
 </pre>
 
 In the example above, the snapshot mount with read-write access is mounted at $MNT/@/_.
@@ -151,9 +151,9 @@ The same can be achieved with the native mount/umount commands. The mount helper
 # mount |grep snapshot
 # mount -t snapshot snapshot $MNT
 # mount |grep snapshot
-snapshot@Monday on /mnt/xfs/tests/@/Monday/_ type overlay (ro,relatime,lowerdir=/mnt/xfs/tests,upperdir=@/Monday/u,workdir=@/Monday/w)
-snapshot@Sunday on /mnt/xfs/tests/@/Sunday/_ type overlay (ro,relatime,lowerdir=@/Sunday/u:@/Monday/_,redirect_dir=on)
-snapshot@ on /mnt/xfs/tests/@/_ type snapshot (rw,relatime,upperdir=/mnt/xfs/tests,snapshot=@/Monday/_,redirect_dir=off)
+/mnt/xfs/tests@Monday on /mnt/xfs/tests/@/Monday/_ type overlay (ro,noatime,lowerdir=/mnt/xfs/tests,upperdir=@/Monday/u,workdir=@/Monday/w,redirect_dir=origin,index=on,nfs_export=on)
+/mnt/xfs/tests@Sunday on /mnt/xfs/tests/@/Sunday/_ type overlay (ro,noatime,lowerdir=@/Sunday/u:@/Monday/_,redirect_dir=origin,index=on,nfs_export=nested)
+/mnt/xfs/tests on /mnt/xfs/tests/@/_ type snapshot (rw,noatime,snapshot=@/Monday/_)
 </pre>
 
 ==Deleting snapshots==
