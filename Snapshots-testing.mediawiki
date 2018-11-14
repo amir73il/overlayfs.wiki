@@ -25,19 +25,18 @@ lower_layer on /base type tmpfs (rw,relatime)
 lower_layer on /lower type tmpfs (rw,relatime)
 lower_layer on /upper type tmpfs (rw,relatime)
 backup on /backup type tmpfs (rw,relatime)
-overlay on /backup/snapshot/0 type overlay (ro,relatime,lowerdir=/lower,upperdir=/upper/0,workdir=/upper/work)
-snapshot on /mnt type snapshot (rw,relatime,upperdir=/lower,snapshot=/backup/snapshot/0,redirect_dir=on)
+overlay on /backup/snapshot/0 type overlay (ro,relatime,lowerdir=/lower,upperdir=/upper/0/u,workdir=/upper/0/w,redirect_dir=origin,index=on,nfs_export=on)
+/lower on /mnt type snapshot (rw,noatime,snapshot=/backup/snapshot/0)
 </pre>
 
 * /base is the common file system for /lower and /upper
 * /lower and /upper are bind mounts into /base
 * /lower contains an initial setup of files and dirs for the different tests
-* /upper contains empty upper layer 0 and works dir
+* /upper contains empty upper layer 0/u and works dir 0/w
 * /backup is another tmpfs. /backup/base is empty.
-* /backup/full contains a full copy of the setup in lower before the tests begin
+* /backup/full/0 contains a full copy of the setup in lower before the tests begin
 * /backup/snapshot/0 is the "current" snapshot (/lower + /upper)
-* /backup/snapshot/incremenal is the "first" snapshot ("current" /snapshot + all previous upper layers)
-* /mnt is the snapshot mount where every change in /lower triggers COW to /upper/0
+* /mnt is the snapshot mount where every change in /lower triggers COW to /upper/0/u
 
 ===Run overlayfs single snapshot tests===
 To execute all unionmount tests with a single overlayfs snapshot, run:
@@ -78,13 +77,14 @@ TEST mkdir.py:10: Create directory
 
 ''dmesg'' output will give you a sense of what was going on while the test was running.
 Every time that a new directory is created the testsuite takes a new snapshot and 
-mounts the "current" (/snapshot) and "first" (/backup/snapshot) overlay mounts with an extra
+mounts the "current" snapshot (/backup/snapshot/N) and "first" (/backup/snapshot/0) overlay mounts with an extra
 /upper layer. For example:
 
 <pre>
 TEST mkdir.py:114: Create directory over dangling sym
-mount -t overlay overlay /snapshot -olowerdir=/lower,upperdir=/upper/4,workdir=/upper/work
-mount -t overlay overlay /backup/snapshot/ -oro,lowerdir=/backup/base:/upper/0:/upper/1:/upper/2:/upper/3:/snapshot
+mount -t overlay overlay /backup/snapshot/4 -olowerdir=/lower,upperdir=/upper/4/u,workdir=/upper/4/w
+...
+mount -t overlay overlay /backup/snapshot/0 -oro,lowerdir=/upper/u/0:/upper/u/1:/upper/u/2:/upper/u/3:/backup/snapshot/4
 </pre>
 
 
@@ -116,8 +116,8 @@ To cleanup old tmpfs mounts and setup overlayfs snapshots over the newly created
 /dev/mapper/ssd-lower_layer on /lower type xfs (rw,relatime,attr2,inode64,noquota)
 /dev/mapper/ssd-lower_layer on /upper type xfs (rw,relatime,attr2,inode64,noquota)
 backup on /backup type tmpfs (rw,relatime)
-overlay on /backup/snapshot/0 type overlay (rw,relatime,lowerdir=/lower,upperdir=/upper/0,workdir=/upper/work)
-snapshot on /mnt type snapshot (rw,relatime,upperdir=/lower,snapshot=/backup/snapshot/0,redirect_dir=on)
+overlay on /backup/snapshot/0 type overlay (rw,relatime,lowerdir=/lower,upperdir=/upper/0/u,workdir=/upper/0/w,redirect_dir=origin,index=on,nfs_export=on)
+/lower on /mnt type snapshot (rw,noatime,snapshot=/backup/snapshot/0)
 </pre>
 
 The testsuite setup recognizes the fstab entry for /base and mounts it as the common file system for /upper and /lower instead of mounting a tmpfs.
