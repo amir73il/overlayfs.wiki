@@ -1,7 +1,7 @@
 === What is the development status of overlayfs snapshots? ===
 * Overlayfs snapshots feature is a POC
 * There is a testsuite that verifies snapshots consistency (see [[Snapshots testing]]).
-* There is one known issue regarding [https://github.com/amir73il/overlayfs/issues/3 files that are open for write during snapshot take].
+* There is an known issue regarding [https://github.com/amir73il/overlayfs/issues/5 files that are memory mapped during snapshot take].
 
 === Which local file systems can be used with overlayfs snapshots? ===
 * Any local file system that can be used as overlayfs upper layer:
