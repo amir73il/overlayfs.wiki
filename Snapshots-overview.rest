@@ -16,8 +16,8 @@ A "snapshot overlay" may be thought of as a reverse overlay.
 It looks exactly like a regular overlay mount with one lower layer
 and one upper layer, combined into a unified view, e.g.:
 
-  mount -t overlay snap0 -olowerdir=/lower,upperdir=/upper/0,\
-  workdir=/work /snap/0
+  mount -t overlay snap /snap -o lowerdir=/lower,\
+                                 upperdir=/upper/,workdir=/work
 
 Although the mount looks the same and has similar characteristics to
 a regular overlay mount, it is used in a non conventional way for a
@@ -53,16 +53,17 @@ The snapshot mount acts as a shim over the lower layer to intercept
 filesystem operations before modifying the lower layer objects and precede
 those operations with "copy up" to upper layer.
 
-A snapshot mount takes 2 mount options: 'snapshot=' and 'upperdir='.
-The 'snapshot=' mount option points to a snapshot overlay mount point.
-The 'upperdir=' mount option points to the "lowerdir" of the snapshot overlay.
-For example:
+A snapshot mount takes the mount option "snapshot=", with a path value that
+should point to a snapshot overlay mount point.  The device mount argument
+should point to the "lowerdir" of the snapshot overlay, e.g.:
 
-  mount -t snapshot current -oupperdir=/lower,snapshot=/snap/0 /lower
+  mount -t overlay snap /snap -o lowerdir=/lower,\
+                                 upperdir=/upper/,workdir=/work
+  mount -t snapshot -o snapshot=/snap /lower /lower
 
 In this example, the snapshot mount is mounted at /lower, on top of the
-underlying filesystem, so any future access to /lower directory will not go
-unnoticed.
+underlying filesystem, so any future access to files under the /lower
+directory will not go unnoticed.
 
 Notice that the file system type used for the snapshot mount is "snapshot"
 and not "overlay". This distinction is merely a way to identify the role
@@ -70,24 +71,16 @@ of the mount. Under the hood, the snapshot mount filesystem operations
 are somewhat different then the standard overlay filesystem operations,
 because they serve a different purpose.
 
-The most notably different operation is open().  Like the standard
-overlayfs open(), it will trigger copy up, before any change to an object.
-Unlike standard overlayfs open(), it always returns the same dentry
-is was given as input. So when an application opens a file in /lower it
-will really always get a direct handle to the file is lower.
-
 
 Underlying filesystem
 ---------------------
 
-The upper and lower directories of a snapshot overlay must be on the
-same underlying filesystem.  The underlying filesystem must be supported
-for an overlay upper layer, so it must be writable and must be a local
-filesystem with extended attributes support.
+The snapshot underlying filesystem must be supported as an overlay upper
+layer, so it must be writable and must be a local filesystem.
 
 On top of these standard overlayfs requirements, the underlying filesystem
-must also support NFS export operations, so it could use the "redirect_dir
-=origin" feature (see "Renaming directories" section).
+must also support NFS export operations, so that the snapshot overlay could
+use the "redirect_dir=origin" feature (see "Renaming directories" section).
 
 
 Unlink and rmdir
