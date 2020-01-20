@@ -47,12 +47,12 @@ usage: ovlsnapshot version
 overlay snapshot commands:
 usage: ovlsnapshot {status|list}  [<path>|-a]
 usage: ovlsnapshot {umount|mount} [<path>|-a]
-usage: ovlsnapshot {create|take}  <path>[[/]@[/]<snapshot-name>] (default-name=<date.time>)
-usage: ovlsnapshot {delete|remove} <path>[/]@[/]<snapshot-name>
+usage: ovlsnapshot {create|take}  <path>[@[/]<snapshot-name>] (default-name=<date.time>)
+usage: ovlsnapshot {delete|remove} <path>@[/]<snapshot-name>
 usage: ovlsnapshot {clean}         <path>
 
 snapshot command parameter may be given in ZFS style <path>@<snapshot-name>
-and it may be given as the snapshot directory path <path>/@/<snapshot-name>.
+and it may be given as the snapshot directory path <path>@/<snapshot-name>.
 If <snapshot-name> part is omitted, command may apply to all snapshots (e.g. umount).
 
 overlay snapshot test commands:
@@ -74,11 +74,11 @@ The same can be achieved with the native mount command, which invokes the mount 
 # mount -t snapshot snapshot $MNT
 </pre>
 
-In both cases the result is a snapshot mount at path $MNT/@/_
+In both cases the result is a snapshot mount at path $MNT@/_
 
 <pre>
 # mount |grep snapshot
-/mnt/xfs/tests on /mnt/xfs/tests/@/_ type snapshot (rw,noatime,nosnapshot)
+/mnt/xfs/tests on /mnt/xfs/tests@/_ type snapshot (rw,noatime,nosnapshot)
 </pre>
 
 At this point, the snapshot mount has no snapshots and all operations on snapshot mount pass through to the underlying fs.
@@ -95,13 +95,13 @@ snapshot /mnt/xfs/tests@Monday was created
 .
 
 # mount |grep snapshot
-/mnt/xfs/tests on /mnt/xfs/tests/@/_ type snapshot (rw,noatime,snapshot=@/Monday/_)
-/mnt/xfs/tests@Monday on /mnt/xfs/tests/@/Monday/_ type overlay (ro,noatime,lowerdir=/mnt/xfs/tests,upperdir=@/Monday/u,workdir=@/Monday/w,redirect_dir=origin,index=on,nfs_export=on)
-/mnt/xfs/tests@Sunday on /mnt/xfs/tests/@/Sunday/_ type overlay (ro,noatime,lowerdir=@/Sunday/u:@/Monday/_,redirect_dir=origin,index=on,nfs_export=nested)
+/mnt/xfs/tests on /mnt/xfs/tests@/_ type snapshot (rw,noatime,snapshot=Monday/_)
+/mnt/xfs/tests@Monday on /mnt/xfs/tests@/Monday/_ type overlay (ro,noatime,lowerdir=/mnt/xfs/tests,upperdir=Monday/u,workdir=Monday/w,redirect_dir=origin,index=on,nfs_export=on)
+/mnt/xfs/tests@Sunday on /mnt/xfs/tests@/Sunday/_ type overlay (ro,noatime,lowerdir=Sunday/u:Monday/_,redirect_dir=origin,index=on,nfs_export=nested)
 </pre>
 
-In the example above, the snapshot mount with read-write access is mounted at $MNT/@/_.
-The read-only snapshot overlays of Sunday and Monday are mounted at $MNT/@/Sunday/_ and $MNT/@/Monday/_.
+In the example above, the snapshot mount with read-write access is mounted at $MNT@/_.
+The read-only snapshot overlays of Sunday and Monday are mounted at $MNT@/Sunday/_ and $MNT@/Monday/_.
 
 Changes made in the snapshot mount will not appear in the snapshot overlays.
 Changes made directly in $MNT directory may appear in the snapshot overlays.
@@ -147,13 +147,13 @@ snapshot /mnt/xfs/tests@Monday was mounted
 The same can be achieved with the native mount/umount commands. The mount helpers mount.snapshot and umount.snapshot take care of mounting and unmounting the snapshot mount and all of the snapshot overlays.
 
 <pre>
-# umount $MNT/@/_
+# umount $MNT@/_
 # mount |grep snapshot
 # mount -t snapshot snapshot $MNT
 # mount |grep snapshot
-/mnt/xfs/tests@Monday on /mnt/xfs/tests/@/Monday/_ type overlay (ro,noatime,lowerdir=/mnt/xfs/tests,upperdir=@/Monday/u,workdir=@/Monday/w,redirect_dir=origin,index=on,nfs_export=on)
-/mnt/xfs/tests@Sunday on /mnt/xfs/tests/@/Sunday/_ type overlay (ro,noatime,lowerdir=@/Sunday/u:@/Monday/_,redirect_dir=origin,index=on,nfs_export=nested)
-/mnt/xfs/tests on /mnt/xfs/tests/@/_ type snapshot (rw,noatime,snapshot=@/Monday/_)
+/mnt/xfs/tests@Monday on /mnt/xfs/tests@/Monday/_ type overlay (ro,noatime,lowerdir=/mnt/xfs/tests,upperdir=Monday/u,workdir=Monday/w,redirect_dir=origin,index=on,nfs_export=on)
+/mnt/xfs/tests@Sunday on /mnt/xfs/tests@/Sunday/_ type overlay (ro,noatime,lowerdir=Sunday/u:Monday/_,redirect_dir=origin,index=on,nfs_export=nested)
+/mnt/xfs/tests on /mnt/xfs/tests@/_ type snapshot (rw,noatime,snapshot=Monday/_)
 </pre>
 
 ==Deleting snapshots==
