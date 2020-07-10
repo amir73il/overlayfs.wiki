@@ -1,6 +1,6 @@
 Overlayfs exhibits some known issues of non-standard file system behavior.
 The following issues are taken from the Overlayfs overview
-[https://github.com/amir73il/overlayfs/wiki/Overlayfs-overview#non-standard-behavior Non standard behavior] section.
+[https://github.com/torvalds/linux/blob/master/Documentation/filesystems/overlayfs.rst#non-standard-behavior Non standard behavior] section.
 Solutions to some of these issues are in different stages of development.
 
 == Directory rename ==
