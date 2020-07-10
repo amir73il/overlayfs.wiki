@@ -1,4 +1,4 @@
-This page is imported as is from the kernel documentation (https://github.com/torvalds/linux/blob/master/Documentation/filesystems/overlayfs.txt)
+This page is imported as is from the kernel documentation (https://github.com/torvalds/linux/blob/master/Documentation/filesystems/overlayfs.rst)
 
 Written by: Neil Brown
 Please see MAINTAINERS file for where to send questions.
