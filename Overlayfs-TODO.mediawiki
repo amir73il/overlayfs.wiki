@@ -6,7 +6,7 @@
 * <strike>Redirect dir</strike> (v4.10)
 * <strike>Unbreaking hardlinks</strike> (v4.13)
 * <strike>NFS export</strike> (v4.16)
-* Consistent rd/wr file descriptor (v4.19?)
+* <strike>Consistent rd/wr file descriptor</strike> (v4.19)
 * For all layers on same fs:
 ** <strike>Constant stat(2) st_ino/st_dev</strike> (v4.12)
 ** <strike>Consistent getdents(2) d_ino</strike> (v4.14)
@@ -34,8 +34,7 @@
 * Crash persistence tests 
 
 == Features ==
-* [https://github.com/amir73il/linux/commits/ovl-redirect-origin Follow lower dir by file handle] (RFC)
-* [https://github.com/amir73il/linux/commits/ovl-freeze Freeze support] (POC)
+* [https://github.com/amir73il/linux/commits/ovl-follow-origin Follow lower dir by file handle] (RFC)
 * [https://github.com/hisilicon/overlayfs-progs Offline layers check tool] (RFC)
 * [https://github.com/kmxz/overlayfs-tools Offline/online layers merge tool] (POC)
 * [[Overlayfs snapshots]] (POC)
