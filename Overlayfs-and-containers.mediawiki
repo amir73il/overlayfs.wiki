@@ -5,7 +5,8 @@
 
 == Persistent instance ==
 * Upper fs requirements: trusted xattr, RENAME_WHITEOUT (not enforced!)
-* 
+* [https://github.com/torvalds/linux/blob/master/Documentation/filesystems/overlayfs.rst#non-standard-behavior POSIX compatibility]: concurrent i/o, unique object identifier, rename directory (disabled by default!)
+* Userspace mitigations: [https://reposcope.com/package/yum-plugin-ovl yum-plugin-ovl], [https://bugs.launchpad.net/ubuntu/+source/linux/+bug/1728489 tar extract error], recursive mv
 
 == Migratable instance ==
 
