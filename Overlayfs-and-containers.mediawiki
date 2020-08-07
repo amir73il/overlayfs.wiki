@@ -2,6 +2,8 @@
 == Disposable instance ==
 * tmpfs as upperdir
 * "volatile" overlay (RFC)
+* Fast startup time
+* Low page cache usage (compared to btrfs/lvm)
 
 == Persistent instance ==
 * Upper fs requirements: trusted xattr, RENAME_WHITEOUT (not enforced!)
