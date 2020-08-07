@@ -14,7 +14,7 @@
 == Portable image ==
 ...
 
-= New features since v4.9 =
+= New features (v4.9..v4.19) =
 * Rename directory (redirect_dir=on) (v4.10)
 * Unique object identifier (index=on) (v4.12..v4.15)
 * NFS export (nfs_export=on) (v4.16)
