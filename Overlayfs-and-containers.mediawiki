@@ -1,7 +1,7 @@
 = Container use cases =
 == Disposable instance ==
-* tmpfs as upperdir (not persistent)
-* "volatile" overlay (not durable)
+* tmpfs as upperdir
+* "volatile" overlay (RFC)
 
 == Persistent instance ==
 * Upper fs requirements: trusted xattr, RENAME_WHITEOUT (not enforced!)
