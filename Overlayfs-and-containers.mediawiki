@@ -9,5 +9,9 @@
 * Userspace mitigations: [https://reposcope.com/package/yum-plugin-ovl yum-plugin-ovl], [https://bugs.launchpad.net/ubuntu/+source/linux/+bug/1728489 tar extract error], recursive mv
 
 == Migratable instance ==
+...
 
 == Portable image ==
+...
+
+= New features =
