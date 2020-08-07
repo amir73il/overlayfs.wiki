@@ -8,17 +8,19 @@
 * [https://github.com/torvalds/linux/blob/master/Documentation/filesystems/overlayfs.rst#non-standard-behavior POSIX compatibility]: concurrent i/o, unique object identifier, rename directory (disabled by default!)
 * Userspace mitigations: [https://reposcope.com/package/yum-plugin-ovl yum-plugin-ovl], [https://bugs.launchpad.net/ubuntu/+source/linux/+bug/1728489 tar extract error], recursive mv
 
-== Migratable instance ==
-...
-
-== Portable image ==
-...
-
-= New features (v4.9..v4.19) =
+=== New features (v4.9..v4.19) ===
 * Rename directory (redirect_dir=on) (v4.10)
 * Unique object identifier (index=on) (v4.12..v4.15)
 * NFS export (nfs_export=on) (v4.16)
 * Uniform filesystem identifier (xino=on) (v4.17)
 * Consistent rd/wr file descriptor (v4.19)
 * Metadata only copy up (metacopy=on) (v4.19)
+
+== Migratable instance ==
+...
+
+== Portable image ==
+...
+
+
 
