@@ -1,21 +1,21 @@
 = Container use cases =
 == Disposable instance ==
 * tmpfs as upperdir
-* "volatile" overlay (RFC)
 * Fast startup time
 * Low page cache usage (compared to btrfs/lvm)
+* "volatile" overlay (coming up...)
 
 == Persistent instance ==
 * Upper fs requirements: trusted xattr, RENAME_WHITEOUT (not enforced!)
-* [https://github.com/torvalds/linux/blob/master/Documentation/filesystems/overlayfs.rst#non-standard-behavior POSIX compatibility]: concurrent i/o, unique object identifier, rename directory (disabled by default!)
+* [https://github.com/torvalds/linux/blob/master/Documentation/filesystems/overlayfs.rst#non-standard-behavior POSIX compatibility]: consistent file data, unique object identifier, rename directory (disabled by default!)
 * Userspace mitigations: [https://reposcope.com/package/yum-plugin-ovl yum-plugin-ovl], [https://bugs.launchpad.net/ubuntu/+source/linux/+bug/1728489 tar extract error], recursive mv
 
 === New features (v4.9..v4.19) ===
 * Rename directory (redirect_dir=on) (v4.10)
 * Unique object identifier (index=on) (v4.12..v4.15)
-* NFS export (nfs_export=on) (v4.16)
+* NFS export (index=on,nfs_export=on) (v4.16)
 * Uniform filesystem identifier (xino=on) (v4.17)
-* Consistent rd/wr file descriptor (v4.19)
+* Consistent file data (except mmap) (v4.19)
 * Metadata only copy up (metacopy=on) (v4.19)
 
 == Migratable instance ==
