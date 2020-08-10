@@ -19,7 +19,7 @@
 * Metadata only copy up (metacopy=on) (v4.19)
 
 === Upcoming improvements ===
-* Unprivileged mount
+* Userns root mount (FS_USERNS_MOUNT)
 * Containerized syncfs(2)
 
 == Migratable instance ==
