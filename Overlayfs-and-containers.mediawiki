@@ -7,14 +7,14 @@
 
 == Persistent instance ==
 * Upper fs requirements: trusted xattr, RENAME_WHITEOUT (not enforced!)
-* [https://github.com/torvalds/linux/blob/master/Documentation/filesystems/overlayfs.rst#non-standard-behavior POSIX compatibility]: consistent file data, unique object identifier, rename directory (disabled by default!)
+* [https://github.com/torvalds/linux/blob/master/Documentation/filesystems/overlayfs.rst#non-standard-behavior POSIX compatibility]: inconsistent file data, inconsistent object identifier, broken hardlinks, failure to rename directory (default behavior!)
 * Userspace mitigations: [https://reposcope.com/package/yum-plugin-ovl yum-plugin-ovl], [https://bugs.launchpad.net/ubuntu/+source/linux/+bug/1728489 tar extract error], recursive mv
 
 === New features (v4.9..v4.19) ===
-* Rename directory (redirect_dir=on) (v4.10)
-* [https://github.com/torvalds/linux/blob/master/Documentation/filesystems/overlayfs.rst#inode-properties Unique object identifier] (index=on) (v4.12..v4.15)
-* NFS export (index=on,nfs_export=on) (v4.16)
-* Uniform filesystem identifier (xino=on) (v4.17)
+* Rename directories (redirect_dir=on) (v4.10)
+* Preserve hardlinks (index=on) (v4.13)
+* NFS export (nfs_export=on) (v4.16)
+* [https://github.com/torvalds/linux/blob/master/Documentation/filesystems/overlayfs.rst#inode-properties Unique object identifier] (xino=on) (v4.12..v4.17)
 * Consistent file data (excluding mmap) (v4.19)
 * Metadata only copy up (metacopy=on) (v4.19)
 
