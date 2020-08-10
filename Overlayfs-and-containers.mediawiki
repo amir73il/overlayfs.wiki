@@ -18,6 +18,10 @@
 * Consistent file data (excluding mmap) (v4.19)
 * Metadata only copy up (metacopy=on) (v4.19)
 
+=== Upcoming improvements ===
+* Unprivileged mount
+* Containerized syncfs(2)
+
 == Migratable instance ==
 ...
 
