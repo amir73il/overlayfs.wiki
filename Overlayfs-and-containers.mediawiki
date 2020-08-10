@@ -23,7 +23,11 @@
 * Containerized syncfs(2)
 
 == Migratable instance ==
-...
+* Migrate instance between container hosts with same native storage driver (overlay2)
+* Include trusted.overlay xattrs in image layers
+* No need to convert OPAQUE xattr and WHITEOUT to portable .wh. files
+* Can enable redirect_dir and metacopy feature
+* The index and nfs_export features are NOT "natively migratable"
 
 == Portable image ==
 ...
