@@ -35,11 +35,11 @@
 * Export vnd.oci.image.layer.v1 format with [https://github.com/amir73il/overlayfs-tools overlayfs tools]
 
 === Export script ===
-* cp -a upper.layer image.layer
-* FOR EACH path IN upper.layer:
-** IF is_metacopy_or_redirect(upper.layer/$path):
-*** rm -rf image.layer/$path
-*** cp -a merged/$path image.layer/$path
+* cp -a upperdir imagedir
+* FOR EACH path IN upperdir:
+** IF is_metacopy_or_redirect(upperdir/$path):
+*** rm -rf imagedir/$path
+*** cp -a mountdir/$path imagedir/$path
 
 === Alternatives to metacopy/redirect ===
 * Use shiftfs/fsid mappings instead of chown -R
