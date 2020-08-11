@@ -36,7 +36,7 @@
 
 === Export script ===
 * cp -a upperdir imagedir
-* FOR EACH path IN upperdir:
+* FOREACH path IN upperdir:
 ** IF is_metacopy_or_redirect(upperdir/$path):
 *** rm -rf imagedir/$path
 *** cp -a mountdir/$path imagedir/$path
