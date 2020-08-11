@@ -32,12 +32,12 @@
 == Portable image ==
 * vnd.oci.image.layer.v1 conforms to decade old overlay/aufs whiteouts and opaque directories
 * Is it time for vnd.oci.image.layer.v2 with metacopy/redirect support?
-* Export vnd.oci.image.layer.v1 format with [https://github.com/amir73il/overlayfs-tools overlayfs tools]
+* Downgrade to vnd.oci.image.layer.v1 format with [https://github.com/kmxz/overlayfs-tools/pull/11 overlayfs tools]
 
-=== Export script ===
-* cp -a upperdir imagedir
+=== Downgrade script ===
+* Export upperdir to imagedir (optionally with whiteout/opaque conversion)
 * FOREACH path IN upperdir:
-** IF is_metacopy_or_redirect(upperdir/$path):
+** IF is_metacopy_file_or_redirect_dir(upperdir/$path):
 *** rm -rf imagedir/$path
 *** cp -a mountdir/$path imagedir/$path
 
