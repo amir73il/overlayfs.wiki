@@ -3,7 +3,7 @@
 * tmpfs as upperdir
 * Fast startup time
 * Low page cache usage (compared to btrfs/lvm)
-* "volatile" overlay (coming up...)
+* "volatile" overlay ([https://lore.kernel.org/linux-unionfs/20200722175024.GA608248@redhat.com/ coming up])
 
 == Persistent instance ==
 * Upper fs requirements: trusted xattr, RENAME_WHITEOUT (not enforced!)
@@ -18,9 +18,9 @@
 * Consistent file data (excluding mmap) (v4.19)
 * Metadata only copy up (metacopy=on) (v4.19)
 
-=== Upcoming improvements ===
-* Userns root mount (FS_USERNS_MOUNT)
-* Containerized syncfs(2)
+=== Containers wish list ===
+* Userns root mount (FS_USERNS_MOUNT) ([https://lore.kernel.org/linux-unionfs/20191025112917.22518-1-mszeredi@redhat.com/ coming up])
+* Containerized syncfs(2) ([https://lore.kernel.org/linux-unionfs/20200506095307.23742-1-cgxu519@mykernel.net/ RFC])
 
 == Migratable instance ==
 * Migrate instance between container hosts with same native storage driver (overlay2)
@@ -46,7 +46,7 @@
 * Reduce cost of data copy up:
 ** Clone up (v4.10)
 ** Concurrent copy up (v4.11)
-** "volatile" overlay (coming up)
+** "volatile" overlay ([https://lore.kernel.org/linux-unionfs/20200722175024.GA608248@redhat.com/ coming up])
 ** Page cache sharing among cloned files (wish list)
 ** Makes recursive mv a lot cheaper
 
