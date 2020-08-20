@@ -7,8 +7,8 @@
 
 == Persistent instance ==
 * Upper fs requirements: trusted xattr, RENAME_WHITEOUT (not enforced!)
-* [https://github.com/torvalds/linux/blob/master/Documentation/filesystems/overlayfs.rst#non-standard-behavior POSIX compatibility]: inconsistent file data, inconsistent object identifier, broken hardlinks, failure to rename directory (default behavior!)
-* Userspace mitigations: [https://reposcope.com/package/yum-plugin-ovl yum-plugin-ovl], [https://bugs.launchpad.net/ubuntu/+source/linux/+bug/1728489 tar extract error], recursive mv
+* [https://github.com/torvalds/linux/blob/master/Documentation/filesystems/overlayfs.rst#non-standard-behavior POSIX compatibility]: inconsistent file data, [https://bugs.launchpad.net/ubuntu/+source/linux/+bug/1728489 inconsistent object identifier], broken hardlinks, failure to rename directory (default behavior!)
+* Userspace mitigations: [https://reposcope.com/package/yum-plugin-ovl yum-plugin-ovl], recursive mv
 
 === New features (v4.9..v4.19) ===
 * Rename directories (redirect_dir=on) (v4.10)
@@ -20,6 +20,7 @@
 
 === Containers wish list ===
 * Userns root mount (FS_USERNS_MOUNT) ([https://lore.kernel.org/linux-unionfs/20191025112917.22518-1-mszeredi@redhat.com/ coming up])
+* "volatile" overlay ([https://lore.kernel.org/linux-unionfs/20200722175024.GA608248@redhat.com/ coming up])
 * Containerized syncfs(2) ([https://lore.kernel.org/linux-unionfs/20200506095307.23742-1-cgxu519@mykernel.net/ RFC])
 
 == Migratable instance ==
@@ -46,7 +47,6 @@
 * Reduce cost of data copy up:
 ** Clone up (v4.10)
 ** Concurrent copy up (v4.11)
-** "volatile" overlay ([https://lore.kernel.org/linux-unionfs/20200722175024.GA608248@redhat.com/ coming up])
 ** Page cache sharing among cloned files (wish list)
 ** Makes recursive mv a lot cheaper
 
