@@ -26,20 +26,20 @@
 = Container use cases =
 == Local instance ==
 * Stays on one container host and storage driver (overlay2)
-* Can enable: xino, redirect_dir, metacopy, index, nfs_export
-* Enabling index exposes mount leaks
+* Can safely enable: xino, redirect_dir and metacopy
+* Enabling index and nfs_export exposes mount leaks
 * You've got nothing to loose!
 
 == Migratable instance ==
 * Migrate instance between container hosts with same native storage driver (overlay2)
 * Include trusted.overlay xattrs in image layers
 * No need to convert opaque xattr and whiteout chardev to portable .wh. files
-* Can enable: xino, redirect_dir, metacopy
+* Can safely enable: xino, redirect_dir and metacopy
 * The index and nfs_export features are NOT "natively migratable"
 
 == Portable image ==
-* Can enable: xino
-* Enabling redirect_dir, metacopy requires more work
+* Can safely enable: xino
+* Enabling redirect_dir and metacopy requires more work
 * vnd.oci.image.layer.v1 conforms to decade old overlay/aufs whiteouts and opaque directories
 * Is it time for vnd.oci.image.layer.v2 with metacopy/redirect support?
 * Downgrade to vnd.oci.image.layer.v1 format with [https://github.com/kmxz/overlayfs-tools/pull/11 overlayfs tools]
