@@ -28,7 +28,7 @@
 * Stays on one container host and storage driver (overlay2)
 * Can safely enable: xino, redirect_dir and metacopy
 * Enabling index and nfs_export exposes mount leaks
-* You've got nothing to loose!
+* You've got nothing to lose!
 
 == Migratable instance ==
 * Migrate instance between container hosts with same native storage driver (overlay2)
