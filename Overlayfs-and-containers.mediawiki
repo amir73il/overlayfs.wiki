@@ -51,5 +51,11 @@
 *** rm -rf imagedir/$path
 *** cp -a mountdir/$path imagedir/$path
 
+== Recommendations ==
+* Enable redirect_dir,metacopy for new instances
+* Allow user to configure NFS exportable instances (index,nfs_export)
+* Disable index before instance migration
+* Downgrade redirect_dir,metacopy during image creation
+
 
 
