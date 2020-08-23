@@ -12,7 +12,7 @@
 * Native diff - faster image build
 
 == Historical issues ==
-* [https://github.com/torvalds/linux/blob/master/Documentation/filesystems/overlayfs.rst#non-standard-behavior Non-standard behavior]: inconsistent file data, [https://bugs.launchpad.net/ubuntu/+source/linux/+bug/1728489 inconsistent object identifier], broken hardlinks, failure to rename directory (default behavior!)
+* [https://github.com/torvalds/linux/blob/master/Documentation/filesystems/overlayfs.rst#non-standard-behavior Non-standard behavior]: inconsistent file data, [https://bugs.launchpad.net/ubuntu/+source/linux/+bug/1728489 inconsistent object identifier], broken hardlinks, failure to rename directory
 * Userspace mitigations: [https://reposcope.com/package/yum-plugin-ovl yum-plugin-ovl], recursive mv
 
 == Recent progress ==
