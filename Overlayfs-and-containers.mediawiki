@@ -27,7 +27,7 @@
 == Local instance ==
 * Stays on one container host and storage driver (overlay2)
 * Can safely enable: xino, redirect_dir and metacopy
-* Enabling index and nfs_export exposes mount leaks
+* Enabling index and nfs_export exposes mount leak bugs
 * You've got nothing to lose!
 
 == Migratable instance ==
