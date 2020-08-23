@@ -34,7 +34,6 @@
 * Crash persistence tests 
 
 == Features ==
-* [https://github.com/amir73il/linux/commits/ovl-follow-origin Follow lower dir by file handle] (RFC)
-* [https://github.com/hisilicon/overlayfs-progs Offline layers check tool] (RFC)
-* [https://github.com/kmxz/overlayfs-tools Offline/online layers merge tool] (POC)
+* [https://github.com/hisilicon/overlayfs-progs Offline layers check tool]
+* [https://github.com/kmxz/overlayfs-tools Offline/online layers merge tool]
 * [[Overlayfs snapshots]] (POC)
