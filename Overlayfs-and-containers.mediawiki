@@ -1,16 +1,21 @@
-= Container use cases =
-== Disposable instance ==
-* tmpfs as upperdir
-* Fast startup time
-* Low page cache usage (compared to btrfs/lvm)
+= Overlayfs nr. 1 user =
+== Containers wish list ==
+* shiftfs/fsid mapping
+* Userns root mount (FS_USERNS_MOUNT) ([https://lore.kernel.org/linux-unionfs/20191025112917.22518-1-mszeredi@redhat.com/ coming up])
 * "volatile" overlay ([https://lore.kernel.org/linux-unionfs/20200722175024.GA608248@redhat.com/ coming up])
+* Containerized syncfs(2) ([https://lore.kernel.org/linux-unionfs/20200506095307.23742-1-cgxu519@mykernel.net/ RFC])
 
-== Persistent instance ==
-* Upper fs requirements: trusted xattr, RENAME_WHITEOUT (not enforced!)
-* [https://github.com/torvalds/linux/blob/master/Documentation/filesystems/overlayfs.rst#non-standard-behavior POSIX compatibility]: inconsistent file data, [https://bugs.launchpad.net/ubuntu/+source/linux/+bug/1728489 inconsistent object identifier], broken hardlinks, failure to rename directory (default behavior!)
+== Why use overlayfs? ==
+* Because it is the default
+* Share page cache
+* Fast startup time
+* Native diff - faster image build
+
+== Historical issues ==
+* [https://github.com/torvalds/linux/blob/master/Documentation/filesystems/overlayfs.rst#non-standard-behavior Non-standard behavior]: inconsistent file data, [https://bugs.launchpad.net/ubuntu/+source/linux/+bug/1728489 inconsistent object identifier], broken hardlinks, failure to rename directory (default behavior!)
 * Userspace mitigations: [https://reposcope.com/package/yum-plugin-ovl yum-plugin-ovl], recursive mv
 
-=== New features (v4.9..v4.19) ===
+== Recent progress ==
 * Rename directories (redirect_dir=on) (v4.10)
 * Preserve hardlinks (index=on) (v4.13)
 * NFS export (nfs_export=on) (v4.16)
@@ -18,10 +23,12 @@
 * Consistent file data (excluding mmap) (v4.19)
 * Metadata only copy up (metacopy=on) (v4.19)
 
-=== Containers wish list ===
-* Userns root mount (FS_USERNS_MOUNT) ([https://lore.kernel.org/linux-unionfs/20191025112917.22518-1-mszeredi@redhat.com/ coming up])
-* "volatile" overlay ([https://lore.kernel.org/linux-unionfs/20200722175024.GA608248@redhat.com/ coming up])
-* Containerized syncfs(2) ([https://lore.kernel.org/linux-unionfs/20200506095307.23742-1-cgxu519@mykernel.net/ RFC])
+= Container use cases =
+== Local instance ==
+* Stays on one container host and storage driver (overlay2)
+* Can safely enable redirect_dir, index, nfs_export, xino, metacopy features
+* Enabling index exposes mount leaks
+* You've got nothing to loose!
 
 == Migratable instance ==
 * Migrate instance between container hosts with same native storage driver (overlay2)
@@ -34,20 +41,9 @@
 * vnd.oci.image.layer.v1 conforms to decade old overlay/aufs whiteouts and opaque directories
 * Is it time for vnd.oci.image.layer.v2 with metacopy/redirect support?
 * Downgrade to vnd.oci.image.layer.v1 format with [https://github.com/kmxz/overlayfs-tools/pull/11 overlayfs tools]
-
-=== Downgrade script ===
-* Export upperdir to imagedir (optionally with whiteout/opaque conversion)
-* FOREACH path IN upperdir:
 ** IF is_metacopy_file_or_redirect_dir(upperdir/$path):
 *** rm -rf imagedir/$path
 *** cp -a mountdir/$path imagedir/$path
 
-=== Alternatives to metacopy/redirect ===
-* Use shiftfs/fsid mappings instead of chown -R
-* Reduce cost of data copy up:
-** Clone up (v4.10)
-** Concurrent copy up (v4.11)
-** Page cache sharing among cloned files (wish list)
-** Makes recursive mv a lot cheaper
 
 
