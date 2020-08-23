@@ -23,10 +23,15 @@
 * Consistent file data (excluding mmap) (v4.19)
 * Metadata only copy up (metacopy=on) (v4.19)
 
+== Why are the features disabled? ==
+* Backward compatibility with old kernels
+* Enabling xino only impacts 32bit compat st_ino
+* Impact some container use cases
+
 = Container use cases =
 == Local instance ==
 * Stays on one container host and storage driver (overlay2)
-* Can safely enable: xino, redirect_dir and metacopy
+* Can safely enable: redirect_dir and metacopy
 * Enabling index and nfs_export exposes mount leak bugs
 * You've got nothing to lose!
 
@@ -34,11 +39,10 @@
 * Migrate instance between container hosts with same native storage driver (overlay2)
 * Include trusted.overlay xattrs in image layers
 * No need to convert opaque xattr and whiteout chardev to portable .wh. files
-* Can safely enable: xino, redirect_dir and metacopy
+* Can safely enable: redirect_dir and metacopy
 * The index and nfs_export features are NOT "natively migratable"
 
 == Portable image ==
-* Can safely enable: xino
 * Enabling redirect_dir and metacopy requires more work
 * vnd.oci.image.layer.v1 conforms to decade old overlay/aufs whiteouts and opaque directories
 * Is it time for vnd.oci.image.layer.v2 with metacopy/redirect support?
