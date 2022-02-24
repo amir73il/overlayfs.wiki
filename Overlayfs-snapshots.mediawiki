@@ -1,9 +1,9 @@
-Overlayfs snapshots bring file level snapshots capability
+'''Overlayfs snapshots project is discontinued.'''
+
+'''Please visit the project page for the successor [[overlayfs watch]] project.'''
+
+Overlayfs snapshots adds file level snapshots capability
 to any local file system.
-
-Overlayfs snapshots feature is a POC at this stage.
-
-The project goal is to get overlayfs snapshots from POC to production stage and to get the feature upstreamed.
 
 == Requirements ==
 * Incremental read-only snapshots of directory sub-tree
