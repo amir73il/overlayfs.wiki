@@ -1,8 +1,7 @@
 =Unionmount testsuite=
 
-The [https://github.com/amir73il/unionmount-testsuite/commits/ovl_snapshot unionmount test suite] was originally developed by David Howells to test for union file system correctness.
-
-The test suite was enhanced to be able to setup overlayfs over xfs+reflink and instrumented with overlayfs snapshot consistency validation tests.
+The [https://github.com/amir73il/unionmount-testsuite/commits/ovl-snapshot-watch unionmount test suite] is being used to test upstream overlayfs.
+The test suite was previously enhanced to verify the correctness of [[Overlayfs snapshots]] and later adapted to verify the correctness of [[Overlayfs watch]] change tracking snapshots.
 
 Following are instructions how to setup and run the test suite.
 
@@ -12,36 +11,31 @@ Following are instructions how to setup and run the test suite.
 Clone the enhanced unionmount-testsuite sources from [https://github.com/amir73il/unionmount-testsuite.git github]:
 
 <pre>
-# git clone -b ovl_snapshot https://github.com/amir73il/unionmount-testsuite.git
+# git clone -b ovl-snapshot-watch https://github.com/amir73il/unionmount-testsuite.git
 # cd unionmount-testsuite
 </pre>
 
-To setup overlayfs snapshots over tmpfs, run:
+To setup an overlayfs watch over tmpfs, run:
 <pre>
-# mkdir -p /base /lower /upper /backup /mnt
+# mkdir -p /base
 # ./run --sn --set-up
-# mount |tail -6
+# mount |tail -3
 lower_layer on /base type tmpfs (rw,relatime)
-lower_layer on /lower type tmpfs (rw,relatime)
-lower_layer on /upper type tmpfs (rw,relatime)
-backup on /backup type tmpfs (rw,relatime)
-overlay on /backup/snapshot/0 type overlay (ro,relatime,lowerdir=/lower,upperdir=/upper/0/u,workdir=/upper/0/w,redirect_dir=origin,index=on,nfs_export=on)
-/lower on /mnt type snapshot (rw,noatime,snapshot=/backup/snapshot/0)
+overlay on /base/s/0 type overlay (rw,relatime,lowerdir=/base/l,upperdir=/base/0/u,workdir=/base/0/w,index=on,watch=sb)
+lower_layer on /base/m type tmpfs (rw,relatime)
 </pre>
 
-* /base is the common file system for /lower and /upper
-* /lower and /upper are bind mounts into /base
-* /lower contains an initial setup of files and dirs for the different tests
-* /upper contains empty upper layer 0/u and works dir 0/w
-* /backup is another tmpfs. /backup/base is empty.
-* /backup/full/0 contains a full copy of the setup in lower before the tests begin
-* /backup/snapshot/0 is the "current" snapshot (/lower + /upper)
-* /mnt is the snapshot mount where every change in /lower triggers COW to /upper/0/u
+* /base is the local file system
+* /base/l contains an initial setup of files and dirs for the different tests
+* /base/m is a bind mount to /base/l where the tests perform file operations
+* /base/0/w/index is where the changed directories are recorded
+* /base/b/ will contains backups of the setup in /base/l before the tests begin
+* /base/s/0 is the overlayfs watch mount, where changed subtree can be queried
 
-===Run overlayfs single snapshot tests===
-To execute all unionmount tests with a single overlayfs snapshot, run:
+===Run overlayfs single change tracking snapshot tests===
+To execute all unionmount tests with a single overlayfs watch, run:
 <pre>
-# time ./run --sn --verify
+# ./run --sn --verify
 ***
 *** ./run --sn --ts=0 open-plain
 ***
@@ -51,73 +45,72 @@ TEST open-plain.py:10: Open O_RDONLY
 
 ...
 
-TEST impermissible.py:75: Impermissible utimes
- ./run --utimes /mnt/a/rootfile104 -B -E EACCES
- ./run --utimes /mnt/a/rootfile104 -B -E EACCES
- ./run --utimes /mnt/a/rootfile104
- ./run --open-file /mnt/a/rootfile104 -r -R :xxx:yyy:zzz
-2.06user 9.46system 0:35.75elapsed 32%CPU (0avgtext+0avgdata 24520maxresident)k
-0inputs+0outputs (0major+619086minor)pagefaults 0swaps
-# dmesg |tail -n 50
+TEST rename-pop-dir.py:148: Rename dir and rename back
+ ./run --rename /base/m/a/dir111 /base/m/a/no_dir111
+ ./run --mkdir /base/m/a/no_dir111/pop/new 0755
+ ./run --rename /base/m/a/no_dir111 /base/m/a/dir111
+ ./run --open-file /base/m/a/dir111 -r -d
+ ./run --open-file /base/m/a/no_dir111 -r -d -E ENOENT
+ ./run --open-file /base/m/a/dir111/a -r
+ ./run --open-file /base/m/a/dir111/pop/new -r -d
+[ 1109.891407] sh (3152): drop_caches: 3
+(cd /base/l; diff -qr --no-dereference a /base/b/0/a 2>&1 | grep -v Only.in./base/b) >/tmp/diff && grep '^Only in ' /tmp/diff | sed 's/^Only in \(\S*\):.*$/\1/p' >/tmp/only && grep '^Files ' /tmp/diff | sed 's/^Files \(\S*\)\/\S* and.*$/\1/p' >/tmp/differ && cat /tmp/differ /tmp/only | sort -u >/tmp/changed && (cd /base/s/0; du -x a 2>/tmp/duerr) | cut -f2 > /tmp/du && sed "s/^du: cannot access .\(\S*\).: Stale file handle$/\^\1/p" /tmp/duerr >/tmp/stale && grep -v -x -f /tmp/du /tmp/changed | grep -v -f /tmp/stale; test $? -ne 0
 </pre>
 
-''dmesg'' output will give you a sense of what was going on while the test was running.
+''du -x'' on the overlayfs watch mount is used as a method to list the changed parts on the subtree.
+The clumsy shell script ran after each test verifies that all directories that differ between the subtree a and its backup have been recorded in the change tracking snapshot.
 
-===Run overlayfs multiple snapshots tests===
-To execute a specific test (e.g. mkdir) with a up to 10 overlayfs snapshots, run:
+===Run overlayfs multiple change tracking snapshots tests===
+To execute a specific test (e.g. mkdir) with a up to 10 concurrent overlayfs watches, run:
 <pre>
-# ./run --sn=10 --verify mkdir
+# ./run --sn=10 --verify --recycle mkdir
 ***
 *** ./run --sn=10 --ts=0 mkdir
 ***
 TEST mkdir.py:10: Create directory
 ...
-# dmesg |tail -n 50
-</pre>
 
-''dmesg'' output will give you a sense of what was going on while the test was running.
-Every time that a new directory is created the testsuite takes a new snapshot and 
-mounts the "current" snapshot (/backup/snapshot/N) and "first" (/backup/snapshot/0) overlay mounts with an extra
-/upper layer. For example:
-
-<pre>
 TEST mkdir.py:114: Create directory over dangling sym
-mount -t overlay overlay /backup/snapshot/4 -olowerdir=/lower,upperdir=/upper/4/u,workdir=/upper/4/w
-...
-mount -t overlay overlay /backup/snapshot/0 -oro,lowerdir=/upper/u/0:/upper/u/1:/upper/u/2:/upper/u/3:/backup/snapshot/4
+ ./run --mkdir /base/m/a/pointless110 0755 -E EEXIST
+ ./run --mkdir /base/m/a/pointless110 0755 -E EEXIST
+[ 1945.418978] sh (3818): drop_caches: 3
+(cd /base/l; diff -qr --no-dereference a /base/b/0/a 2>&1 | grep -v Only.in./base/b) >/tmp/diff && grep '^Only in ' /tmp/diff | sed 's/^Only in \(\S*\):.*$/\1/p' >/tmp/only && grep '^Files ' /tmp/diff | sed 's/^Files \(\S*\)\/\S* and.*$/\1/p' >/tmp/differ && cat /tmp/differ /tmp/only | sort -u >/tmp/changed && (cd /base/s/0; du -x a 2>/tmp/duerr) | cut -f2 > /tmp/du && sed "s/^du: cannot access .\(\S*\).: Stale file handle$/\^\1/p" /tmp/duerr >/tmp/stale && grep -v -x -f /tmp/du /tmp/changed | grep -v -f /tmp/stale; test $? -ne 0
+(cd /base/l; diff -qr --no-dereference a /base/b/1/a 2>&1 | grep -v Only.in./base/b) >/tmp/diff && grep '^Only in ' /tmp/diff | sed 's/^Only in \(\S*\):.*$/\1/p' >/tmp/only && grep '^Files ' /tmp/diff | sed 's/^Files \(\S*\)\/\S* and.*$/\1/p' >/tmp/differ && cat /tmp/differ /tmp/only | sort -u >/tmp/changed && (cd /base/s/1; du -x a 2>/tmp/duerr) | cut -f2 > /tmp/du && sed "s/^du: cannot access .\(\S*\).: Stale file handle$/\^\1/p" /tmp/duerr >/tmp/stale && grep -v -x -f /tmp/du /tmp/changed | grep -v -f /tmp/stale; test $? -ne 0
+(cd /base/l; diff -qr --no-dereference a /base/b/2/a 2>&1 | grep -v Only.in./base/b) >/tmp/diff && grep '^Only in ' /tmp/diff | sed 's/^Only in \(\S*\):.*$/\1/p' >/tmp/only && grep '^Files ' /tmp/diff | sed 's/^Files \(\S*\)\/\S* and.*$/\1/p' >/tmp/differ && cat /tmp/differ /tmp/only | sort -u >/tmp/changed && (cd /base/s/2; du -x a 2>/tmp/duerr) | cut -f2 > /tmp/du && sed "s/^du: cannot access .\(\S*\).: Stale file handle$/\^\1/p" /tmp/duerr >/tmp/stale && grep -v -x -f /tmp/du /tmp/changed | grep -v -f /tmp/stale; test $? -ne 0
+(cd /base/l; diff -qr --no-dereference a /base/b/3/a 2>&1 | grep -v Only.in./base/b) >/tmp/diff && grep '^Only in ' /tmp/diff | sed 's/^Only in \(\S*\):.*$/\1/p' >/tmp/only && grep '^Files ' /tmp/diff | sed 's/^Files \(\S*\)\/\S* and.*$/\1/p' >/tmp/differ && cat /tmp/differ /tmp/only | sort -u >/tmp/changed && (cd /base/s/3; du -x a 2>/tmp/duerr) | cut -f2 > /tmp/du && sed "s/^du: cannot access .\(\S*\).: Stale file handle$/\^\1/p" /tmp/duerr >/tmp/stale && grep -v -x -f /tmp/du /tmp/changed | grep -v -f /tmp/stale; test $? -ne 0
 </pre>
 
+Every time that a new directory is created the testsuite mounts a new overlayfs watch
+at /base/s/N creates a backup at /base/b/N.
+
+After the test, the clumsy script verifies the correctness of all the change tracking snapshots
+that were created during the test.
 
 ==Advanced overlayfs snapshots testing==
 
-===Setup overlayfs snapshot mount over XFS with reflink support ===
+===Setup overlayfs change tracking snapshots over XFS ===
 
-Make sure you have a recent version of xfsprogs with XFS reflink support.
-
-Following example creates a test volume named 'lower_layer' formatted with XFS with reflink support:
+Following example creates a test volume named 'lower_layer' formatted with XFS:
 <pre>
 # lvcreate -n lower_layer -L 5g ssd
-# mkfs.xfs -m rmapbt=1,reflink=1 /dev/mapper/ssd-lower_layer 
+# mkfs.xfs /dev/mapper/ssd-lower_layer
 meta-data=/dev/mapper/ssd-lower_layer isize=512    agcount=4, agsize=327680 blks
          =                       sectsz=512   attr=2, projid32bit=1
-         =                       crc=1        finobt=1, sparse=0, rmapbt=1, reflink=1
+         =                       crc=1        finobt=1, sparse=0, rmapbt=0, reflink=1
 ...
 # echo /dev/mapper/ssd-lower_layer /base xfs noauto >> /etc/fstab
 </pre>
 
 '''NOTE''' that the name of the volume must end with 'lower_layer' as this is how the testsuite setup recognizes this mount.
 
-To cleanup old tmpfs mounts and setup overlayfs snapshots over the newly created test volume, run:
+To cleanup old tmpfs mounts and setup an overlayfs watch over the newly created test volume, run:
 <pre>
-# umount /mnt /backup/snapshot/* /backup /lower /upper /base
+# ./run -c
 # ./run --sn --set-up
-# mount |tail -6
-/dev/mapper/ssd-lower_layer on /base type xfs (rw,relatime,attr2,inode64,noquota)
-/dev/mapper/ssd-lower_layer on /lower type xfs (rw,relatime,attr2,inode64,noquota)
-/dev/mapper/ssd-lower_layer on /upper type xfs (rw,relatime,attr2,inode64,noquota)
-backup on /backup type tmpfs (rw,relatime)
-overlay on /backup/snapshot/0 type overlay (rw,relatime,lowerdir=/lower,upperdir=/upper/0/u,workdir=/upper/0/w,redirect_dir=origin,index=on,nfs_export=on)
-/lower on /mnt type snapshot (rw,noatime,snapshot=/backup/snapshot/0)
+# mount |tail -3
+/dev-lower_layer on /base type xfs (rw,relatime,attr2,inode64,logbufs=8,logbsize=32k,noquota)
+overlay on /base/s/0 type overlay (rw,relatime,lowerdir=/base/l,upperdir=/base/0/u,workdir=/base/0/w,index=on,watch=sb)
+/dev-lower_layer on /base/m type xfs (rw,relatime,attr2,inode64,logbufs=8,logbsize=32k,noquota)
 </pre>
 
-The testsuite setup recognizes the fstab entry for /base and mounts it as the common file system for /upper and /lower instead of mounting a tmpfs.
+The testsuite setup recognizes the fstab entry for /base and mounts it as the local filesystem instead of mounting a tmpfs.

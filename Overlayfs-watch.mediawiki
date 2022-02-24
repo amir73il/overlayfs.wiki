@@ -1,0 +1,38 @@
+Overlayfs watch tracks and record changes in a large directory tree on any local file system.
+
+The motivation behind Overlayfs watch is to provide Linux application a persistent change tracking facility
+similar to the change tracking facility that is provided to Windows applications by
+[https://docs.microsoft.com/en-us/windows/win32/fileio/change-journals NTFS Change Journals].
+
+Overlayfs watch feature is a POC at this stage.
+
+The project goal is to get overlayfs watch from POC to production stage and to get the feature upstreamed.
+
+== Requirements ==
+* A watch can be setup on any subtree whithin a local filesystem
+* Support the common local filesystem types (xfs, ext4, btrfs)
+* At any time after setting up the subtree watch, user can query the changed parts on the subtree
+* Changes are guaranteed to be recorded after power loss if the change has persisted in local filesystem
+* Multiple concurrent watches may be setup at different times on the same or on overlapping subtrees
+* Minimal performance overhead to local filesystem operation after the first change in a directory was recorded
+
+== Development ==
+
+=== Source Code ===
+The latest overlayfs snapshot patches are available on [https://github.com/amir73il/linux/commits/ovl-watch ovl-watch branch] on github.
+
+=== Testing ===
+The [https://github.com/amir73il/unionmount-testsuite/commits/ovl-snapshot-watch unionmount test suite] is being used to test upstream overlayfs.
+The test suite was previously enhanced to verify the correctness of [[Overlayfs snapshots]] and later adapted to verify the correctness of [[Overlayfs watch]] change tracking snapshots.
+
+Visit the [[Snapshots testing]] page for instructions how to run these tests.
+
+=== Reporting issues ===
+Overlayfs watch POC issues will be tracked on [https://github.com/users/amir73il/projects/3 github].
+
+== Contributions ==
+Contributions to overlayfs watch project are most welcome
+in the form of code review, testing, articles and public attention.
+
+Please post any questions to the author of the patches and CC [mailto:linux-unionfs@vger.kernel.org].
+Please subscribe to [http://vger.kernel.org/vger-lists.html#linux-unionfs linux-unionfs] to get updates on the project.
