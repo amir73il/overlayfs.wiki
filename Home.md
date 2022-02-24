@@ -4,4 +4,4 @@ Here is the [overlayfs overview](https://github.com/torvalds/linux/blob/master/D
 
 This is a partial [[overlayfs TODO]] list.
 
-This is the project home page for [[overlayfs snapshots]].
+This is the home page for [[overlayfs snapshots]] (discontinued) and [[overlayfs watch]] projects.
