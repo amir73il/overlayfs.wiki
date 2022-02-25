@@ -19,7 +19,7 @@ The project goal is to get overlayfs watch from POC to production stage and to g
 == Development ==
 
 === Source Code ===
-The latest overlayfs snapshot patches are available on [https://github.com/amir73il/linux/commits/ovl-watch ovl-watch branch] on github.
+The latest overlayfs watch patches are available on [https://github.com/amir73il/linux/commits/ovl-watch ovl-watch branch] on github.
 
 === Testing ===
 The [https://github.com/amir73il/unionmount-testsuite/commits/ovl-snapshot-watch unionmount test suite] is being used to test upstream overlayfs.
