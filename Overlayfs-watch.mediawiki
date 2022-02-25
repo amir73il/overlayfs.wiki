@@ -4,6 +4,9 @@ The motivation behind Overlayfs watch is to provide Linux application a persiste
 similar to the change tracking facility that is provided to Windows applications by
 [https://docs.microsoft.com/en-us/windows/win32/fileio/change-journals NTFS Change Journals].
 
+The topic of persistent change tracking was discussed on [https://lwn.net/Articles/755277/ LSFMM 2018]
+and the overlayfs watch implementation is based on feedback from the filesystem developers.
+
 Overlayfs watch feature is a POC at this stage.
 
 The project goal is to get overlayfs watch from POC to production stage and to get the feature upstreamed.
